@@ -12,6 +12,10 @@ Creador y responsable del proyecto. Dirección de producto, definición de funci
 
 Colaboración creativa, revisión visual y crédito especial del proyecto. Sus observaciones impulsaron especialmente el cariño por el cangrejo, sus variantes de color y la mejora del escenario de la azotea, proyecto realizado con mucho amor para siempre estar acompañada.
 
+### Sol
+
+Contribución técnica y revisión de sistemas. Asistencia en validación de funcionalidades y mejora de la experiencia del usuario.
+
 ### ChatGPT-5.6
 
 **GPT-5.6 Thinking, OpenAI.** Asistencia en arquitectura, implementación, depuración, pruebas automatizadas, diseño de sistemas, documentación y preparación del lanzamiento. La dirección, evaluación y aceptación final del producto permanecieron bajo control humano.
