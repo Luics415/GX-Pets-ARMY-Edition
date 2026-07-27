@@ -8,7 +8,7 @@ GX Pets 1.0 es el resultado de diseño iterativo, pruebas reales dentro de Opera
 
 Creador y responsable del proyecto. Dirección de producto, definición de funciones, decisiones de alcance, pruebas continuas en Opera GX, identificación de regresiones y aprobación de cada etapa estable.
 
-### Sharol
+### Sol (Sharol Azlynn)
 
 Colaboración creativa, revisión visual y crédito especial del proyecto. Sus observaciones impulsaron especialmente el cariño por el cangrejo, sus variantes de color y la mejora del escenario de la azotea, proyecto realizado con mucho amor para siempre estar acompañada.
 
