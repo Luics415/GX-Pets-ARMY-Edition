@@ -30,6 +30,9 @@ La versión 1.0 nace de una cadena extensa de prototipos, pruebas reales y retro
 - Guardado por cambios, exportación, importación, checksum, respaldo de seguridad y recuperación.
 - Diagnóstico externo accesible incluso cuando el panel lateral no responde.
 
+<img width="304" height="988" alt="image" src="https://github.com/user-attachments/assets/ff26c25c-b8f3-4238-b6f3-4336e39332d9" />
+
+
 ## Instalación rápida
 
 1. Descarga [`release/GX-Pets-Opera-GX-v1.0.0.zip`](release/GX-Pets-Opera-GX-v1.0.0.zip).
