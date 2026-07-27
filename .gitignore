@@ -1,12 +1,68 @@
+# Dependencias
 node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Compilación y Build
 dist/
+build/
 apps/opera-sidebar/dist/
+*.js
+*.js.map
+!scripts/*.js
+!examples/*.cjs
+
+# Logs
 *.log
-.DS_Store
-Thumbs.db
-__pycache__/
-*.pyc
+npm-debug.log*
+yarn-error.log*
+pnpm-error.log*
+
+# Archivos de entorno
+.env
+.env.local
+.env.*.local
+
+# Caché
+.cache/
+.eslintcache
+.parcelcache
+
+# Salida de tests
 coverage/
+.nyc_output/
+
+# IDEs
 .vscode/
 .idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+.Spotlight-V100
+.Trashes
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+
+# Archivos temporales
 release/*.tmp
+*.tmp
+temp/
+tmp/
+
+# Testing
+*.test.js
+*.spec.js
