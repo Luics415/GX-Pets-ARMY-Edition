@@ -1,0 +1,38 @@
+{
+  "name": "gx-pets-engine",
+  "version": "1.0.0",
+  "description": "Motor desacoplado y extensión de mascotas para la barra lateral de Opera GX.",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true});require('fs').rmSync('apps/opera-sidebar/dist',{recursive:true,force:true})\"",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run clean && npm run build && node --test test/*.test.cjs",
+    "demo": "npm run build && node examples/headless.cjs",
+    "build:opera": "npm run clean && npm run build && node scripts/build-opera-prototype.mjs",
+    "soak": "npm run build && node scripts/soak-test.cjs",
+    "audit:package": "npm run build:opera && node scripts/package-audit.cjs",
+    "audit:visual": "npm run build:opera && node scripts/visual-audit.cjs",
+    "verify": "npm test && npm run audit:docs && node scripts/soak-test.cjs && npm run audit:visual && node scripts/package-audit.cjs",
+    "audit:docs": "node scripts/docs-audit.cjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "keywords": [
+    "opera-gx",
+    "sidebar",
+    "virtual-pets",
+    "typescript",
+    "browser-extension",
+    "pixel-art"
+  ],
+  "author": "Luics415, Sol y ChatGPT-5.6"
+}

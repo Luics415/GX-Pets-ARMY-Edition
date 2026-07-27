@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GX Pets · Diagnóstico externo</title>
+  <link rel="stylesheet" href="diagnostics.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <span class="eyebrow">GX PETS · 1.0</span>
+        <h1>Diagnóstico externo</h1>
+        <p>Esta página funciona fuera de la barra lateral. Úsala aunque el pet siga animándose pero los controles no respondan.</p>
+      </div>
+      <span id="statusBadge" class="badge">Cargando…</span>
+    </header>
+
+    <section class="summary" aria-live="polite">
+      <article><span>Último latido</span><strong id="heartbeatAge">—</strong></article>
+      <article><span>Último frame</span><strong id="frameAge">—</strong></article>
+      <article><span>Estado</span><strong id="panelState">—</strong></article>
+      <article><span>Mascotas guardadas</span><strong id="petCount">—</strong></article>
+      <article><span>Almacenamiento</span><strong id="storageUse">—</strong></article>
+      <article><span>Permisos opcionales</span><strong id="permissionCount">—</strong></article>
+      <article><span>Canal</span><strong id="releaseChannel">STABLE</strong></article>
+      <article><span>Sesiones no limpias</span><strong id="uncleanSessions">—</strong></article>
+      <article><span>Fallos de recursos</span><strong id="assetFailures">—</strong></article>
+    </section>
+
+    <section class="actions">
+      <button id="healthCheckButton" type="button">Ejecutar revisión 1.0</button>
+      <button id="refreshButton" type="button">Actualizar</button>
+      <button id="copyButton" type="button">Copiar diagnóstico</button>
+      <button id="downloadButton" type="button">Guardar diagnóstico</button>
+      <button id="backupButton" type="button">Exportar progreso</button>
+      <button id="importButton" type="button">Importar progreso</button>
+      <button id="restoreSafetyButton" class="secondary" type="button">Restaurar respaldo de seguridad</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <button id="clearStateButton" class="danger" type="button">Borrar solo estado del panel</button>
+      <button id="clearDiagnosticsButton" class="secondary" type="button">Limpiar registros</button>
+    </section>
+
+    <p id="message" class="message"></p>
+
+    <section class="panel">
+      <div class="panel__heading">
+        <h2>Registro completo</h2>
+        <small id="generatedAt"></small>
+      </div>
+      <pre id="diagnosticOutput">Cargando…</pre>
+    </section>
+
+    <section class="help">
+      <h2>Cómo abrir esta página</h2>
+      <p>En <code>opera://extensions</code>, abre los detalles de GX Pets y pulsa <strong>Opciones de extensión</strong>. Esta página permanece utilizable aunque la barra lateral esté bloqueada.</p>
+      <p><strong>Exportar progreso</strong> guarda mascotas, perfiles, vínculos, monedas, cuidados, misiones, inventario y ajustes. <strong>Importar progreso</strong> restaura ese archivo después de recargar la extensión.</p>
+      <p><strong>Ejecutar revisión 1.0</strong> comprueba estado guardado, latido, permisos, almacenamiento y salud de la sesión sin modificar tu progreso.</p>
+      <p><strong>Borrar solo estado del panel</strong> crea antes un respaldo de seguridad recuperable desde esta misma página.</p>
+      <p>GX Pets guarda el progreso localmente. Los permisos de pestañas y clima son opcionales y aparecen en el registro completo.</p>
+    </section>
+  </main>
+  <script src="diagnostics.js"></script>
+</body>
+</html>

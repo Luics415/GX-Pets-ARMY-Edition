@@ -1,0 +1,1046 @@
+{
+  "ok": true,
+  "version": "1.0.0",
+  "generatedAt": "2026-07-27T07:02:46.699Z",
+  "species": {
+    "dog": {
+      "colors": {
+        "black": {
+          "idle": {
+            "width": 115,
+            "height": 90
+          },
+          "lie": {
+            "width": 140,
+            "height": 75
+          },
+          "run": {
+            "width": 140,
+            "height": 95
+          },
+          "swipe": {
+            "width": 120,
+            "height": 95
+          },
+          "walk": {
+            "width": 120,
+            "height": 85
+          },
+          "walk_fast": {
+            "width": 105,
+            "height": 85
+          },
+          "with_ball": {
+            "width": 115,
+            "height": 90
+          }
+        },
+        "brown": {
+          "idle": {
+            "width": 115,
+            "height": 90
+          },
+          "lie": {
+            "width": 140,
+            "height": 75
+          },
+          "run": {
+            "width": 140,
+            "height": 95
+          },
+          "swipe": {
+            "width": 120,
+            "height": 95
+          },
+          "walk": {
+            "width": 120,
+            "height": 85
+          },
+          "walk_fast": {
+            "width": 105,
+            "height": 85
+          },
+          "with_ball": {
+            "width": 115,
+            "height": 90
+          }
+        },
+        "white": {
+          "idle": {
+            "width": 115,
+            "height": 90
+          },
+          "lie": {
+            "width": 140,
+            "height": 75
+          },
+          "run": {
+            "width": 140,
+            "height": 95
+          },
+          "swipe": {
+            "width": 120,
+            "height": 95
+          },
+          "walk": {
+            "width": 120,
+            "height": 85
+          },
+          "walk_fast": {
+            "width": 105,
+            "height": 85
+          },
+          "with_ball": {
+            "width": 115,
+            "height": 90
+          }
+        },
+        "red": {
+          "idle": {
+            "width": 120,
+            "height": 96
+          },
+          "lie": {
+            "width": 147,
+            "height": 79
+          },
+          "run": {
+            "width": 140,
+            "height": 95
+          },
+          "swipe": {
+            "width": 130,
+            "height": 95
+          },
+          "walk": {
+            "width": 129,
+            "height": 89
+          },
+          "walk_fast": {
+            "width": 111,
+            "height": 88
+          },
+          "with_ball": {
+            "width": 121,
+            "height": 93
+          }
+        },
+        "akita": {
+          "idle": {
+            "width": 174,
+            "height": 115
+          },
+          "lie": {
+            "width": 174,
+            "height": 115
+          },
+          "run": {
+            "width": 174,
+            "height": 115
+          },
+          "swipe": {
+            "width": 174,
+            "height": 115
+          },
+          "walk": {
+            "width": 174,
+            "height": 115
+          },
+          "walk_fast": {
+            "width": 174,
+            "height": 115
+          },
+          "with_ball": {
+            "width": 174,
+            "height": 115
+          }
+        }
+      },
+      "animations": [
+        "idle",
+        "lie",
+        "run",
+        "swipe",
+        "walk",
+        "walk_fast",
+        "with_ball"
+      ]
+    },
+    "clippy": {
+      "colors": {
+        "black": {
+          "idle": {
+            "width": 112,
+            "height": 142
+          },
+          "run": {
+            "width": 112,
+            "height": 142
+          },
+          "swipe": {
+            "width": 112,
+            "height": 142
+          },
+          "walk": {
+            "width": 112,
+            "height": 142
+          },
+          "walk_fast": {
+            "width": 112,
+            "height": 142
+          },
+          "with_ball": {
+            "width": 112,
+            "height": 142
+          }
+        },
+        "brown": {
+          "idle": {
+            "width": 112,
+            "height": 142
+          },
+          "run": {
+            "width": 112,
+            "height": 142
+          },
+          "swipe": {
+            "width": 112,
+            "height": 142
+          },
+          "walk": {
+            "width": 112,
+            "height": 142
+          },
+          "walk_fast": {
+            "width": 112,
+            "height": 142
+          },
+          "with_ball": {
+            "width": 112,
+            "height": 142
+          }
+        },
+        "green": {
+          "idle": {
+            "width": 112,
+            "height": 142
+          },
+          "run": {
+            "width": 112,
+            "height": 142
+          },
+          "swipe": {
+            "width": 112,
+            "height": 142
+          },
+          "walk": {
+            "width": 112,
+            "height": 142
+          },
+          "walk_fast": {
+            "width": 112,
+            "height": 142
+          },
+          "with_ball": {
+            "width": 112,
+            "height": 142
+          }
+        },
+        "yellow": {
+          "idle": {
+            "width": 112,
+            "height": 142
+          },
+          "run": {
+            "width": 112,
+            "height": 142
+          },
+          "swipe": {
+            "width": 112,
+            "height": 142
+          },
+          "walk": {
+            "width": 112,
+            "height": 142
+          },
+          "walk_fast": {
+            "width": 112,
+            "height": 142
+          },
+          "with_ball": {
+            "width": 112,
+            "height": 142
+          }
+        }
+      },
+      "animations": [
+        "idle",
+        "run",
+        "swipe",
+        "walk",
+        "walk_fast",
+        "with_ball"
+      ]
+    },
+    "cockatiel": {
+      "colors": {
+        "gray": {
+          "idle": {
+            "width": 90,
+            "height": 70
+          },
+          "run": {
+            "width": 90,
+            "height": 70
+          },
+          "swipe": {
+            "width": 90,
+            "height": 70
+          },
+          "walk": {
+            "width": 90,
+            "height": 70
+          },
+          "walk_fast": {
+            "width": 90,
+            "height": 70
+          },
+          "with_ball": {
+            "width": 90,
+            "height": 70
+          }
+        },
+        "brown": {
+          "idle": {
+            "width": 90,
+            "height": 70
+          },
+          "run": {
+            "width": 90,
+            "height": 70
+          },
+          "swipe": {
+            "width": 90,
+            "height": 70
+          },
+          "walk": {
+            "width": 90,
+            "height": 70
+          },
+          "walk_fast": {
+            "width": 90,
+            "height": 70
+          },
+          "with_ball": {
+            "width": 90,
+            "height": 70
+          }
+        }
+      },
+      "animations": [
+        "idle",
+        "run",
+        "swipe",
+        "walk",
+        "walk_fast",
+        "with_ball"
+      ]
+    },
+    "crab": {
+      "colors": {
+        "red": {
+          "idle": {
+            "width": 150,
+            "height": 90
+          },
+          "lie": {
+            "width": 150,
+            "height": 90
+          },
+          "run": {
+            "width": 150,
+            "height": 90
+          },
+          "swipe": {
+            "width": 150,
+            "height": 90
+          },
+          "walk": {
+            "width": 150,
+            "height": 90
+          },
+          "walk_fast": {
+            "width": 150,
+            "height": 90
+          },
+          "with_ball": {
+            "width": 150,
+            "height": 90
+          }
+        },
+        "blue": {
+          "idle": {
+            "width": 150,
+            "height": 90
+          },
+          "lie": {
+            "width": 150,
+            "height": 90
+          },
+          "run": {
+            "width": 150,
+            "height": 90
+          },
+          "swipe": {
+            "width": 150,
+            "height": 90
+          },
+          "walk": {
+            "width": 150,
+            "height": 90
+          },
+          "walk_fast": {
+            "width": 150,
+            "height": 90
+          },
+          "with_ball": {
+            "width": 150,
+            "height": 90
+          }
+        },
+        "purple": {
+          "idle": {
+            "width": 150,
+            "height": 90
+          },
+          "lie": {
+            "width": 150,
+            "height": 90
+          },
+          "run": {
+            "width": 150,
+            "height": 90
+          },
+          "swipe": {
+            "width": 150,
+            "height": 90
+          },
+          "walk": {
+            "width": 150,
+            "height": 90
+          },
+          "walk_fast": {
+            "width": 150,
+            "height": 90
+          },
+          "with_ball": {
+            "width": 150,
+            "height": 90
+          }
+        },
+        "orange": {
+          "idle": {
+            "width": 150,
+            "height": 90
+          },
+          "lie": {
+            "width": 150,
+            "height": 90
+          },
+          "run": {
+            "width": 150,
+            "height": 90
+          },
+          "swipe": {
+            "width": 150,
+            "height": 90
+          },
+          "walk": {
+            "width": 150,
+            "height": 90
+          },
+          "walk_fast": {
+            "width": 150,
+            "height": 90
+          },
+          "with_ball": {
+            "width": 150,
+            "height": 90
+          }
+        },
+        "pink": {
+          "idle": {
+            "width": 150,
+            "height": 90
+          },
+          "lie": {
+            "width": 150,
+            "height": 90
+          },
+          "run": {
+            "width": 150,
+            "height": 90
+          },
+          "swipe": {
+            "width": 150,
+            "height": 90
+          },
+          "walk": {
+            "width": 150,
+            "height": 90
+          },
+          "walk_fast": {
+            "width": 150,
+            "height": 90
+          },
+          "with_ball": {
+            "width": 150,
+            "height": 90
+          }
+        },
+        "mint": {
+          "idle": {
+            "width": 150,
+            "height": 90
+          },
+          "lie": {
+            "width": 150,
+            "height": 90
+          },
+          "run": {
+            "width": 150,
+            "height": 90
+          },
+          "swipe": {
+            "width": 150,
+            "height": 90
+          },
+          "walk": {
+            "width": 150,
+            "height": 90
+          },
+          "walk_fast": {
+            "width": 150,
+            "height": 90
+          },
+          "with_ball": {
+            "width": 150,
+            "height": 90
+          }
+        }
+      },
+      "animations": [
+        "idle",
+        "lie",
+        "run",
+        "swipe",
+        "walk",
+        "walk_fast",
+        "with_ball"
+      ]
+    },
+    "mod": {
+      "colors": {
+        "purple": {
+          "idle": {
+            "width": 90,
+            "height": 90
+          },
+          "run": {
+            "width": 90,
+            "height": 90
+          },
+          "swipe": {
+            "width": 90,
+            "height": 90
+          },
+          "walk": {
+            "width": 90,
+            "height": 90
+          },
+          "walk_fast": {
+            "width": 90,
+            "height": 90
+          },
+          "with_ball": {
+            "width": 90,
+            "height": 90
+          }
+        }
+      },
+      "animations": [
+        "idle",
+        "run",
+        "swipe",
+        "walk",
+        "walk_fast",
+        "with_ball"
+      ]
+    },
+    "rocky": {
+      "colors": {
+        "gray": {
+          "idle": {
+            "width": 160,
+            "height": 120
+          },
+          "run": {
+            "width": 160,
+            "height": 120
+          },
+          "swipe": {
+            "width": 160,
+            "height": 120
+          },
+          "walk": {
+            "width": 160,
+            "height": 120
+          },
+          "walk_fast": {
+            "width": 160,
+            "height": 120
+          }
+        }
+      },
+      "animations": [
+        "idle",
+        "run",
+        "swipe",
+        "walk",
+        "walk_fast"
+      ]
+    },
+    "rubber-duck": {
+      "colors": {
+        "yellow": {
+          "idle": {
+            "width": 90,
+            "height": 80
+          },
+          "run": {
+            "width": 90,
+            "height": 80
+          },
+          "swipe": {
+            "width": 90,
+            "height": 80
+          },
+          "walk": {
+            "width": 90,
+            "height": 80
+          },
+          "walk_fast": {
+            "width": 90,
+            "height": 80
+          },
+          "with_ball": {
+            "width": 90,
+            "height": 80
+          }
+        }
+      },
+      "animations": [
+        "idle",
+        "run",
+        "swipe",
+        "walk",
+        "walk_fast",
+        "with_ball"
+      ]
+    },
+    "snake": {
+      "colors": {
+        "green": {
+          "idle": {
+            "width": 90,
+            "height": 90
+          },
+          "run": {
+            "width": 90,
+            "height": 90
+          },
+          "swipe": {
+            "width": 90,
+            "height": 90
+          },
+          "walk": {
+            "width": 90,
+            "height": 90
+          },
+          "walk_fast": {
+            "width": 90,
+            "height": 90
+          },
+          "with_ball": {
+            "width": 90,
+            "height": 90
+          }
+        }
+      },
+      "animations": [
+        "idle",
+        "run",
+        "swipe",
+        "walk",
+        "walk_fast",
+        "with_ball"
+      ]
+    },
+    "zappy": {
+      "colors": {
+        "yellow": {
+          "idle": {
+            "width": 100,
+            "height": 80
+          },
+          "run": {
+            "width": 100,
+            "height": 80
+          },
+          "swipe": {
+            "width": 100,
+            "height": 80
+          },
+          "walk": {
+            "width": 100,
+            "height": 80
+          },
+          "walk_fast": {
+            "width": 100,
+            "height": 80
+          },
+          "with_ball": {
+            "width": 100,
+            "height": 80
+          }
+        }
+      },
+      "animations": [
+        "idle",
+        "run",
+        "swipe",
+        "walk",
+        "walk_fast",
+        "with_ball"
+      ]
+    }
+  },
+  "hats": {
+    "party": {
+      "dog": {
+        "idle": {
+          "width": 174,
+          "height": 115
+        },
+        "lie": {
+          "width": 174,
+          "height": 115
+        },
+        "run": {
+          "width": 174,
+          "height": 115
+        },
+        "swipe": {
+          "width": 174,
+          "height": 115
+        },
+        "walk": {
+          "width": 174,
+          "height": 115
+        },
+        "walk_fast": {
+          "width": 174,
+          "height": 115
+        },
+        "with_ball": {
+          "width": 174,
+          "height": 115
+        }
+      },
+      "crab": {
+        "idle": {
+          "width": 150,
+          "height": 90
+        },
+        "lie": {
+          "width": 150,
+          "height": 90
+        },
+        "run": {
+          "width": 150,
+          "height": 90
+        },
+        "swipe": {
+          "width": 150,
+          "height": 90
+        },
+        "walk": {
+          "width": 150,
+          "height": 90
+        },
+        "walk_fast": {
+          "width": 150,
+          "height": 90
+        },
+        "with_ball": {
+          "width": 150,
+          "height": 90
+        }
+      }
+    },
+    "crown": {
+      "dog": {
+        "idle": {
+          "width": 174,
+          "height": 115
+        },
+        "lie": {
+          "width": 174,
+          "height": 115
+        },
+        "run": {
+          "width": 174,
+          "height": 115
+        },
+        "swipe": {
+          "width": 174,
+          "height": 115
+        },
+        "walk": {
+          "width": 174,
+          "height": 115
+        },
+        "walk_fast": {
+          "width": 174,
+          "height": 115
+        },
+        "with_ball": {
+          "width": 174,
+          "height": 115
+        }
+      },
+      "crab": {
+        "idle": {
+          "width": 150,
+          "height": 90
+        },
+        "lie": {
+          "width": 150,
+          "height": 90
+        },
+        "run": {
+          "width": 150,
+          "height": 90
+        },
+        "swipe": {
+          "width": 150,
+          "height": 90
+        },
+        "walk": {
+          "width": 150,
+          "height": 90
+        },
+        "walk_fast": {
+          "width": 150,
+          "height": 90
+        },
+        "with_ball": {
+          "width": 150,
+          "height": 90
+        }
+      }
+    },
+    "wizard": {
+      "dog": {
+        "idle": {
+          "width": 174,
+          "height": 115
+        },
+        "lie": {
+          "width": 174,
+          "height": 115
+        },
+        "run": {
+          "width": 174,
+          "height": 115
+        },
+        "swipe": {
+          "width": 174,
+          "height": 115
+        },
+        "walk": {
+          "width": 174,
+          "height": 115
+        },
+        "walk_fast": {
+          "width": 174,
+          "height": 115
+        },
+        "with_ball": {
+          "width": 174,
+          "height": 115
+        }
+      },
+      "crab": {
+        "idle": {
+          "width": 150,
+          "height": 90
+        },
+        "lie": {
+          "width": 150,
+          "height": 90
+        },
+        "run": {
+          "width": 150,
+          "height": 90
+        },
+        "swipe": {
+          "width": 150,
+          "height": 90
+        },
+        "walk": {
+          "width": 150,
+          "height": 90
+        },
+        "walk_fast": {
+          "width": 150,
+          "height": 90
+        },
+        "with_ball": {
+          "width": 150,
+          "height": 90
+        }
+      }
+    },
+    "cap": {
+      "dog": {
+        "idle": {
+          "width": 174,
+          "height": 115
+        },
+        "lie": {
+          "width": 174,
+          "height": 115
+        },
+        "run": {
+          "width": 174,
+          "height": 115
+        },
+        "swipe": {
+          "width": 174,
+          "height": 115
+        },
+        "walk": {
+          "width": 174,
+          "height": 115
+        },
+        "walk_fast": {
+          "width": 174,
+          "height": 115
+        },
+        "with_ball": {
+          "width": 174,
+          "height": 115
+        }
+      },
+      "crab": {
+        "idle": {
+          "width": 150,
+          "height": 90
+        },
+        "lie": {
+          "width": 150,
+          "height": 90
+        },
+        "run": {
+          "width": 150,
+          "height": 90
+        },
+        "swipe": {
+          "width": 150,
+          "height": 90
+        },
+        "walk": {
+          "width": 150,
+          "height": 90
+        },
+        "walk_fast": {
+          "width": 150,
+          "height": 90
+        },
+        "with_ball": {
+          "width": 150,
+          "height": 90
+        }
+      }
+    },
+    "headphones": {
+      "dog": {
+        "idle": {
+          "width": 174,
+          "height": 115
+        },
+        "lie": {
+          "width": 174,
+          "height": 115
+        },
+        "run": {
+          "width": 174,
+          "height": 115
+        },
+        "swipe": {
+          "width": 174,
+          "height": 115
+        },
+        "walk": {
+          "width": 174,
+          "height": 115
+        },
+        "walk_fast": {
+          "width": 174,
+          "height": 115
+        },
+        "with_ball": {
+          "width": 174,
+          "height": 115
+        }
+      },
+      "crab": {
+        "idle": {
+          "width": 150,
+          "height": 90
+        },
+        "lie": {
+          "width": 150,
+          "height": 90
+        },
+        "run": {
+          "width": 150,
+          "height": 90
+        },
+        "swipe": {
+          "width": 150,
+          "height": 90
+        },
+        "walk": {
+          "width": 150,
+          "height": 90
+        },
+        "walk_fast": {
+          "width": 150,
+          "height": 90
+        },
+        "with_ball": {
+          "width": 150,
+          "height": 90
+        }
+      }
+    }
+  },
+  "totals": {
+    "gifFiles": 142,
+    "pngFiles": 70,
+    "species": 9,
+    "crabColors": 6
+  }
+}

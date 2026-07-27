@@ -1,0 +1,18 @@
+{
+  "product": "GX Pets Opera GX Sidebar",
+  "version": "1.0.0",
+  "releaseChannel": "stable",
+  "builtAt": "2026-07-27T07:02:46.610Z",
+  "bundledModules": 37,
+  "visualSpeciesIncluded": [
+    "dog",
+    "clippy",
+    "cockatiel",
+    "crab",
+    "mod",
+    "rocky",
+    "rubber-duck",
+    "snake",
+    "zappy"
+  ]
+}

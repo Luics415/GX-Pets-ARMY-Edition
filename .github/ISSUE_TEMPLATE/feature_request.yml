@@ -1,0 +1,22 @@
+name: Propuesta de mejora
+description: Sugiere una mejora compatible con el alcance del proyecto
+title: "[Idea] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Necesidad
+      description: ¿Qué problema resuelve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+    validations:
+      required: true
+  - type: textarea
+    id: stability
+    attributes:
+      label: Impacto en estabilidad, rendimiento o licencias

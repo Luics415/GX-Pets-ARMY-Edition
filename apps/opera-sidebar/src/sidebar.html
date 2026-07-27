@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GX Pets</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body data-ui-scale="normal" data-high-contrast="false">
+  <a class="skip-link" href="#scene">Saltar al escenario</a>
+  <main id="appShell" class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="GX Pets">
+        <span class="brand__mark">GX</span>
+        <span class="brand__name">Pets</span>
+      </div>
+      <div id="tabStatus" class="tab-status" title="Actividad de pestaña">Esperando pestaña…</div>
+      <button id="careButton" class="icon-button" type="button" title="Cuidados" aria-label="Abrir cuidados">💗</button>
+      <button id="ballButton" class="icon-button" type="button" title="Lanzar juguete" aria-label="Lanzar juguete">🎾</button>
+      <button id="notificationButton" class="icon-button" type="button" title="Probar notificación" aria-label="Probar notificación">🔔</button>
+      <button id="shopButton" class="icon-button" type="button" title="Tienda" aria-label="Abrir tienda">🛍️</button>
+      <button id="settingsButton" class="icon-button" type="button" title="Ajustes" aria-label="Abrir ajustes">⚙</button>
+    </header>
+
+    <section id="scene" class="scene" aria-label="Escenario de GX Pets" tabindex="0">
+      <div class="world-art" aria-hidden="true">
+        <div class="stars stars--far"></div>
+        <div class="stars stars--near"></div>
+        <div class="celestial celestial--sun"></div>
+        <div class="celestial celestial--moon"></div>
+        <div class="cloud cloud--one"></div>
+        <div class="cloud cloud--two"></div>
+        <div class="cloud cloud--three"></div>
+        <div class="mountain mountain--far"></div>
+        <div class="mountain mountain--near"></div>
+        <div class="skyline"></div>
+        <div class="tree tree--one"><i></i></div>
+        <div class="tree tree--two"><i></i></div>
+        <div class="tree tree--three"><i></i></div>
+        <div class="season-decor season-decor--left"></div>
+        <div class="season-decor season-decor--right"></div>
+        <div class="scene-landmark"></div>
+        <div class="scene-prop scene-prop--left"></div>
+        <div class="scene-prop scene-prop--right"></div>
+        <div class="scene-glow"></div>
+        <div class="cozy-room" aria-hidden="true">
+          <div class="cozy-room__wall"></div>
+          <div class="cozy-room__ceiling"></div>
+          <div class="cozy-room__window">
+            <div class="cozy-room__view"></div>
+            <div class="cozy-room__outside cozy-room__outside--rain"></div>
+            <div class="cozy-room__outside cozy-room__outside--snow"></div>
+            <div class="cozy-room__outside cozy-room__outside--fog"></div>
+            <div class="cozy-room__outside cozy-room__outside--flash"></div>
+            <div class="cozy-room__window-frame"></div>
+            <div class="cozy-room__window-sill"></div>
+          </div>
+          <div class="cozy-room__curtain cozy-room__curtain--left"></div>
+          <div class="cozy-room__curtain cozy-room__curtain--right"></div>
+          <div class="cozy-room__shelf"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="cozy-room__picture"><i></i></div>
+          <div class="cozy-room__sofa"><i></i></div>
+          <div class="cozy-room__rug"></div>
+          <div class="cozy-room__plant"><i></i><i></i><i></i></div>
+          <div class="cozy-room__lamp"><i></i></div>
+          <div class="cozy-room__basket"></div>
+          <div class="cozy-room__foreground"></div>
+        </div>
+        <div class="rooftop-world" aria-hidden="true">
+          <div class="rooftop-world__haze"></div>
+          <div class="rooftop-world__plane"><i class="rooftop-world__plane-body"></i><i class="rooftop-world__plane-trail"></i></div>
+          <div class="rooftop-world__skyline rooftop-world__skyline--far"></div>
+          <div class="rooftop-world__skyline rooftop-world__skyline--near"></div>
+          <div class="rooftop-world__billboard"><i></i><i></i></div>
+          <div class="rooftop-world__water-tank"><i></i></div>
+          <div class="rooftop-world__antenna"><i></i><i></i><i></i></div>
+          <div class="rooftop-world__utility"><i></i><i></i></div>
+          <div class="rooftop-world__rail"></div>
+          <div class="rooftop-world__puddles"></div>
+          <div class="rooftop-world__foreground"></div>
+        </div>
+        <div class="forest-world" aria-hidden="true">
+          <div class="forest-world__canopy forest-world__canopy--far"></div>
+          <div class="forest-world__trunks forest-world__trunks--far"></div>
+          <div class="forest-world__light"></div>
+          <div class="forest-world__trunk forest-world__trunk--left"><i></i><i></i></div>
+          <div class="forest-world__trunk forest-world__trunk--right"><i></i><i></i></div>
+          <div class="forest-world__canopy forest-world__canopy--near"></div>
+          <div class="forest-world__mushrooms"><i></i><i></i><i></i><i></i></div>
+          <div class="forest-world__plants"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="forest-world__stones"><i></i><i></i><i></i></div>
+          <div class="forest-world__fireflies"></div>
+          <div class="forest-world__ground"></div>
+          <div class="forest-world__foreground"></div>
+        </div>
+        <div class="gx-city-world" aria-hidden="true">
+          <div class="gx-city-world__horizon"></div>
+          <div class="gx-city-world__buildings gx-city-world__buildings--far"></div>
+          <div class="gx-city-world__tower gx-city-world__tower--left"><i></i><i></i><i></i></div>
+          <div class="gx-city-world__tower gx-city-world__tower--right"><i></i><i></i><i></i></div>
+          <div class="gx-city-world__shop"><i></i><span>GX</span></div>
+          <div class="gx-city-world__sign gx-city-world__sign--cyan">PETS</div>
+          <div class="gx-city-world__sign gx-city-world__sign--pink">PLAY</div>
+          <div class="gx-city-world__lamp gx-city-world__lamp--left"><i></i></div>
+          <div class="gx-city-world__lamp gx-city-world__lamp--right"><i></i></div>
+          <div class="gx-city-world__street"></div>
+          <div class="gx-city-world__crosswalk"></div>
+          <div class="gx-city-world__reflections"></div>
+          <div class="gx-city-world__foreground"></div>
+        </div>
+        <div class="scene-vignette"></div>
+        <div class="weather-fx weather-fx--rain"></div>
+        <div class="weather-fx weather-fx--snow"></div>
+        <div class="weather-fx weather-fx--fog"></div>
+        <div class="weather-flash"></div>
+      </div>
+      <div class="ambient ambient--back"></div>
+      <div id="target" class="activity-target" hidden>
+        <span id="targetIcon" class="activity-target__icon">🗂️</span>
+        <span id="targetLabel" class="activity-target__label">Pestaña</span>
+      </div>
+      <div id="cursorMarker" class="cursor-marker" title="Objetivo del cursor" hidden></div>
+      <div id="toyBall" class="toy-ball" data-toy="tennis" title="Juguete" hidden></div>
+      <div id="particleLayer" class="particle-layer" aria-hidden="true"></div>
+      <div class="floor"><span></span></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="statusbar">
+      <span id="petCount">1 mascota</span>
+      <span class="statusbar__separator">•</span>
+      <button id="coinButton" class="coin-button" type="button" title="Abrir tienda"><span class="gx-coin" aria-hidden="true"><i></i></span><strong id="coinCount">0</strong></button>
+      <span class="statusbar__separator">•</span>
+      <button id="missionButton" class="mission-button" type="button" title="Misiones diarias">📋 <strong id="missionCount">0/3</strong></button>
+      <span id="engineStatus" class="engine-status" role="status" aria-live="polite">motor iniciando</span><span id="connectionStatus" class="connection-status">modo local</span>
+    </footer>
+  </main>
+
+  <aside id="settingsPanel" class="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
+    <div class="settings__header">
+      <div>
+        <strong id="settingsTitle">GX Pets</strong>
+        <small>Opera GX Sidebar v1.0.0</small>
+      </div>
+      <button id="closeSettingsButton" class="icon-button" type="button" aria-label="Cerrar panel">✕</button>
+    </div>
+
+    <nav class="drawer-tabs" role="tablist" aria-label="Secciones de GX Pets">
+      <button id="tab-pet" class="drawer-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-pet" tabindex="0" data-panel-tab="pet">Mascota</button>
+      <button id="tab-care" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-care" tabindex="-1" data-panel-tab="care">Cuidados</button>
+      <button id="tab-shop" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-shop" tabindex="-1" data-panel-tab="shop">Tienda</button>
+      <button id="tab-collection" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-collection" tabindex="-1" data-panel-tab="collection">Colección</button>
+      <button id="tab-missions" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-missions" tabindex="-1" data-panel-tab="missions">Misiones</button>
+      <button id="tab-achievements" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-achievements" tabindex="-1" data-panel-tab="achievements">Logros</button>
+      <button id="tab-environment" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-environment" tabindex="-1" data-panel-tab="environment">Ambiente</button>
+      <button id="tab-system" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-system" tabindex="-1" data-panel-tab="system">Sistema</button>
+    </nav>
+
+    <section id="panel-pet" class="drawer-section is-active" role="tabpanel" aria-labelledby="tab-pet" aria-hidden="false" data-panel="pet">
+      <label class="field">
+        <span>Mascota seleccionada</span>
+        <select id="petSelect"></select>
+      </label>
+
+      <div class="pet-management">
+        <label class="field pet-management__name">
+          <span>Nombre</span>
+          <input id="petNameInput" type="text" maxlength="24" autocomplete="off" placeholder="Nombre de la mascota">
+        </label>
+        <button id="renamePetButton" class="secondary-button" type="button">Guardar</button>
+        <button id="randomNameButton" class="secondary-button" type="button">🎲 Aleatorio</button>
+      </div>
+
+      <div class="pet-identity-card">
+        <div class="pet-identity-card__heading">
+          <div><strong>Perfil personal</strong><small id="personalityDescription">Su personalidad modifica pequeñas reacciones.</small></div>
+          <span id="friendshipBadge">Nivel 1</span>
+        </div>
+        <label class="field">
+          <span>Personalidad</span>
+          <select id="personalitySelect">
+            <option value="playful">Juguetón</option>
+            <option value="sleepy">Dormilón</option>
+            <option value="curious">Curioso</option>
+            <option value="affectionate">Cariñoso</option>
+            <option value="independent">Independiente</option>
+            <option value="energetic">Enérgico</option>
+          </select>
+        </label>
+        <div class="pet-stat-grid">
+          <div><span>Días juntos</span><strong id="statDays">1</strong></div>
+          <div><span>Saludos</span><strong id="statHellos">0</strong></div>
+          <div><span>Juguetes</span><strong id="statBalls">0</strong></div>
+          <div><span>Social</span><strong id="statSocial">0</strong></div>
+          <div><span>Favorito</span><strong id="statFavoriteToy">—</strong></div>
+          <div><span>Mejor amigo</span><strong id="statBestFriend">—</strong></div>
+        </div>
+      </div>
+
+      <div class="pet-customizer">
+        <label class="field">
+          <span>Especie</span>
+          <select id="speciesSelect"></select>
+        </label>
+        <label class="field">
+          <span>Color</span>
+          <select id="colorSelect"></select>
+        </label>
+        <label class="field">
+          <span>Tamaño</span>
+          <select id="sizeSelect">
+            <option value="small">Pequeño</option>
+            <option value="medium">Mediano</option>
+            <option value="large">Grande</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="speciesNote" class="permission-note">Los cambios se aplican a la mascota seleccionada.</p>
+
+      <label class="switch-row">
+        <span><strong>Reaccionar a pestañas</strong><small>Persigue un objetivo cuando cambias de pestaña.</small></span>
+        <input id="tabReactionsToggle" type="checkbox" checked>
+      </label>
+      <label class="switch-row">
+        <span><strong>Seguir cursor</strong><small>Todas las mascotas disponibles pueden seguirlo.</small></span>
+        <input id="cursorToggle" type="checkbox" checked>
+      </label>
+      <label class="switch-row">
+        <span><strong>Interacciones sociales</strong><small>Las mascotas cercanas se saludan, juegan o descansan juntas.</small></span>
+        <input id="socialInteractionsToggle" type="checkbox" checked>
+      </label>
+
+      <button id="richTabsButton" class="primary-button" type="button">Activar nombres de sitios</button>
+      <p id="permissionNote" class="permission-note">Opcional: permite leer título, URL y favicon de la pestaña activa.</p>
+
+      <div class="button-grid">
+        <button id="addPetButton" class="secondary-button" type="button">＋ Añadir esta especie</button>
+        <button id="resetButton" class="secondary-button secondary-button--danger" type="button">Reiniciar todo</button>
+      </div>
+
+      <details class="danger-zone">
+        <summary>Más opciones</summary>
+        <p>Retirar una mascota conserva monedas, inventario y logros. Siempre debe quedar al menos una.</p>
+        <button id="reopenOnboardingButton" class="secondary-button" type="button">Abrir bienvenida inicial</button>
+        <button id="removePetButton" class="secondary-button secondary-button--danger" type="button">Retirar mascota seleccionada</button>
+      </details>
+
+      <div class="diagnostic-card">
+        <div><strong>Diagnóstico del motor</strong><small>La página externa sigue disponible desde opera://extensions.</small></div>
+        <pre id="diagnosticsText">Iniciando diagnóstico…</pre>
+        <div class="button-grid">
+          <button id="recoverEngineButton" class="secondary-button" type="button">Reanudar motor</button>
+          <button id="copyDiagnosticsButton" class="secondary-button" type="button">Copiar diagnóstico</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-care" class="drawer-section" role="tabpanel" aria-labelledby="tab-care" aria-hidden="true" data-panel="care">
+      <div class="section-heading">
+        <div><strong>Centro de cuidados</strong><small>Cada mascota conserva sus propios medidores.</small></div>
+      </div>
+      <label class="field">
+        <span>Mascota seleccionada</span>
+        <select id="carePetSelect"></select>
+      </label>
+      <div class="care-avatar">
+        <span id="carePetEmoji">🐾</span>
+        <div><strong id="carePetName">Mascota</strong><small id="careMoodLabel">Se siente bien</small></div>
+      </div>
+      <div class="care-meters">
+        <div class="care-meter"><div><span>😊 Ánimo</span><strong id="happinessValue">0</strong></div><div class="meter"><i id="happinessBar"></i></div></div>
+        <div class="care-meter"><div><span>⚡ Energía</span><strong id="energyValue">0</strong></div><div class="meter"><i id="energyBar"></i></div></div>
+        <div class="care-meter"><div><span>💗 Cariño</span><strong id="affectionValue">0</strong></div><div class="meter"><i id="affectionBar"></i></div></div>
+      </div>
+      <div class="care-actions">
+        <button type="button" data-care-action="feed"><span>🍪</span><strong>Dar premio</strong><small id="feedCooldown">Listo</small></button>
+        <button type="button" data-care-action="pet"><span class="emoji-icon">✋</span><strong>Acariciar</strong><small id="petCooldown">Listo</small></button>
+        <button type="button" data-care-action="rest"><span>💤</span><strong>Descansar</strong><small id="restCooldown">Listo</small></button>
+      </div>
+      <p class="permission-note">Los medidores bajan lentamente con el tiempo, sin castigos ni pérdida de progreso.</p>
+    </section>
+
+    <section id="panel-shop" class="drawer-section" role="tabpanel" aria-labelledby="tab-shop" aria-hidden="true" data-panel="shop">
+      <div class="section-heading">
+        <div><strong>Tienda e inventario</strong><small>Sombreros y juguetes permanecen desbloqueados.</small></div>
+        <span class="wallet"><span class="gx-coin" aria-hidden="true"><i></i></span><strong id="shopCoinCount">0</strong></span>
+      </div>
+      <div class="shop-tabs">
+        <button class="shop-tab is-active" type="button" data-shop-tab="hats">Sombreros</button>
+        <button class="shop-tab" type="button" data-shop-tab="toys">Juguetes</button>
+        <button class="shop-tab" type="button" data-shop-tab="scenes">Fondos</button>
+        <button class="shop-tab" type="button" data-shop-tab="effects">Efectos</button>
+      </div>
+      <label id="shopPetField" class="field">
+        <span>Mascota seleccionada</span>
+        <select id="shopPetSelect"></select>
+      </label>
+      <div id="shopGrid" class="shop-grid"></div>
+      <button id="removeHatButton" class="secondary-button" type="button">Quitar sombrero</button>
+      <p id="shopNote" class="permission-note">Los cosméticos se renderizan como capas independientes.</p>
+    </section>
+
+
+    <section id="panel-collection" class="drawer-section" role="tabpanel" aria-labelledby="tab-collection" aria-hidden="true" data-panel="collection">
+      <div class="section-heading">
+        <div><strong>Colección GX</strong><small>Todo lo desbloqueado permanece en tu progreso.</small></div>
+        <span id="collectionSummary" class="achievement-summary">0/0</span>
+      </div>
+      <div class="collection-overview">
+        <div class="collection-ring"><strong id="collectionPercent">0%</strong><small>completado</small></div>
+        <div><strong id="collectionOwnedLabel">0 objetos encontrados</strong><small>Sombreros, juguetes, fondos y efectos.</small></div>
+      </div>
+      <div id="collectionCategories" class="collection-categories"></div>
+      <div id="collectionGrid" class="collection-grid"></div>
+    </section>
+
+    <section id="panel-missions" class="drawer-section" role="tabpanel" aria-labelledby="tab-missions" aria-hidden="true" data-panel="missions">
+      <div class="section-heading">
+        <div><strong>Misiones diarias</strong><small id="missionDateLabel">Se renuevan cada día.</small></div>
+        <span id="dailyMissionSummary" class="achievement-summary">0/3</span>
+      </div>
+      <div id="dailyMissionList" class="achievement-list"></div>
+      <div id="dailyBonusCard" class="daily-bonus-card"><span>⭐ Bonificación por completar las 3</span><strong id="dailyBonusStatus"><span class="gx-coin-amount" aria-label="12 monedas GX"><span aria-hidden="true">+</span><span class="gx-coin gx-coin--inline" aria-hidden="true"><i></i></span><span>12</span></span></strong></div>
+      <button id="claimMissionsButton" class="primary-button" type="button">Reclamar recompensas</button>
+      <p class="permission-note">Las misiones nunca bloquean funciones; solo añaden recompensas opcionales.</p>
+    </section>
+
+    <section id="panel-achievements" class="drawer-section" role="tabpanel" aria-labelledby="tab-achievements" aria-hidden="true" data-panel="achievements">
+      <div class="section-heading">
+        <div><strong>Logros</strong><small>Desbloquearlos entrega monedas.</small></div>
+        <span id="achievementSummary" class="achievement-summary">0/0</span>
+      </div>
+      <div id="achievementList" class="achievement-list"></div>
+    </section>
+
+    <section id="panel-environment" class="drawer-section" role="tabpanel" aria-labelledby="tab-environment" aria-hidden="true" data-panel="environment">
+      <div class="section-heading">
+        <div><strong>Ambiente vivo</strong><small>Automático funciona completamente sin conexión.</small></div>
+      </div>
+      <div class="environment-grid">
+        <label class="field"><span>Momento del día</span><select id="dayPhaseSelect"><option value="auto">Automático</option><option value="dawn">Amanecer</option><option value="day">Día</option><option value="dusk">Atardecer</option><option value="night">Noche</option></select></label>
+        <label class="field"><span>Estación</span><select id="seasonSelect"><option value="auto">Automática</option><option value="spring">Primavera</option><option value="summer">Verano</option><option value="autumn">Otoño</option><option value="winter">Invierno</option></select></label>
+        <label class="field"><span>Clima</span><select id="weatherSelect"><option value="auto">Automático local</option><option value="real">Real por ciudad</option><option value="clear">Despejado</option><option value="cloudy">Nublado</option><option value="rain">Lluvia</option><option value="storm">Tormenta</option><option value="snow">Nieve</option><option value="fog">Niebla</option></select></label>
+        <label class="field"><span>Intensidad visual</span><select id="ambientIntensitySelect"><option value="low">Suave</option><option value="normal">Normal</option><option value="high">Intensa</option></select></label>
+      </div>
+      <div id="sceneProfileCard" class="scene-profile-card">
+        <span id="sceneProfileBadge">Exterior completo</span>
+        <div><strong id="sceneProfileTitle">Parque vivo</strong><small id="sceneProfileDescription">El clima ocurre en todo el escenario.</small></div>
+      </div>
+      <div id="realWeatherCard" class="real-weather-card">
+        <div class="real-weather-card__heading"><div><strong>Clima real opcional</strong><small>Escribe una ciudad; no usa GPS ni ubicación precisa.</small></div><span id="realWeatherBadge">Desconectado</span></div>
+        <div class="weather-city-row">
+          <input id="weatherCityInput" type="text" maxlength="80" autocomplete="off" placeholder="Ej. Monterrey, México">
+          <button id="connectWeatherButton" class="secondary-button" type="button">Conectar</button>
+        </div>
+        <div id="realWeatherStatus" class="weather-status">El modo local continúa disponible sin conexión.</div>
+        <a class="weather-attribution" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Datos meteorológicos por Open-Meteo.com</a>
+      </div>
+      <label class="switch-row">
+        <span><strong>Reducir movimiento ambiental</strong><small>Detiene nubes, estrellas y clima sin detener las mascotas.</small></span>
+        <input id="reducedMotionToggle" type="checkbox">
+      </label>
+      <div class="prototype-note"><strong>Modo local:</strong> crea variaciones coherentes según fecha, hora y estación. <strong>Modo real:</strong> consulta solo la ciudad que escribas y conserva el último clima si pierdes conexión.</div>
+    </section>
+
+    <section id="panel-system" class="drawer-section" role="tabpanel" aria-labelledby="tab-system" aria-hidden="true" data-panel="system">
+      <div class="section-heading">
+        <div><strong>Sistema y accesibilidad</strong><small>Controles de lanzamiento sin modificar el comportamiento de las mascotas.</small></div>
+      </div>
+      <div class="system-status-grid system-status-grid--rc" aria-live="polite">
+        <div><span>Rendimiento</span><strong id="runtimePerformanceBadge">Equilibrado</strong><small id="runtimePerformanceDetail">Midiendo…</small></div>
+        <div><span>Guardado</span><strong id="storageStatus">Preparando</strong><small id="storageStatusDetail">Estado local</small></div>
+        <div><span>Sesión 1.0</span><strong id="releaseHealthBadge">Comprobando</strong><small id="releaseHealthDetail">Sin incidencias registradas</small></div>
+        <div><span>Recursos</span><strong id="assetHealthBadge">Correctos</strong><small id="assetHealthDetail">0 fallos visuales</small></div>
+      </div>
+      <label class="field">
+        <span>Tamaño de interfaz</span>
+        <select id="uiScaleSelect">
+          <option value="compact">Compacto</option>
+          <option value="normal">Normal</option>
+          <option value="large">Grande</option>
+        </select>
+      </label>
+      <label class="switch-row">
+        <span><strong>Contraste reforzado</strong><small>Aumenta bordes, fondos y estados de foco.</small></span>
+        <input id="highContrastToggle" type="checkbox">
+      </label>
+      <label class="switch-row">
+        <span><strong>Pausar al ocultar el panel</strong><small>Detiene frames y tareas visuales mientras la barra lateral está cerrada.</small></span>
+        <input id="pauseWhenHiddenToggle" type="checkbox" checked>
+      </label>
+      <label class="switch-row">
+        <span><strong>Rendimiento adaptativo</strong><small>Reduce solo adornos secundarios si los frames se vuelven lentos.</small></span>
+        <input id="adaptivePerformanceToggle" type="checkbox" checked>
+      </label>
+      <div class="privacy-card">
+        <span class="privacy-card__badge">Privacidad local</span>
+        <strong>GX Pets no usa GPS ni envía tu progreso.</strong>
+        <ul>
+          <li>El progreso se guarda en el almacenamiento local de Opera.</li>
+          <li>Los nombres de sitios requieren el permiso opcional de pestañas.</li>
+          <li>El clima real consulta únicamente la ciudad que escribas.</li>
+        </ul>
+      </div>
+      <div class="system-actions">
+        <button id="runHealthCheckButton" class="primary-button" type="button">Ejecutar revisión 1.0</button>
+        <button id="openDiagnosticsButton" class="secondary-button" type="button">Diagnóstico y respaldos</button>
+        <button id="saveNowButton" class="secondary-button" type="button">Guardar ahora</button>
+      </div>
+      <p class="permission-note">GX Pets v1.0.0 · versión estable. Solo almacenamiento local es obligatorio.</p>
+    </section>
+  </aside>
+
+  <section id="onboarding" class="onboarding" aria-hidden="true" aria-labelledby="onboardingTitle">
+    <div class="onboarding__backdrop" aria-hidden="true"></div>
+    <div class="onboarding__card" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+      <header class="onboarding__header">
+        <div class="onboarding__brand"><span>GX</span><strong>Pets</strong></div>
+        <button id="onboardingCloseButton" class="icon-button" type="button" aria-label="Cerrar bienvenida">✕</button>
+      </header>
+      <div class="onboarding__intro">
+        <span class="onboarding__eyebrow">Primera configuración</span>
+        <h1 id="onboardingTitle">Crea tu compañero GX</h1>
+        <p>Elige una mascota y un perfil visual. Podrás cambiar todo después desde Ajustes.</p>
+      </div>
+      <div class="onboarding__preview" aria-hidden="true">
+        <span id="onboardingPreviewEmoji">🐶</span>
+        <div><strong id="onboardingPreviewName">Akita</strong><small id="onboardingPreviewMeta">Perro · Mediano</small></div>
+      </div>
+      <div class="onboarding__form">
+        <label class="field"><span>Especie</span><select id="onboardingSpeciesSelect"></select></label>
+        <label class="field"><span>Color</span><select id="onboardingColorSelect"></select></label>
+        <label class="field onboarding__name-field"><span>Nombre</span><span class="onboarding__name-row"><input id="onboardingNameInput" type="text" maxlength="24" autocomplete="off" placeholder="Nombre de la mascota"><button id="onboardingRandomNameButton" class="secondary-button" type="button">🎲</button></span></label>
+        <label class="field"><span>Tamaño</span><select id="onboardingSizeSelect"><option value="small">Pequeño</option><option value="medium">Mediano</option><option value="large">Grande</option></select></label>
+        <label class="field onboarding__wide"><span>Perfil visual</span><select id="onboardingPerformanceSelect"><option value="balanced">Equilibrado</option><option value="quality">Más detalles</option><option value="calm">Movimiento reducido</option></select></label>
+        <label class="switch-row onboarding__wide"><span><strong>Seguir cursor</strong><small>Tu compañero puede reaccionar al movimiento dentro del escenario.</small></span><input id="onboardingCursorToggle" type="checkbox" checked></label>
+      </div>
+      <div class="onboarding__features">
+        <span>🎾 Juguetes físicos</span><span>🌦️ Ambiente vivo</span><span>💗 Cuidados</span><span>🏆 Misiones</span>
+      </div>
+      <footer class="onboarding__footer">
+        <button id="onboardingStartButton" class="primary-button" type="button">Comenzar con GX Pets</button>
+        <small>La selección no requiere permisos adicionales.</small>
+      </footer>
+    </div>
+  </section>
+
+  <script src="engine-bundle.js"></script>
+  <script src="sidebar.js"></script>
+</body>
+</html>

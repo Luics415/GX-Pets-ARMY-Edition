@@ -1,0 +1,12 @@
+node_modules/
+dist/
+apps/opera-sidebar/dist/
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+coverage/
+.vscode/
+.idea/
+release/*.tmp

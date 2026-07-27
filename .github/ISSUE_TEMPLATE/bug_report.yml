@@ -1,0 +1,40 @@
+name: Reporte de error
+description: Informa un comportamiento reproducible de GX Pets 1.0
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "No publiques contraseñas, respaldos completos ni información privada."
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      description: Enumera acciones exactas.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Resultado observado
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Diagnóstico externo
+      description: Pega solo lo necesario y revisa su contenido antes de enviarlo.
+      render: json
