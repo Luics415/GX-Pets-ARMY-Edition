@@ -47,3 +47,20 @@ test('cozy room and the v0.11.1 asset fallback remain present', () => {
   assert.match(css, /data-scene="cozy"\]\[data-weather="rain"\] \.cozy-room__outside--rain/);
   assert.match(renderer, /dataset\.assetFallback/);
 });
+
+test('purple room is a purchasable protected interior with dedicated layered art', () => {
+  const html = read('sidebar.html');
+  const css = read('sidebar.css');
+  const js = read('sidebar.js');
+  assert.match(html, /class="purple-room"/);
+  assert.match(html, /purple-room__records/);
+  assert.match(html, /purple-room__light-stick/);
+  assert.match(js, /'purple-room': \{ icon: '💜', name: 'Habitación violeta' \}/);
+  assert.match(js, /'purple-room': \{ id: 'interior'/);
+  assert.match(js, /id: 'scene-purple-room'.+price: 95.+assetKey: 'purple-room'/);
+  assert.match(css, /data-scene="purple-room"\] \.purple-room \{ display: block; \}/);
+  assert.match(css, /data-scene="purple-room"\]\[data-weather="rain"\] \.purple-room__outside--rain/);
+  assert.match(css, /data-scene="purple-room"\]\[data-weather="snow"\] \.purple-room__outside--snow/);
+  assert.match(css, /data-scene="purple-room"\]\[data-weather="fog"\] \.purple-room__outside--fog/);
+  assert.match(css, /data-reduced-motion="true"\] \.purple-room__lights i/);
+});
