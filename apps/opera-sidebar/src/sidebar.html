@@ -213,7 +213,7 @@
       <button id="tab-pet" class="drawer-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-pet" tabindex="0" data-panel-tab="pet">Mascota</button>
       <button id="tab-care" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-care" tabindex="-1" data-panel-tab="care">Cuidados</button>
       <button id="tab-shop" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-shop" tabindex="-1" data-panel-tab="shop">Tienda</button>
-      <button id="tab-collection" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-collection" tabindex="-1" data-panel-tab="collection">Colección</button>
+      <button id="tab-collection" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-collection" tabindex="-1" data-panel-tab="collection">Inventario</button>
       <button id="tab-missions" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-missions" tabindex="-1" data-panel-tab="missions">Misiones</button>
       <button id="tab-achievements" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-achievements" tabindex="-1" data-panel-tab="achievements">Logros</button>
       <button id="tab-environment" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-environment" tabindex="-1" data-panel-tab="environment">Ambiente</button>
@@ -347,7 +347,7 @@
 
     <section id="panel-shop" class="drawer-section" role="tabpanel" aria-labelledby="tab-shop" aria-hidden="true" data-panel="shop">
       <div class="section-heading">
-        <div><strong>Tienda e inventario</strong><small>Sombreros, accesorios y juguetes permanecen desbloqueados.</small></div>
+        <div><strong>Tienda GX</strong><small>Compra objetos nuevos; lo adquirido aparecerá en tu inventario.</small></div>
         <span class="wallet"><span class="gx-coin" aria-hidden="true"><i></i></span><strong id="shopCoinCount">0</strong></span>
       </div>
       <div class="shop-tabs">
@@ -370,14 +370,27 @@
 
     <section id="panel-collection" class="drawer-section" role="tabpanel" aria-labelledby="tab-collection" aria-hidden="true" data-panel="collection">
       <div class="section-heading">
-        <div><strong>Colección GX</strong><small>Todo lo desbloqueado permanece en tu progreso.</small></div>
+        <div><strong>Inventario GX</strong><small>Equipa aquí todo lo que ya compraste.</small></div>
         <span id="collectionSummary" class="achievement-summary">0/0</span>
       </div>
       <div class="collection-overview">
-        <div class="collection-ring"><strong id="collectionPercent">0%</strong><small>completado</small></div>
-        <div><strong id="collectionOwnedLabel">0 objetos encontrados</strong><small>Sombreros, accesorios, juguetes, fondos, efectos y discos.</small></div>
+        <div class="collection-ring"><strong id="collectionPercent">0</strong><small>objetos</small></div>
+        <div><strong id="collectionOwnedLabel">0 objetos disponibles</strong><small>Solo se muestran compras y objetos iniciales.</small></div>
       </div>
       <div id="collectionCategories" class="collection-categories"></div>
+      <div id="inventoryTabs" class="inventory-tabs" role="tablist" aria-label="Categorías del inventario">
+        <button class="shop-tab is-active" type="button" data-inventory-tab="all">Todo</button>
+        <button class="shop-tab" type="button" data-inventory-tab="hats">Sombreros</button>
+        <button class="shop-tab" type="button" data-inventory-tab="accessories">Accesorios</button>
+        <button class="shop-tab" type="button" data-inventory-tab="toys">Juguetes</button>
+        <button class="shop-tab" type="button" data-inventory-tab="scenes">Fondos</button>
+        <button class="shop-tab" type="button" data-inventory-tab="effects">Efectos</button>
+        <button class="shop-tab" type="button" data-inventory-tab="discs">Canciones</button>
+      </div>
+      <label id="inventoryPetField" class="field">
+        <span>Mascota seleccionada</span>
+        <select id="inventoryPetSelect"></select>
+      </label>
       <div id="collectionGrid" class="collection-grid"></div>
     </section>
 
@@ -406,15 +419,16 @@
       </div>
       <div id="musicPlayer" class="music-player" data-state="paused">
         <button id="musicToggleButton" class="music-player__toggle" type="button" aria-label="Reproducir música">▶</button>
-        <i id="musicNowDisc" class="music-disc music-player__disc" data-disc="violet-moon" aria-hidden="true"></i>
+        <i id="musicNowDisc" class="music-disc music-player__disc" data-disc="park-live" aria-hidden="true"></i>
         <div class="music-player__copy">
-          <strong id="musicTrackTitle">Luna violeta</strong>
+          <strong id="musicTrackTitle">Brisa del parque</strong>
           <small id="musicTrackStatus" role="status" aria-live="polite">Preparando pista local…</small>
         </div>
         <label class="music-player__volume">
           <span>Volumen</span>
           <input id="musicVolumeRange" type="range" min="0" max="100" step="1" value="32" aria-label="Volumen de la música">
         </label>
+        <button id="musicAmbientButton" class="music-player__ambient" type="button" disabled>🎧 Pista del fondo</button>
       </div>
       <div class="environment-grid">
         <label class="field"><span>Momento del día</span><select id="dayPhaseSelect"><option value="auto">Automático</option><option value="dawn">Amanecer</option><option value="day">Día</option><option value="dusk">Atardecer</option><option value="night">Noche</option></select></label>

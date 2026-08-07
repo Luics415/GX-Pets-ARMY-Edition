@@ -92,6 +92,9 @@
         collectionOwnedLabel: document.querySelector('#collectionOwnedLabel'),
         collectionCategories: document.querySelector('#collectionCategories'),
         collectionGrid: document.querySelector('#collectionGrid'),
+        inventoryTabs: [...document.querySelectorAll('[data-inventory-tab]')],
+        inventoryPetField: document.querySelector('#inventoryPetField'),
+        inventoryPetSelect: document.querySelector('#inventoryPetSelect'),
         dailyMissionList: document.querySelector('#dailyMissionList'),
         dailyMissionSummary: document.querySelector('#dailyMissionSummary'),
         missionDateLabel: document.querySelector('#missionDateLabel'),
@@ -112,6 +115,7 @@
         musicTrackTitle: document.querySelector('#musicTrackTitle'),
         musicTrackStatus: document.querySelector('#musicTrackStatus'),
         musicVolumeRange: document.querySelector('#musicVolumeRange'),
+        musicAmbientButton: document.querySelector('#musicAmbientButton'),
         sceneProfileCard: document.querySelector('#sceneProfileCard'),
         sceneProfileBadge: document.querySelector('#sceneProfileBadge'),
         sceneProfileTitle: document.querySelector('#sceneProfileTitle'),
@@ -196,18 +200,57 @@
         neon: { icon: '⚡', name: 'Aura neón' }
     });
     const MUSIC_LABELS = Object.freeze({
-        'violet-moon': { icon: '☾', name: 'Luna violeta' },
-        'pink-dawn': { icon: '◒', name: 'Amanecer rosa' },
-        starlight: { icon: '✦', name: 'Luz de estrellas' },
-        'spring-leaf': { icon: '❧', name: 'Primavera suave' },
-        'violet-city': { icon: '▥', name: 'Ciudad violeta' },
-        'pearl-aurora': { icon: '◇', name: 'Aurora perlada' }
+        'park-live': { icon: '♧', name: 'Brisa del parque', kind: 'ambient' },
+        'violet-moon': { icon: '☾', name: 'Luna violeta', kind: 'ambient' },
+        'pink-dawn': { icon: '◒', name: 'Amanecer rosa', kind: 'ambient' },
+        starlight: { icon: '✦', name: 'Luz de estrellas', kind: 'ambient' },
+        'spring-leaf': { icon: '❧', name: 'Primavera suave', kind: 'ambient' },
+        'violet-city': { icon: '▥', name: 'Ciudad violeta', kind: 'ambient' },
+        'pearl-aurora': { icon: '◇', name: 'Aurora perlada', kind: 'ambient' },
+        anpanman: { icon: '★', name: 'Anpanman', kind: 'song' },
+        '21st-century-girl': { icon: '☄', name: '21st Century Girl', kind: 'song' },
+        coffee: { icon: '☕', name: 'Coffee', kind: 'song' },
+        home: { icon: '⌂', name: 'HOME', kind: 'song' },
+        wings: { icon: '✧', name: 'Wings', kind: 'song' },
+        mikrokosmos: { icon: '✺', name: 'Mikrokosmos', kind: 'song' },
+        'make-it-right': { icon: '♡', name: 'Make It Right', kind: 'song' },
+        'two-three': { icon: '∴', name: '2! 3!', kind: 'song' },
+        'house-of-cards': { icon: '◈', name: 'House of Cards', kind: 'song' },
+        hooligan: { icon: '⚡', name: 'Hooligan', kind: 'song' }
+    });
+    const SCENE_MUSIC_MAP = Object.freeze({
+        park: 'park-live',
+        rooftop: 'violet-city',
+        forest: 'spring-leaf',
+        cozy: 'pink-dawn',
+        'purple-room': 'violet-moon',
+        'army-stadium': 'starlight',
+        'gx-city': 'pearl-aurora'
+    });
+    const SONG_DISC_KEYS = new Set([
+        'anpanman', '21st-century-girl', 'coffee', 'home', 'wings',
+        'mikrokosmos', 'make-it-right', 'two-three', 'house-of-cards', 'hooligan'
+    ]);
+    const SONG_TRACK_FILES = Object.freeze({
+        anpanman: 'unlockable/anpanman.mp3',
+        '21st-century-girl': 'unlockable/21st-century-girl.mp3',
+        coffee: 'unlockable/coffee.mp3',
+        home: 'unlockable/home.mp3',
+        wings: 'unlockable/wings.mp3',
+        mikrokosmos: 'unlockable/mikrokosmos.mp3',
+        'make-it-right': 'unlockable/make-it-right.mp3',
+        'two-three': 'unlockable/two-three.mp3',
+        'house-of-cards': 'unlockable/house-of-cards.mp3',
+        hooligan: 'unlockable/hooligan.mp3'
     });
     const MUSIC_TRACKS = Object.freeze({
-        'violet-moon': {
-            file: 'violet-moon.wav',
-            credit: 'Pista ambiental original · 1:04'
-        }
+        'park-live': { file: 'ambient-park.wav', credit: 'Pista ambiental original · Parque vivo · 1:04' },
+        'violet-city': { file: 'ambient-rooftop.wav', credit: 'Pista ambiental original · Azotea nocturna · 1:04' },
+        'spring-leaf': { file: 'ambient-forest.wav', credit: 'Pista ambiental original · Bosque encantado · 1:04' },
+        'pink-dawn': { file: 'ambient-cozy.wav', credit: 'Pista ambiental original · Habitación acogedora · 1:04' },
+        'violet-moon': { file: 'violet-moon.wav', credit: 'Pista ambiental original · Habitación violeta · 1:04' },
+        starlight: { file: 'ambient-stadium.wav', credit: 'Pista ambiental original · Estadio vivo · 1:04' },
+        'pearl-aurora': { file: 'ambient-gx-city.wav', credit: 'Pista ambiental original · Ciudad GX · 1:04' }
     });
     const WEATHER_ORIGINS = Object.freeze([
         'https://geocoding-api.open-meteo.com/*',
@@ -239,7 +282,8 @@
         richTabs: false,
         selectedPetId: undefined,
         selectedToy: 'tennis',
-        selectedDisc: 'violet-moon',
+        selectedDisc: 'park-live',
+        musicMode: 'ambient',
         musicEnabled: true,
         musicVolume: 0.32,
         dayPhase: 'auto',
@@ -316,12 +360,16 @@
         { id: 'effect-sparkles', name: 'Destellos', price: 35, slot: 'effect', assetKey: 'sparkles' },
         { id: 'effect-hearts', name: 'Corazones', price: 45, slot: 'effect', assetKey: 'hearts' },
         { id: 'effect-neon', name: 'Aura neón', price: 70, slot: 'effect', assetKey: 'neon' },
-        { id: 'music-violet-moon', name: 'Luna violeta', price: 0, slot: 'music', assetKey: 'violet-moon' },
-        { id: 'music-pink-dawn', name: 'Amanecer rosa', price: 25, slot: 'music', assetKey: 'pink-dawn' },
-        { id: 'music-starlight', name: 'Luz de estrellas', price: 35, slot: 'music', assetKey: 'starlight' },
-        { id: 'music-spring-leaf', name: 'Primavera suave', price: 45, slot: 'music', assetKey: 'spring-leaf' },
-        { id: 'music-violet-city', name: 'Ciudad violeta', price: 55, slot: 'music', assetKey: 'violet-city' },
-        { id: 'music-pearl-aurora', name: 'Aurora perlada', price: 70, slot: 'music', assetKey: 'pearl-aurora' }
+        { id: 'music-anpanman', name: 'Anpanman', price: 30, slot: 'music', assetKey: 'anpanman' },
+        { id: 'music-21st-century-girl', name: '21st Century Girl', price: 35, slot: 'music', assetKey: '21st-century-girl' },
+        { id: 'music-coffee', name: 'Coffee', price: 40, slot: 'music', assetKey: 'coffee' },
+        { id: 'music-home', name: 'HOME', price: 45, slot: 'music', assetKey: 'home' },
+        { id: 'music-wings', name: 'Wings', price: 50, slot: 'music', assetKey: 'wings' },
+        { id: 'music-mikrokosmos', name: 'Mikrokosmos', price: 55, slot: 'music', assetKey: 'mikrokosmos' },
+        { id: 'music-make-it-right', name: 'Make It Right', price: 60, slot: 'music', assetKey: 'make-it-right' },
+        { id: 'music-two-three', name: '2! 3!', price: 65, slot: 'music', assetKey: 'two-three' },
+        { id: 'music-house-of-cards', name: 'House of Cards', price: 75, slot: 'music', assetKey: 'house-of-cards' },
+        { id: 'music-hooligan', name: 'Hooligan', price: 85, slot: 'music', assetKey: 'hooligan' }
     ]);
     const collectionCatalog = new GX.CollectionCatalog(shopCatalog.list().map((item) => ({
         id: item.id,
@@ -341,6 +389,7 @@
     })));
     const weatherProvider = new GX.OpenMeteoWeatherProvider({ language: 'es' });
     let currentShopTab = 'hats';
+    let currentInventoryTab = 'all';
     let saveTimer;
     let toastTimer;
     let careRefreshTimer;
@@ -366,6 +415,7 @@
     let saveDirty = true;
     let saveInFlight = Promise.resolve();
     let lastSavedAt = 0;
+    const unavailableMusicTracks = new Set();
     let runtimePerformance = 'balanced';
     let averageFrameMs = 16.7;
     let slowFrameScore = 0;
@@ -496,13 +546,26 @@
     }
 
     function selectedMusicTrack() {
-        return MUSIC_TRACKS[settings.selectedDisc];
+        if (unavailableMusicTracks.has(settings.selectedDisc)) return undefined;
+        if (MUSIC_TRACKS[settings.selectedDisc]) return MUSIC_TRACKS[settings.selectedDisc];
+        const file = SONG_TRACK_FILES[settings.selectedDisc];
+        return file ? { file, credit: 'Canci\u00F3n desbloqueable \u00B7 archivo local' } : undefined;
+    }
+
+    function ambientDiscForScene(sceneId = settings.activeScene) {
+        return SCENE_MUSIC_MAP[sceneId] || SCENE_MUSIC_MAP.park;
+    }
+
+    function syncMusicToScene({ autoplay = false } = {}) {
+        settings.musicMode = 'ambient';
+        settings.selectedDisc = ambientDiscForScene();
+        applyMusicSelection({ autoplay });
     }
 
     function renderMusicPlayer(statusMessage = '') {
         if (!elements.musicPlayer || !elements.musicAudio) return;
         const track = selectedMusicTrack();
-        const label = MUSIC_LABELS[settings.selectedDisc] || MUSIC_LABELS['violet-moon'];
+        const label = MUSIC_LABELS[settings.selectedDisc] || MUSIC_LABELS['park-live'];
         const isPlaying = Boolean(track) && !elements.musicAudio.paused;
         elements.musicNowDisc.dataset.disc = settings.selectedDisc;
         elements.musicTrackTitle.textContent = label.name;
@@ -521,6 +584,13 @@
                 : settings.musicEnabled
                     ? 'Lista para reproducir en bucle'
                     : 'M\u00FAsica desactivada');
+        if (elements.musicAmbientButton) {
+            const usingAmbient = settings.musicMode !== 'song';
+            elements.musicAmbientButton.disabled = usingAmbient;
+            elements.musicAmbientButton.textContent = usingAmbient
+                ? `\uD83C\uDFA7 Pista de ${SCENE_LABELS[settings.activeScene]?.name || 'este fondo'}`
+                : '\u21A9 Volver a la pista del fondo';
+        }
     }
 
     function loadSelectedMusicTrack() {
@@ -552,9 +622,9 @@
             renderMusicPlayer();
             return true;
         } catch (error) {
-            renderMusicPlayer(quiet
-                ? 'Lista para iniciar con tu primera interacci\u00F3n'
-                : 'Opera requiere pulsar reproducir');
+            renderMusicPlayer(selectedMusicTrack()
+                ? (quiet ? 'Lista para iniciar con tu primera interacci\u00F3n' : 'Opera requiere pulsar reproducir')
+                : 'Pista local pendiente');
             return false;
         }
     }
@@ -1591,7 +1661,8 @@
         if (!['auto', 'real', 'clear', 'cloudy', 'rain', 'storm', 'snow', 'fog'].includes(settings.weather)) settings.weather = 'auto';
         if (!['low', 'normal', 'high'].includes(settings.ambientIntensity)) settings.ambientIntensity = 'normal';
         if (!Object.hasOwn(TOY_LABELS, settings.selectedToy)) settings.selectedToy = 'tennis';
-        if (!Object.hasOwn(MUSIC_LABELS, settings.selectedDisc)) settings.selectedDisc = 'violet-moon';
+        if (!Object.hasOwn(MUSIC_LABELS, settings.selectedDisc)) settings.selectedDisc = 'park-live';
+        if (!['ambient', 'song'].includes(settings.musicMode)) settings.musicMode = 'ambient';
         settings.musicEnabled = settings.musicEnabled !== false;
         settings.musicVolume = Number.isFinite(settings.musicVolume)
             ? Math.max(0, Math.min(1, settings.musicVolume))
@@ -1599,6 +1670,9 @@
         settings.reducedMotion = Boolean(settings.reducedMotion);
         settings.socialInteractions = settings.socialInteractions !== false;
         if (!Object.hasOwn(SCENE_LABELS, settings.activeScene)) settings.activeScene = 'park';
+        if (settings.musicMode === 'ambient') settings.selectedDisc = ambientDiscForScene(settings.activeScene);
+        else if (!SONG_DISC_KEYS.has(settings.selectedDisc)) settings.musicMode = 'ambient';
+        if (settings.musicMode === 'ambient') settings.selectedDisc = ambientDiscForScene(settings.activeScene);
         if (!Object.hasOwn(EFFECT_LABELS, settings.activeEffect)) settings.activeEffect = 'none';
         if (typeof settings.weatherCity !== 'string') settings.weatherCity = '';
         if (!Number.isFinite(settings.realWeatherUpdatedAt)) settings.realWeatherUpdatedAt = 0;
@@ -1876,10 +1950,10 @@
 
     function renderPetSelect() {
         const pets = [...engine.pets];
-        for (const select of [elements.petSelect, elements.shopPetSelect, elements.carePetSelect]) select.replaceChildren();
+        for (const select of [elements.petSelect, elements.shopPetSelect, elements.inventoryPetSelect, elements.carePetSelect]) select.replaceChildren();
         for (const pet of pets) {
             const label = `${pet.species.emoji} ${pet.name} · ${colorLabel(pet.color)}`;
-            for (const select of [elements.petSelect, elements.shopPetSelect, elements.carePetSelect]) {
+            for (const select of [elements.petSelect, elements.shopPetSelect, elements.inventoryPetSelect, elements.carePetSelect]) {
                 const option = document.createElement('option');
                 option.value = pet.id;
                 option.textContent = label;
@@ -1890,6 +1964,7 @@
         if (settings.selectedPetId) {
             elements.petSelect.value = settings.selectedPetId;
             elements.shopPetSelect.value = settings.selectedPetId;
+            elements.inventoryPetSelect.value = settings.selectedPetId;
             elements.carePetSelect.value = settings.selectedPetId;
         }
         elements.petNameInput.value = getSelectedPet()?.name || '';
@@ -1931,7 +2006,7 @@
                         ? settings.activeScene === item.assetKey
                         : item.slot === 'effect'
                             ? settings.activeEffect === item.assetKey
-                            : settings.selectedDisc === item.assetKey;
+                            : settings.musicMode === 'song' && settings.selectedDisc === item.assetKey;
             const card = document.createElement('article');
             card.className = `shop-card${equipped ? ' is-equipped' : ''}`;
             const preview = document.createElement('div');
@@ -2010,7 +2085,9 @@
                     settings.activeScene = item.assetKey;
                     if (!alreadyOwned && item.price > 0) advanceAchievement('scene-collector', 1);
                     applyEnvironmentVisuals(true);
+                    syncMusicToScene({ autoplay: settings.musicEnabled });
                 } else if (item.slot === 'music') {
+                    settings.musicMode = 'song';
                     settings.selectedDisc = item.assetKey;
                     applyMusicSelection({ autoplay: settings.musicEnabled });
                 } else {
@@ -2037,12 +2114,12 @@
                     : activeSlot === 'effect'
                         ? `Efecto activo: ${EFFECT_LABELS[settings.activeEffect]?.name}. Se reduce automáticamente al activar movimiento reducido.`
                         : `Disco preparado: ${MUSIC_LABELS[settings.selectedDisc]?.name}. La reproducción se activará al agregar su pista acústica local.`;
-        if (activeSlot === 'music' && MUSIC_TRACKS[settings.selectedDisc]) {
-            elements.shopNote.textContent = `Pista local disponible: ${MUSIC_LABELS[settings.selectedDisc]?.name}. Puede reproducirse en bucle desde Ambiente.`;
+        if (activeSlot === 'music') {
+            elements.shopNote.textContent = 'Las diez canciones son desbloqueables. Cada una espera un archivo local autorizado y aparece en Inventario despu\u00E9s de comprarla.';
         }
     }
 
-    function renderCollection() {
+    function renderCollectionLegacy() {
         if (!elements.collectionGrid) return;
         const progress = collectionCatalog.progress(profile);
         elements.collectionSummary.textContent = `${progress.owned}/${progress.total}`;
@@ -2081,6 +2158,157 @@
             name.textContent = definition.name;
             item.append(icon, name);
             elements.collectionGrid.appendChild(item);
+        }
+    }
+
+    function inventoryItemIsEquipped(item, pet = getSelectedPet()) {
+        if (item.slot === 'hat') return pet?.save().hatId === item.assetKey;
+        if (item.slot === 'hand') return pet?.save().handId === item.assetKey;
+        if (item.slot === 'toy') return settings.selectedToy === item.assetKey;
+        if (item.slot === 'scene') return settings.activeScene === item.assetKey;
+        if (item.slot === 'effect') return settings.activeEffect === item.assetKey;
+        return settings.musicMode === 'song' && settings.selectedDisc === item.assetKey;
+    }
+
+    function createInventoryPreview(item, pet) {
+        const preview = document.createElement('div');
+        preview.className = `inventory-card__preview shop-card__preview--${item.slot}`;
+        if (item.slot === 'hat') {
+            const image = document.createElement('img');
+            image.src = `${hatsBase}/${item.assetKey}/${pet.species.id}_idle.png`;
+            image.alt = '';
+            preview.appendChild(image);
+        } else if (item.slot === 'hand') {
+            const image = document.createElement('img');
+            image.src = `${handsBase}/${item.assetKey}.png`;
+            image.alt = '';
+            preview.appendChild(image);
+        } else if (item.slot === 'toy') {
+            preview.classList.add('shop-card__preview--toy');
+            preview.dataset.toy = item.assetKey;
+            preview.textContent = TOY_LABELS[item.assetKey]?.icon || '🧸';
+        } else if (item.slot === 'scene') {
+            const swatch = document.createElement('div');
+            swatch.className = 'scene-swatch';
+            swatch.dataset.scene = item.assetKey;
+            preview.appendChild(swatch);
+        } else if (item.slot === 'effect') {
+            const swatch = document.createElement('div');
+            swatch.className = 'effect-swatch';
+            swatch.textContent = EFFECT_LABELS[item.assetKey]?.icon || '✨';
+            preview.appendChild(swatch);
+        } else {
+            preview.classList.add('shop-card__preview--music');
+            const disc = document.createElement('i');
+            disc.className = 'music-disc';
+            disc.dataset.disc = item.assetKey;
+            preview.appendChild(disc);
+        }
+        return preview;
+    }
+
+    function equipInventoryItem(item) {
+        const pet = getSelectedPet();
+        const equipped = inventoryItemIsEquipped(item, pet);
+        if ((item.slot === 'hat' || item.slot === 'hand') && pet) {
+            engine.equipCosmetic(pet.id, item.slot, equipped ? undefined : item.assetKey);
+            if (!equipped) {
+                petProfiles.record(pet.id, 'cosmetic', item.assetKey);
+                advanceDailyMission('accessory', 1);
+            }
+        } else if (item.slot === 'toy') settings.selectedToy = item.assetKey;
+        else if (item.slot === 'scene') {
+            settings.activeScene = item.assetKey;
+            applyEnvironmentVisuals(true);
+            syncMusicToScene({ autoplay: settings.musicEnabled });
+        } else if (item.slot === 'effect') {
+            settings.activeEffect = item.assetKey;
+            applyEnvironmentVisuals(true);
+        } else if (item.slot === 'music') {
+            settings.musicMode = 'song';
+            settings.selectedDisc = item.assetKey;
+            applyMusicSelection({ autoplay: settings.musicEnabled });
+        }
+        showToast((item.slot === 'hat' || item.slot === 'hand') && equipped
+            ? `${item.name} retirado`
+            : `${item.name} seleccionado`);
+        refreshProductUi();
+        scheduleSave();
+    }
+
+    function renderCollection() {
+        if (!elements.collectionGrid) return;
+        const allItems = shopCatalog.list();
+        const ownedItems = allItems.filter((item) => item.price === 0 || profile.owns(item.id));
+        const slotByTab = { hats: 'hat', accessories: 'hand', toys: 'toy', scenes: 'scene', effects: 'effect', discs: 'music' };
+        const activeSlot = slotByTab[currentInventoryTab];
+        const pet = getSelectedPet();
+        const categoryLabels = {
+            hat: ['🎩', 'Sombreros'], hand: ['🔦', 'Accesorios'], toy: ['🧸', 'Juguetes'],
+            scene: ['🌄', 'Fondos'], effect: ['✨', 'Efectos'], music: ['◉', 'Canciones']
+        };
+
+        elements.collectionSummary.textContent = String(ownedItems.length);
+        elements.collectionPercent.textContent = String(ownedItems.length);
+        elements.collectionOwnedLabel.textContent = `${ownedItems.length} ${ownedItems.length === 1 ? 'objeto disponible' : 'objetos disponibles'}`;
+        for (const tab of elements.inventoryTabs) tab.classList.toggle('is-active', tab.dataset.inventoryTab === currentInventoryTab);
+        elements.inventoryPetField.hidden = !['all', 'hats', 'accessories'].includes(currentInventoryTab);
+
+        elements.collectionCategories.replaceChildren();
+        for (const [slot, [icon, label]] of Object.entries(categoryLabels)) {
+            const count = ownedItems.filter((item) => item.slot === slot).length;
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'collection-category inventory-category';
+            card.dataset.slot = slot;
+            card.innerHTML = `<span>${icon} ${label}</span><strong>${count}</strong>`;
+            card.addEventListener('click', () => {
+                currentInventoryTab = Object.entries(slotByTab).find(([, value]) => value === slot)?.[0] || 'all';
+                renderCollection();
+            });
+            elements.collectionCategories.appendChild(card);
+        }
+
+        const visibleItems = ownedItems.filter((item) => !activeSlot || item.slot === activeSlot);
+        elements.collectionGrid.replaceChildren();
+        if (!visibleItems.length) {
+            const empty = document.createElement('div');
+            empty.className = 'inventory-empty';
+            empty.textContent = 'Todav\u00EDa no tienes objetos de esta categor\u00EDa.';
+            elements.collectionGrid.appendChild(empty);
+            return;
+        }
+        for (const item of visibleItems) {
+            const compatible = !['hat', 'hand'].includes(item.slot)
+                || !item.speciesIds
+                || item.speciesIds.includes(pet.species.id);
+            const equipped = inventoryItemIsEquipped(item, pet);
+            const card = document.createElement('article');
+            card.className = `inventory-card${equipped ? ' is-equipped' : ''}`;
+            const preview = createInventoryPreview(item, pet);
+            const copy = document.createElement('div');
+            copy.className = 'inventory-card__copy';
+            const name = document.createElement('strong');
+            name.textContent = item.name;
+            const detail = document.createElement('small');
+            detail.textContent = item.slot === 'music'
+                ? `Pendiente: ${SONG_TRACK_FILES[item.assetKey]}`
+                : categoryLabels[item.slot]?.[1] || 'Objeto GX';
+            copy.append(name, detail);
+            const action = document.createElement('button');
+            action.type = 'button';
+            action.className = 'inventory-card__action';
+            action.disabled = !compatible || (equipped && !['hat', 'hand'].includes(item.slot));
+            action.textContent = !compatible
+                ? 'No compatible'
+                : equipped
+                    ? (['hat', 'hand'].includes(item.slot) ? 'Quitar' : 'Activo')
+                    : item.slot === 'music'
+                        ? 'Preparar'
+                        : 'Equipar';
+            action.addEventListener('click', () => equipInventoryItem(item));
+            card.append(preview, copy, action);
+            elements.collectionGrid.appendChild(card);
         }
     }
 
@@ -2437,11 +2665,11 @@
         profile.grantItem('toy-tennis');
         profile.grantItem('scene-park');
         profile.grantItem('effect-none');
-        profile.grantItem('music-violet-moon');
         if (settings.selectedToy !== 'tennis' && !profile.owns(`toy-${settings.selectedToy}`)) settings.selectedToy = 'tennis';
         if (!profile.owns(`scene-${settings.activeScene}`)) settings.activeScene = 'park';
         if (!profile.owns(`effect-${settings.activeEffect}`)) settings.activeEffect = 'none';
-        if (!profile.owns(`music-${settings.selectedDisc}`)) settings.selectedDisc = 'violet-moon';
+        if (settings.musicMode === 'song' && !profile.owns(`music-${settings.selectedDisc}`)) settings.musicMode = 'ambient';
+        if (settings.musicMode === 'ambient') settings.selectedDisc = ambientDiscForScene(settings.activeScene);
         if (engine.pets.length === 0) spawnConfiguredPet();
         if (!engine.pets.some((pet) => pet.id === settings.selectedPetId)) settings.selectedPetId = engine.pets[0]?.id;
         syncCustomizerFromSelectedPet();
@@ -2594,11 +2822,13 @@
         renderCare();
         renderPetProfile();
         renderShop();
+        renderCollection();
         scheduleSave();
     }
 
     elements.petSelect.addEventListener('change', () => selectPet(elements.petSelect.value));
     elements.shopPetSelect.addEventListener('change', () => selectPet(elements.shopPetSelect.value));
+    elements.inventoryPetSelect.addEventListener('change', () => selectPet(elements.inventoryPetSelect.value));
     elements.carePetSelect.addEventListener('change', () => selectPet(elements.carePetSelect.value));
     elements.renamePetButton.addEventListener('click', renameSelectedPet);
     elements.randomNameButton.addEventListener('click', randomizeSelectedPetName);
@@ -2620,6 +2850,12 @@
         tab.addEventListener('click', () => {
             currentShopTab = tab.dataset.shopTab;
             renderShop();
+        });
+    }
+    for (const tab of elements.inventoryTabs) {
+        tab.addEventListener('click', () => {
+            currentInventoryTab = tab.dataset.inventoryTab;
+            renderCollection();
         });
     }
     elements.removeHatButton.addEventListener('click', () => {
@@ -2711,9 +2947,19 @@
         renderMusicPlayer();
         scheduleSave();
     });
+    elements.musicAmbientButton?.addEventListener('click', () => {
+        syncMusicToScene({ autoplay: settings.musicEnabled });
+        renderCollection();
+        scheduleSave();
+        showToast(`Pista de ${SCENE_LABELS[settings.activeScene]?.name || 'fondo'} activada`);
+    });
     elements.musicAudio?.addEventListener('play', () => renderMusicPlayer());
     elements.musicAudio?.addEventListener('pause', () => renderMusicPlayer());
-    elements.musicAudio?.addEventListener('error', () => renderMusicPlayer('No se encontr\u00F3 la pista local'));
+    elements.musicAudio?.addEventListener('error', () => {
+        const trackKey = elements.musicAudio.dataset.track;
+        if (SONG_DISC_KEYS.has(trackKey)) unavailableMusicTracks.add(trackKey);
+        renderMusicPlayer(SONG_DISC_KEYS.has(trackKey) ? 'Pista local pendiente' : 'No se encontr\u00F3 la pista local');
+    });
     document.addEventListener('pointerdown', (event) => {
         if (event.target instanceof Element && event.target.closest('#musicToggleButton')) return;
         if (settings.musicEnabled && elements.musicAudio?.paused && selectedMusicTrack()) {

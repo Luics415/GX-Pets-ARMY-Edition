@@ -35,6 +35,21 @@ test('ARMY Edition keeps all six approved mini-disc bitmap designs', () => {
   }
 });
 
+test('ARMY Edition adds one park ambience disc and ten transparent unlockable song discs', () => {
+  const ambient = fs.readFileSync(path.join(root,'apps','opera-sidebar','src','assets','discs','ambient-park.png'));
+  assert.equal(ambient.readUInt32BE(16),128);
+  assert.equal(ambient.readUInt32BE(20),128);
+  assert.equal(ambient[25],6);
+  for (const disc of ['anpanman','21st-century-girl','coffee','home','wings','mikrokosmos','make-it-right','two-three','house-of-cards','hooligan']) {
+    const file = path.join(root,'apps','opera-sidebar','src','assets','discs','unlockable',`${disc}.png`);
+    const data = fs.readFileSync(file);
+    assert.ok(data.length > 20_000, `low-detail song disc: ${disc}`);
+    assert.equal(data.readUInt32BE(16),128);
+    assert.equal(data.readUInt32BE(20),128);
+    assert.equal(data[25],6);
+  }
+});
+
 test('1.0 rooftop varies aircraft by day phase, weather and performance', () => {
   const css = read('apps/opera-sidebar/src/sidebar.css');
   assert.match(css,/rooftop-plane-pass-night/);

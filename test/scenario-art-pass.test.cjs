@@ -101,40 +101,71 @@ test('ARMY Edition shop includes four original pixel-art handheld concert beacon
   }
 });
 
-test('ARMY Edition shop includes six collectible mini discs prepared for offline music', () => {
+test('each scene owns a dedicated ambient disc outside the shop', () => {
   const html = read('sidebar.html');
   const css = read('sidebar.css');
   const js = read('sidebar.js');
-  assert.match(html, /data-shop-tab="discs"/);
-  assert.match(css, /\.music-disc\[data-disc="pearl-aurora"\]/);
-  for (const assetKey of ['violet-moon','pink-dawn','starlight','spring-leaf','violet-city','pearl-aurora']) {
-    assert.match(js, new RegExp(`id: 'music-${assetKey}'.+slot: 'music'.+assetKey: '${assetKey}'`));
-    assert.match(css, new RegExp(`assets/discs/${assetKey}\\.png`));
+  const sceneDiscs = {
+    'park-live': 'ambient-park', 'violet-city': 'violet-city', 'spring-leaf': 'spring-leaf',
+    'pink-dawn': 'pink-dawn', 'violet-moon': 'violet-moon', starlight: 'starlight', 'pearl-aurora': 'pearl-aurora'
+  };
+  for (const [assetKey, fileName] of Object.entries(sceneDiscs)) {
+    assert.match(js, new RegExp(`['"]?${assetKey}['"]?`));
+    assert.match(css, new RegExp(`assets/discs/${fileName}\\.png`));
   }
-  assert.match(js, /selectedDisc: 'violet-moon'/);
-  assert.match(js, /La reproducción se activará al agregar su pista acústica local/);
+  assert.match(js, /park: 'park-live'/);
+  assert.match(js, /rooftop: 'violet-city'/);
+  assert.match(js, /'purple-room': 'violet-moon'/);
+  assert.doesNotMatch(js, /id: 'music-violet-moon'/);
+  assert.match(html, /id="musicAmbientButton"/);
 });
 
-test('offline music player loops an original local track and persists its controls', () => {
+test('shop contains ten separate unlockable song discs and inventory controls', () => {
   const html = read('sidebar.html');
   const css = read('sidebar.css');
   const js = read('sidebar.js');
-  const trackPath = path.join(source, 'assets', 'audio', 'violet-moon.wav');
-  const wav = fs.readFileSync(trackPath);
+  const songKeys = [
+    'anpanman','21st-century-girl','coffee','home','wings',
+    'mikrokosmos','make-it-right','two-three','house-of-cards','hooligan'
+  ];
+  assert.match(html, /data-shop-tab="discs"/);
+  assert.match(html, /data-inventory-tab="discs"/);
+  assert.match(html, />Inventario</);
+  assert.match(js, /function equipInventoryItem/);
+  for (const assetKey of songKeys) {
+    assert.match(js, new RegExp(`id: 'music-${assetKey}'.+slot: 'music'.+assetKey: '${assetKey}'`));
+    assert.match(css, new RegExp(`assets/discs/unlockable/${assetKey}\\.png`));
+    assert.equal(fs.existsSync(path.join(source, 'assets', 'discs', 'unlockable', `${assetKey}.png`)), true);
+  }
+});
+
+test('offline music player loops seven original scene tracks and persists its controls', () => {
+  const html = read('sidebar.html');
+  const css = read('sidebar.css');
+  const js = read('sidebar.js');
+  const trackFiles = [
+    'ambient-park.wav','ambient-rooftop.wav','ambient-forest.wav','ambient-cozy.wav',
+    'violet-moon.wav','ambient-stadium.wav','ambient-gx-city.wav'
+  ];
 
   assert.match(html, /id="musicAudio"[^>]+loop/);
   assert.match(html, /id="musicToggleButton"/);
   assert.match(html, /id="musicVolumeRange"/);
   assert.match(js, /file: 'violet-moon\.wav'/);
+  assert.match(js, /selectedDisc: 'park-live'/);
+  assert.match(js, /musicMode: 'ambient'/);
   assert.match(js, /musicEnabled: true/);
   assert.match(js, /musicVolume: 0\.32/);
   assert.match(js, /elements\.musicAudio\.loop = true/);
   assert.match(js, /applyMusicSelection\(\{ autoplay: settings\.musicEnabled \}\)/);
   assert.match(css, /music-player\[data-state="playing"\]/);
   assert.match(css, /music-player\[data-reduced-motion="true"\]/);
-  assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
-  assert.equal(wav.toString('ascii', 8, 12), 'WAVE');
-  assert.equal(wav.readUInt16LE(22), 1);
-  assert.equal(wav.readUInt32LE(24), 22050);
-  assert.ok(wav.length > 2_000_000);
+  for (const file of trackFiles) {
+    const wav = fs.readFileSync(path.join(source, 'assets', 'audio', file));
+    assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+    assert.equal(wav.toString('ascii', 8, 12), 'WAVE');
+    assert.equal(wav.readUInt16LE(22), 1);
+    assert.equal(wav.readUInt32LE(24), 22050);
+    assert.ok(wav.length > 2_000_000);
+  }
 });

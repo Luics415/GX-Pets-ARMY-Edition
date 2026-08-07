@@ -10,6 +10,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #0a0b12; color: #f8f8ff; }
 button, select, input { font: inherit; }
 button { color: inherit; }
@@ -288,12 +289,23 @@ button:disabled { opacity: .48; cursor: default; }
   filter: drop-shadow(0 4px 4px rgba(0,0,0,.42)) drop-shadow(0 0 4px rgba(154,92,221,.3));
   image-rendering: pixelated;
 }
+.music-disc[data-disc="park-live"] { background-image: url('./assets/discs/ambient-park.png'); }
 .music-disc[data-disc="violet-moon"] { background-image: url('./assets/discs/violet-moon.png'); }
 .music-disc[data-disc="pink-dawn"] { background-image: url('./assets/discs/pink-dawn.png'); }
 .music-disc[data-disc="starlight"] { background-image: url('./assets/discs/starlight.png'); }
 .music-disc[data-disc="spring-leaf"] { background-image: url('./assets/discs/spring-leaf.png'); }
 .music-disc[data-disc="violet-city"] { background-image: url('./assets/discs/violet-city.png'); }
 .music-disc[data-disc="pearl-aurora"] { background-image: url('./assets/discs/pearl-aurora.png'); }
+.music-disc[data-disc="anpanman"] { background-image: url('./assets/discs/unlockable/anpanman.png'); }
+.music-disc[data-disc="21st-century-girl"] { background-image: url('./assets/discs/unlockable/21st-century-girl.png'); }
+.music-disc[data-disc="coffee"] { background-image: url('./assets/discs/unlockable/coffee.png'); }
+.music-disc[data-disc="home"] { background-image: url('./assets/discs/unlockable/home.png'); }
+.music-disc[data-disc="wings"] { background-image: url('./assets/discs/unlockable/wings.png'); }
+.music-disc[data-disc="mikrokosmos"] { background-image: url('./assets/discs/unlockable/mikrokosmos.png'); }
+.music-disc[data-disc="make-it-right"] { background-image: url('./assets/discs/unlockable/make-it-right.png'); }
+.music-disc[data-disc="two-three"] { background-image: url('./assets/discs/unlockable/two-three.png'); }
+.music-disc[data-disc="house-of-cards"] { background-image: url('./assets/discs/unlockable/house-of-cards.png'); }
+.music-disc[data-disc="hooligan"] { background-image: url('./assets/discs/unlockable/hooligan.png'); }
 .music-player { display: grid; grid-template-columns: 38px 46px minmax(0,1fr); align-items: center; gap: 9px; padding: 11px; border: 1px solid rgba(182,123,255,.3); border-radius: 13px; background: radial-gradient(circle at 22% 20%,rgba(139,92,246,.16),transparent 45%),rgba(0,0,0,.2); box-shadow: inset 0 0 22px rgba(139,92,246,.035); }
 .music-player__toggle { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(202,163,255,.42); border-radius: 50%; color: #fff; background: linear-gradient(145deg,#7c3bb5,#37204f); box-shadow: 0 0 13px rgba(168,89,234,.28); cursor: pointer; font-size: 13px; }
 .music-player__toggle:hover { border-color: rgba(226,202,255,.82); box-shadow: 0 0 16px rgba(190,111,255,.46); }
@@ -307,6 +319,9 @@ button:disabled { opacity: .48; cursor: default; }
 .music-player__copy small { color: var(--text-muted); font-size: 9px; line-height: 1.35; }
 .music-player__volume { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 9px; color: var(--text-muted); font-size: 9px; }
 .music-player__volume input { width: 100%; accent-color: #b26aec; cursor: pointer; }
+.music-player__ambient { grid-column: 1 / -1; padding: 7px 9px; border: 1px solid rgba(45,226,230,.2); border-radius: 8px; color: #bff8ff; background: rgba(45,226,230,.055); cursor: pointer; font-size: 9px; font-weight: 800; }
+.music-player__ambient:not(:disabled):hover { border-color: rgba(45,226,230,.5); background: rgba(45,226,230,.1); }
+.music-player__ambient:disabled { color: var(--text-muted); background: transparent; }
 @keyframes music-disc-spin { to { transform: rotate(360deg); } }
 .care-avatar { display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid rgba(255,255,255,.09); border-radius: 12px; background: linear-gradient(135deg, rgba(255,27,141,.08), rgba(45,226,230,.05)); }
 .care-avatar > span { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(45,226,230,.22); border-radius: 14px; background: rgba(0,0,0,.24); font-size: 27px; }
@@ -445,7 +460,21 @@ button:disabled { opacity: .48; cursor: default; }
 .collection-category small { color: var(--text-muted); }
 .collection-mini-progress { height: 5px; margin-top: 7px; overflow: hidden; border-radius: 99px; background: rgba(0,0,0,.28); }
 .collection-mini-progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--gx-pink), var(--gx-cyan)); }
-.collection-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.inventory-tabs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: rgba(0,0,0,.16); }
+.inventory-category { display: flex; align-items: center; justify-content: space-between; gap: 7px; color: #fff; cursor: pointer; text-align: left; }
+.inventory-category:hover { border-color: rgba(45,226,230,.3); background: rgba(45,226,230,.055); }
+.inventory-category strong { color: var(--gx-cyan); font-size: 11px; }
+.collection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.inventory-card { min-width: 0; display: grid; grid-template-rows: auto 1fr auto; gap: 7px; padding: 8px; border: 1px solid var(--line); border-radius: 11px; background: linear-gradient(155deg,rgba(255,255,255,.035),rgba(0,0,0,.18)); }
+.inventory-card.is-equipped { border-color: rgba(45,226,230,.34); box-shadow: inset 0 0 0 1px rgba(45,226,230,.08); }
+.inventory-card__preview { min-height: 66px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: rgba(0,0,0,.16); }
+.inventory-card__preview img { max-width: 74px; max-height: 62px; object-fit: contain; image-rendering: pixelated; }
+.inventory-card__copy { min-width: 0; display: grid; gap: 3px; }
+.inventory-card__copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; }
+.inventory-card__copy small { min-height: 21px; overflow-wrap: anywhere; color: var(--text-muted); font-size: 8px; line-height: 1.3; }
+.inventory-card__action { width: 100%; padding: 7px; border: 1px solid rgba(45,226,230,.2); border-radius: 8px; color: #fff; background: rgba(45,226,230,.06); cursor: pointer; font-size: 8px; font-weight: 900; }
+.inventory-card__action:not(:disabled):hover { border-color: rgba(45,226,230,.48); background: rgba(45,226,230,.11); }
+.inventory-empty { grid-column: 1 / -1; padding: 18px 12px; border: 1px dashed var(--line); border-radius: 11px; color: var(--text-muted); text-align: center; font-size: 10px; }
 .collection-item { min-width: 0; display: grid; place-items: center; gap: 5px; padding: 9px 5px; border: 1px solid var(--line); border-radius: 10px; background: rgba(0,0,0,.14); text-align: center; }
 .collection-item.is-locked { opacity: .4; filter: grayscale(.8); }
 .collection-item__icon { font-size: 23px; }
