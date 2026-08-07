@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -58,10 +59,15 @@ def headphones(d, cx, head_top):
 
 DRAWERS={'party':party,'crown':crown,'wizard':wizard,'cap':cap,'headphones':headphones}
 OUT.mkdir(parents=True,exist_ok=True)
-for key,drawer in DRAWERS.items():
-    folder=OUT/key; folder.mkdir(parents=True,exist_ok=True)
-    for anim,(cx,top) in ANIMS.items():
-        im=Image.new('RGBA',(174,115),(0,0,0,0)); d=ImageDraw.Draw(im)
-        drawer(d,cx,top)
-        im.save(folder/f'dog_{anim}.png')
-print(f'Generated {len(DRAWERS)*len(ANIMS)} hat overlays at {OUT}')
+generate_legacy = '--legacy' in sys.argv
+if generate_legacy:
+    for key,drawer in DRAWERS.items():
+        folder=OUT/key; folder.mkdir(parents=True,exist_ok=True)
+        for anim,(cx,top) in ANIMS.items():
+            im=Image.new('RGBA',(174,115),(0,0,0,0)); d=ImageDraw.Draw(im)
+            drawer(d,cx,top)
+            im.save(folder/f'dog_{anim}.png')
+
+legacy_total = len(DRAWERS) * len(ANIMS) if generate_legacy else 0
+print(f'Generated {legacy_total} legacy hat overlays at {OUT}')
+print('Handheld ARMY Edition accessories use approved transparent assets and are not regenerated here.')

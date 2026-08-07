@@ -1,37 +1,51 @@
-# Pruebas y validación
+# Pruebas y criterios de aceptación
 
-## Suite automatizada
-
-La versión 1.0 supera **83 pruebas automatizadas**. La suite cubre grafos de comportamiento, estados, persistencia, IDs, targets, pelota, cuidados, misiones, economía, relaciones, clima, UI, accesibilidad, assets, cangrejos, sombreros, azotea, diagnóstico y regresiones históricas.
+## Puerta automatizada
 
 ```bash
-npm test
+npm run verify
 ```
 
-## Simulación prolongada
+La verificación completa compila TypeScript, ejecuta las pruebas unitarias y de contrato, audita documentación y assets, corre la simulación prolongada y revisa el paquete final.
 
-```bash
-npm run soak
-```
+Las áreas cubiertas incluyen:
 
-La configuración de lanzamiento ejecuta 500 000 actualizaciones deterministas con varias mascotas, targets, pelotas y ciclos de restauración.
+- grafos de comportamiento, estados y game loop;
+- serialización, restauración y migraciones 1–7;
+- especies, colores, GIF y cosméticos;
+- cuidados, relaciones, economía, misiones y logros;
+- tienda, inventario, escenas, clima y eventos;
+- sistema estacional 2.0, matriz de siete fondos e invierno del Bosque encantado;
+- accesibilidad de overlays y panel estrecho;
+- manifiesto de Opera, PWA, service worker y bóveda IndexedDB;
+- regresiones visuales conocidas.
 
-## Auditoría visual
+## Validación manual en Opera GX
 
-```bash
-npm run audit:visual
-```
+1. Cargar `apps/opera-sidebar/dist` sin errores.
+2. Abrir, ocultar y reabrir el panel.
+3. Probar 1–4 mascotas y todas las especies.
+4. Comprar, equipar y retirar sombreros y accesorios de mano.
+5. Cambiar los siete fondos y confirmar su pista ambiental.
+6. Recorrer las cuatro estaciones en cada fondo y verificar que el clima se mantenga independiente.
+7. Confirmar que los interiores limitan clima y partículas exteriores a sus ventanas.
+8. Confirmar que tienda e inventario están separados.
+9. Participar en un evento y verificar una sola recompensa.
+10. Cerrar Opera, reabrir y comprobar restauración.
+11. Revisar diagnósticos y ausencia de crecimiento continuo de memoria.
 
-Comprueba **142 GIF** obligatorios, 70 overlays, seis colores de cangrejo, dimensiones válidas y ausencia de assets retirados del gato.
+## Validación manual en iPhone
 
-## Validación manual
+1. Abrir la URL por HTTPS en Safari.
+2. Añadir la app a pantalla de inicio y confirmar modo standalone.
+3. Abrir sin conexión después de una carga completa.
+4. Importar una pista con nombre válido y otra desconocida.
+5. Confirmar el contador, el estado del disco y reproducción después de un toque.
+6. Cerrar la app, reabrir y confirmar que el blob sigue disponible.
+7. Sustituir la misma canción y confirmar que se reproduce la nueva copia.
+8. Vaciar la bóveda y confirmar que progreso y discos permanecen.
+9. Verificar orientación vertical, áreas seguras y ancho de 320–430 px.
 
-Las APIs y la composición final deben probarse en Opera GX. Revisa:
+## Criterios de rechazo
 
-- abrir, ocultar y reabrir el panel;
-- suspensión y reanudación;
-- varias mascotas;
-- todos los escenarios y climas;
-- compras, misiones y restauración de respaldo;
-- diagnóstico externo;
-- ausencia de crecimiento continuo de memoria.
+No se publica si hay pérdida de progreso, audio privado dentro del paquete público, permisos obligatorios adicionales, archivos musicales rastreados por Git, errores de consola al iniciar, contenido cortado en móvil o fallos en cualquier paso de `npm run verify`.

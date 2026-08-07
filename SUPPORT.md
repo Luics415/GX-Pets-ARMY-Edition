@@ -2,7 +2,7 @@
 
 Antes de reportar un problema:
 
-1. Comprueba que la versión sea `1.0.0`.
+1. Comprueba que la versión sea `2.0.0`.
 2. Recarga desde `opera://extensions`.
 3. Abre **Opciones de extensión** y ejecuta la revisión 1.0.
 4. Consulta [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).

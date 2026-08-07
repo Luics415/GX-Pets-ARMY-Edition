@@ -2,8 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GX Pets</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120a22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GX Pets ARMY">
+  <title>GX-Pets-ARMY-Edition</title>
+  <link rel="manifest" href="web-app-manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="sidebar.css">
 </head>
 <body data-ui-scale="normal" data-high-contrast="false">
@@ -66,6 +72,68 @@
           <div class="cozy-room__basket"></div>
           <div class="cozy-room__foreground"></div>
         </div>
+        <div class="purple-room" aria-hidden="true">
+          <div class="purple-room__wall"></div>
+          <div class="purple-room__ceiling"></div>
+          <div class="purple-room__window">
+            <div class="purple-room__view"></div>
+            <div class="purple-room__outside purple-room__outside--rain"></div>
+            <div class="purple-room__outside purple-room__outside--snow"></div>
+            <div class="purple-room__outside purple-room__outside--fog"></div>
+            <div class="purple-room__outside purple-room__outside--flash"></div>
+            <div class="purple-room__window-frame"></div>
+            <div class="purple-room__window-sill"></div>
+          </div>
+          <div class="purple-room__curtain purple-room__curtain--left"></div>
+          <div class="purple-room__curtain purple-room__curtain--right"></div>
+          <div class="purple-room__lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="purple-room__shelf">
+            <i class="purple-room__light-stick purple-room__light-stick--one"></i>
+            <i class="purple-room__light-stick purple-room__light-stick--two"></i>
+            <i class="purple-room__light-stick purple-room__light-stick--three"></i>
+            <i class="purple-room__light-stick purple-room__light-stick--four"></i>
+          </div>
+          <div class="purple-room__records"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="purple-room__display-shelf">
+            <i class="purple-room__shelf-star"></i>
+            <span class="purple-room__shelf-plant"><i></i><i></i><i></i></span>
+          </div>
+          <div class="purple-room__pixel-logo">
+            <span class="purple-room__pixel-mark"><i></i><i></i></span>
+            <b>BTS</b>
+          </div>
+          <div class="purple-room__bed"><i></i><span></span></div>
+          <div class="purple-room__desk"><i></i><span></span></div>
+          <div class="purple-room__rug"></div>
+          <div class="purple-room__lamp"><i></i></div>
+          <div class="purple-room__stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="purple-room__foreground"></div>
+        </div>
+        <div class="army-stadium" aria-hidden="true">
+          <div class="army-stadium__sky"></div>
+          <div class="army-stadium__hero"><strong>BTS</strong><small>ARMY STADIUM</small></div>
+          <div class="army-stadium__roof"><i></i><i></i><i></i></div>
+          <div class="army-stadium__stands army-stadium__stands--far"></div>
+          <div class="army-stadium__crowd">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="army-stadium__scoreboard"><i></i><span>LIVE</span><i></i></div>
+          <div class="army-stadium__stage">
+            <i class="army-stadium__screen army-stadium__screen--left"></i>
+            <span class="army-stadium__army-mark"><i></i><i></i></span>
+            <i class="army-stadium__screen army-stadium__screen--right"></i>
+          </div>
+          <div class="army-stadium__spotlights">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div class="army-stadium__runway"><i></i></div>
+          <div class="army-stadium__light-ring"></div>
+          <div class="army-stadium__confetti">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="army-stadium__foreground"></div>
+        </div>
         <div class="rooftop-world" aria-hidden="true">
           <div class="rooftop-world__haze"></div>
           <div class="rooftop-world__plane"><i class="rooftop-world__plane-body"></i><i class="rooftop-world__plane-trail"></i></div>
@@ -77,6 +145,7 @@
           <div class="rooftop-world__utility"><i></i><i></i></div>
           <div class="rooftop-world__rail"></div>
           <div class="rooftop-world__puddles"></div>
+          <div class="rooftop-world__autumn-lantern"><i></i></div>
           <div class="rooftop-world__foreground"></div>
         </div>
         <div class="forest-world" aria-hidden="true">
@@ -101,12 +170,26 @@
           <div class="gx-city-world__shop"><i></i><span>GX</span></div>
           <div class="gx-city-world__sign gx-city-world__sign--cyan">PETS</div>
           <div class="gx-city-world__sign gx-city-world__sign--pink">PLAY</div>
+          <div class="gx-city-world__sign gx-city-world__sign--violet">MUSIC</div>
+          <div class="gx-city-world__sign gx-city-world__sign--amber">LIVE</div>
+          <div class="gx-city-world__sign gx-city-world__sign--green">DREAM</div>
+          <div class="gx-city-world__sign gx-city-world__sign--luics">LUICS</div>
+          <div class="gx-city-world__sign gx-city-world__sign--azlynn">AZLYNN</div>
           <div class="gx-city-world__lamp gx-city-world__lamp--left"><i></i></div>
           <div class="gx-city-world__lamp gx-city-world__lamp--right"><i></i></div>
+          <div class="gx-city-world__autumn-pumpkins"><i></i><i></i><i></i></div>
           <div class="gx-city-world__street"></div>
           <div class="gx-city-world__crosswalk"></div>
           <div class="gx-city-world__reflections"></div>
           <div class="gx-city-world__foreground"></div>
+        </div>
+        <div class="season-atmosphere season-atmosphere--back" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="season-atmosphere season-atmosphere--front" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i class="season-particle--autumn"></i><i class="season-particle--autumn"></i><i class="season-particle--autumn"></i>
+          <i class="season-particle--autumn"></i><i class="season-particle--autumn"></i><i class="season-particle--autumn"></i>
         </div>
         <div class="scene-vignette"></div>
         <div class="weather-fx weather-fx--rain"></div>
@@ -122,6 +205,10 @@
       <div id="cursorMarker" class="cursor-marker" title="Objetivo del cursor" hidden></div>
       <div id="toyBall" class="toy-ball" data-toy="tennis" title="Juguete" hidden></div>
       <div id="particleLayer" class="particle-layer" aria-hidden="true"></div>
+      <div id="communityEventLayer" class="community-event-layer" aria-hidden="true" hidden>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <div class="community-event-layer__banner"><span id="communityEventSceneIcon">✦</span><strong id="communityEventSceneTitle">Evento comunitario</strong></div>
+      </div>
       <div class="floor"><span></span></div>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </section>
@@ -136,11 +223,13 @@
     </footer>
   </main>
 
+  <audio id="musicAudio" preload="metadata" loop></audio>
+
   <aside id="settingsPanel" class="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
     <div class="settings__header">
       <div>
         <strong id="settingsTitle">GX Pets</strong>
-        <small>Opera GX Sidebar v1.0.0</small>
+        <small>Opera GX Sidebar v2.0.0</small>
       </div>
       <button id="closeSettingsButton" class="icon-button" type="button" aria-label="Cerrar panel">✕</button>
     </div>
@@ -149,9 +238,10 @@
       <button id="tab-pet" class="drawer-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-pet" tabindex="0" data-panel-tab="pet">Mascota</button>
       <button id="tab-care" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-care" tabindex="-1" data-panel-tab="care">Cuidados</button>
       <button id="tab-shop" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-shop" tabindex="-1" data-panel-tab="shop">Tienda</button>
-      <button id="tab-collection" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-collection" tabindex="-1" data-panel-tab="collection">Colección</button>
+      <button id="tab-collection" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-collection" tabindex="-1" data-panel-tab="collection">Inventario</button>
       <button id="tab-missions" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-missions" tabindex="-1" data-panel-tab="missions">Misiones</button>
       <button id="tab-achievements" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-achievements" tabindex="-1" data-panel-tab="achievements">Logros</button>
+      <button id="tab-events" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-events" tabindex="-1" data-panel-tab="events">Eventos</button>
       <button id="tab-environment" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-environment" tabindex="-1" data-panel-tab="environment">Ambiente</button>
       <button id="tab-system" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-system" tabindex="-1" data-panel-tab="system">Sistema</button>
     </nav>
@@ -283,14 +373,16 @@
 
     <section id="panel-shop" class="drawer-section" role="tabpanel" aria-labelledby="tab-shop" aria-hidden="true" data-panel="shop">
       <div class="section-heading">
-        <div><strong>Tienda e inventario</strong><small>Sombreros y juguetes permanecen desbloqueados.</small></div>
+        <div><strong>Tienda GX</strong><small>Compra objetos nuevos; lo adquirido aparecerá en tu inventario.</small></div>
         <span class="wallet"><span class="gx-coin" aria-hidden="true"><i></i></span><strong id="shopCoinCount">0</strong></span>
       </div>
       <div class="shop-tabs">
         <button class="shop-tab is-active" type="button" data-shop-tab="hats">Sombreros</button>
+        <button class="shop-tab" type="button" data-shop-tab="accessories">Accesorios</button>
         <button class="shop-tab" type="button" data-shop-tab="toys">Juguetes</button>
         <button class="shop-tab" type="button" data-shop-tab="scenes">Fondos</button>
         <button class="shop-tab" type="button" data-shop-tab="effects">Efectos</button>
+        <button class="shop-tab" type="button" data-shop-tab="discs">Discos</button>
       </div>
       <label id="shopPetField" class="field">
         <span>Mascota seleccionada</span>
@@ -304,14 +396,27 @@
 
     <section id="panel-collection" class="drawer-section" role="tabpanel" aria-labelledby="tab-collection" aria-hidden="true" data-panel="collection">
       <div class="section-heading">
-        <div><strong>Colección GX</strong><small>Todo lo desbloqueado permanece en tu progreso.</small></div>
+        <div><strong>Inventario GX</strong><small>Equipa aquí todo lo que ya compraste.</small></div>
         <span id="collectionSummary" class="achievement-summary">0/0</span>
       </div>
       <div class="collection-overview">
-        <div class="collection-ring"><strong id="collectionPercent">0%</strong><small>completado</small></div>
-        <div><strong id="collectionOwnedLabel">0 objetos encontrados</strong><small>Sombreros, juguetes, fondos y efectos.</small></div>
+        <div class="collection-ring"><strong id="collectionPercent">0</strong><small>objetos</small></div>
+        <div><strong id="collectionOwnedLabel">0 objetos disponibles</strong><small>Solo se muestran compras y objetos iniciales.</small></div>
       </div>
       <div id="collectionCategories" class="collection-categories"></div>
+      <div id="inventoryTabs" class="inventory-tabs" role="tablist" aria-label="Categorías del inventario">
+        <button class="shop-tab is-active" type="button" data-inventory-tab="all">Todo</button>
+        <button class="shop-tab" type="button" data-inventory-tab="hats">Sombreros</button>
+        <button class="shop-tab" type="button" data-inventory-tab="accessories">Accesorios</button>
+        <button class="shop-tab" type="button" data-inventory-tab="toys">Juguetes</button>
+        <button class="shop-tab" type="button" data-inventory-tab="scenes">Fondos</button>
+        <button class="shop-tab" type="button" data-inventory-tab="effects">Efectos</button>
+        <button class="shop-tab" type="button" data-inventory-tab="discs">Canciones</button>
+      </div>
+      <label id="inventoryPetField" class="field">
+        <span>Mascota seleccionada</span>
+        <select id="inventoryPetSelect"></select>
+      </label>
       <div id="collectionGrid" class="collection-grid"></div>
     </section>
 
@@ -334,10 +439,60 @@
       <div id="achievementList" class="achievement-list"></div>
     </section>
 
+    <section id="panel-events" class="drawer-section" role="tabpanel" aria-labelledby="tab-events" aria-hidden="true" data-panel="events">
+      <div class="section-heading">
+        <div><strong>Eventos comunitarios</strong><small>Una experiencia diferente cada día, completamente sin conexión.</small></div>
+        <span class="event-cycle-count">14 en rotación</span>
+      </div>
+      <article id="communityEventHero" class="community-event-hero">
+        <div class="community-event-hero__eyebrow"><span>EVENTO DE HOY</span><small id="communityEventCountdown">Cambia a medianoche</small></div>
+        <div class="community-event-hero__title"><span id="communityEventIcon" aria-hidden="true">✦</span><div><strong id="communityEventTitle">Evento comunitario</strong><small id="communityEventScene">Parque vivo · Noche</small></div></div>
+        <p id="communityEventDescription">La comunidad se reúne para compartir un momento especial.</p>
+        <div class="community-event-hero__reward"><span>Recompensa de participación</span><strong id="communityEventReward">+10 GX</strong></div>
+        <button id="communityEventJoinButton" class="primary-button community-event-hero__action" type="button">Entrar al evento</button>
+      </article>
+      <div class="event-subheading"><strong>Próximos eventos</strong><small>El calendario avanza automáticamente.</small></div>
+      <div id="communityEventUpcoming" class="community-event-upcoming"></div>
+      <div class="event-subheading"><strong>Ciclo completo</strong><small>Las 14 experiencias vuelven a rotar sin repetirse cada día.</small></div>
+      <div id="communityEventCycle" class="community-event-cycle"></div>
+    </section>
+
     <section id="panel-environment" class="drawer-section" role="tabpanel" aria-labelledby="tab-environment" aria-hidden="true" data-panel="environment">
       <div class="section-heading">
         <div><strong>Ambiente vivo</strong><small>Automático funciona completamente sin conexión.</small></div>
       </div>
+      <div id="musicPlayer" class="music-player" data-state="paused">
+        <button id="musicToggleButton" class="music-player__toggle" type="button" aria-label="Reproducir música">▶</button>
+        <i id="musicNowDisc" class="music-disc music-player__disc" data-disc="park-live" aria-hidden="true"></i>
+        <div class="music-player__copy">
+          <strong id="musicTrackTitle">Brisa del parque</strong>
+          <small id="musicTrackStatus" role="status" aria-live="polite">Preparando pista local…</small>
+        </div>
+        <label class="music-player__volume">
+          <span>Volumen</span>
+          <input id="musicVolumeRange" type="range" min="0" max="100" step="1" value="32" aria-label="Volumen de la música">
+        </label>
+      </div>
+      <div class="music-library-heading">
+        <div><strong>Biblioteca musical</strong><small>La pista ambiental cambia junto con el fondo.</small></div>
+        <span id="musicLibraryCount">1 disponible</span>
+      </div>
+      <section id="privateMusicVault" class="private-music-vault" aria-labelledby="privateMusicVaultTitle">
+        <div class="private-music-vault__heading">
+          <div>
+            <strong id="privateMusicVaultTitle">Bóveda musical privada</strong>
+            <small>Importa desde Archivos. Las canciones quedan en este dispositivo y nunca se suben a GX Pets.</small>
+          </div>
+          <span id="privateMusicVaultCount">0/11 guardadas</span>
+        </div>
+        <input id="privateMusicInput" class="visually-hidden" type="file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/*" multiple>
+        <div class="private-music-vault__actions">
+          <button id="importPrivateMusicButton" class="secondary-button" type="button">Importar canciones</button>
+          <button id="clearPrivateMusicButton" class="secondary-button secondary-button--danger" type="button" disabled>Vaciar bóveda</button>
+        </div>
+        <div id="privateMusicVaultStatus" class="private-music-vault__status" role="status" aria-live="polite">Puedes seleccionar las 11 canciones a la vez.</div>
+      </section>
+      <div id="musicLibrary" class="music-library" role="list" aria-label="Canciones disponibles"></div>
       <div class="environment-grid">
         <label class="field"><span>Momento del día</span><select id="dayPhaseSelect"><option value="auto">Automático</option><option value="dawn">Amanecer</option><option value="day">Día</option><option value="dusk">Atardecer</option><option value="night">Noche</option></select></label>
         <label class="field"><span>Estación</span><select id="seasonSelect"><option value="auto">Automática</option><option value="spring">Primavera</option><option value="summer">Verano</option><option value="autumn">Otoño</option><option value="winter">Invierno</option></select></label>
@@ -408,7 +563,7 @@
         <button id="openDiagnosticsButton" class="secondary-button" type="button">Diagnóstico y respaldos</button>
         <button id="saveNowButton" class="secondary-button" type="button">Guardar ahora</button>
       </div>
-      <p class="permission-note">GX Pets v1.0.0 · versión estable. Solo almacenamiento local es obligatorio.</p>
+      <p class="permission-note">GX-Pets-ARMY-Edition v2.0.0 · versión estable. Solo almacenamiento local es obligatorio.</p>
     </section>
   </aside>
 

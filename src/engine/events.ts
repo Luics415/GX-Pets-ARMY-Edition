@@ -10,5 +10,5 @@ export interface EngineEvents extends Record<string, unknown> {
     petsBecameFriends: { first: Pet; second: Pet };
     ballCaught: { pet: Pet };
     virtualTargetCaught: { pet: Pet; kind: VirtualTargetKind; targetId?: string };
-    cosmeticEquipped: { pet: Pet; slot: 'skin' | 'hat'; itemId?: string };
+    cosmeticEquipped: { pet: Pet; slot: 'skin' | 'hat' | 'hand'; itemId?: string };
 }

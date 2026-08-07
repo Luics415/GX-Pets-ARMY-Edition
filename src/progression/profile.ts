@@ -1,4 +1,4 @@
-export type CosmeticSlot = 'skin' | 'hat';
+export type CosmeticSlot = 'skin' | 'hat' | 'hand';
 
 export interface AchievementProgress {
     id: string;

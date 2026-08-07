@@ -24,7 +24,7 @@ test('v0.11.1 styles opened select lists with the GX dark palette', () => {
 test('v0.11.1 keeps the scene and stable product systems untouched', () => {
   const html = read('sidebar.html');
   const js = read('sidebar.js');
-  assert.match(html, /Opera GX Sidebar v1\.0\.0/);
+  assert.match(html, /Opera GX Sidebar v2\.0\.0/);
   assert.match(html, /class="cozy-room"/);
   assert.match(js, /version: 7/);
   assert.match(js, /function applyEnvironmentVisuals/);

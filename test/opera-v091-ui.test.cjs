@@ -28,7 +28,7 @@ test('v0.11.0 sidebar preserves identity and adds collection controls', () => {
         assert.match(html, new RegExp(`id="${id}"`));
         assert.match(js, new RegExp(id));
     }
-    assert.match(html, /Opera GX Sidebar v1\.0\.0/);
+    assert.match(html, /Opera GX Sidebar v2\.0\.0/);
     assert.match(js, /version: 7/);
     assert.match(js, /new GX\.PetProfileSystem/);
     assert.match(js, /new GX\.PetSocialSystem/);
@@ -53,10 +53,10 @@ test('manual day phase and season overrides are reapplied after every renderer f
     assert.ok(seasonWrite < unchangedGuard, 'season must be reapplied before the unchanged-key guard');
 });
 
-test('v0.11.0 exposes four shop categories and preserves manual environment overrides', () => {
+test('ARMY Edition exposes six shop categories and preserves manual environment overrides', () => {
     const html = fs.readFileSync(path.join(source, 'sidebar.html'), 'utf8');
     const js = fs.readFileSync(path.join(source, 'sidebar.js'), 'utf8');
-    for (const tab of ['hats', 'toys', 'scenes', 'effects']) {
+    for (const tab of ['hats', 'accessories', 'toys', 'scenes', 'effects', 'discs']) {
         assert.match(html, new RegExp(`data-shop-tab="${tab}"`));
     }
     assert.match(html, /value="real">Real por ciudad/);

@@ -46,6 +46,7 @@ test('cosmetics survive an engine save and restore', () => {
     });
     const pet = engine.spawn({ speciesId: 'dog', color: 'red', name: 'Pixel' });
     engine.equipCosmetic(pet.id, 'hat', 'hat-wizard');
+    engine.equipCosmetic(pet.id, 'hand', 'violet-beacon-v1');
     const snapshot = engine.save();
 
     const restored = new GxPetsEngine({
@@ -55,6 +56,7 @@ test('cosmetics survive an engine save and restore', () => {
     });
     restored.restore(snapshot);
     assert.equal(restored.renderSnapshots()[0].cosmetics.hatId, 'hat-wizard');
+    assert.equal(restored.renderSnapshots()[0].cosmetics.handId, 'violet-beacon-v1');
 });
 
 test('a pet can follow and catch a virtual cursor target', () => {

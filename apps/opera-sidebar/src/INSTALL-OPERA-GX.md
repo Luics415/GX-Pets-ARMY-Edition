@@ -1,4 +1,4 @@
-# Instalar GX Pets 1.0.0
+# Instalar GX-Pets-ARMY-Edition 2.0.0
 
 1. Extrae el ZIP en una carpeta permanente.
 2. Abre `opera://extensions`.

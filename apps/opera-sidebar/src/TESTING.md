@@ -1,4 +1,4 @@
-# Prueba manual de GX Pets 1.0.0
+# Prueba manual de GX-Pets-ARMY-Edition 2.0.0
 
 - Ejecutar la revisión 1.0 y confirmar que todos los checks pasan.
 - Probar cuatro mascotas, pelota, cursor, pestañas y notificaciones.

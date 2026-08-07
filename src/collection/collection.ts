@@ -1,6 +1,6 @@
 import type { PlayerProfile } from '../progression/profile';
 
-export type CollectionCategory = 'hat' | 'toy' | 'scene' | 'effect';
+export type CollectionCategory = 'hat' | 'hand' | 'toy' | 'scene' | 'effect' | 'music';
 
 export interface CollectionItemDefinition {
     id: string;
@@ -44,7 +44,7 @@ export class CollectionCatalog {
     }
 
     progress(profile: PlayerProfile): CollectionProgress {
-        const categories: CollectionCategory[] = ['hat', 'toy', 'scene', 'effect'];
+        const categories: CollectionCategory[] = ['hat', 'hand', 'toy', 'scene', 'effect', 'music'];
         const categoryProgress = categories.map((category) => {
             const items = this.list(category);
             const owned = items.filter((item) => profile.owns(item.id)).length;

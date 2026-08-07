@@ -1,24 +1,24 @@
-# Política de privacidad de GX Pets 1.0
+# Política de privacidad
 
-GX Pets está diseñado como una extensión local.
+GX-Pets-ARMY-Edition 2.0 funciona de forma local y no opera un servidor de cuentas, analítica ni publicidad.
 
-## Datos almacenados
+## Datos guardados
 
-En `chrome.storage.local` se guardan mascotas, nombres, configuración, progreso, monedas, inventario, misiones, logros, relaciones, cuidados, respaldos y métricas técnicas locales de sesión.
+La aplicación guarda en el dispositivo progreso, mascotas, preferencias, inventario, misiones, eventos y diagnósticos recientes. Opera GX usa `chrome.storage.local`; la PWA usa almacenamiento web del origen.
 
-## Datos que no se recopilan
+Las canciones importadas se guardan como blobs en IndexedDB. No se incluyen en exportaciones de progreso, Cache Storage ni solicitudes de red.
 
-GX Pets no incorpora analítica, publicidad, identificación de usuario, seguimiento entre sitios ni venta de datos. No solicita GPS.
+## Acceso opcional
 
-## Permisos opcionales
+- **Pestañas:** permite reacciones al sitio activo dentro de Opera GX.
+- **Clima real:** envía únicamente la ciudad escrita por la persona usuaria a Open-Meteo.
 
-- `tabs`: permite reacciones específicas al título, dominio o favicon de la pestaña activa. Puede retirarse desde la interfaz.
-- Open-Meteo: se concede únicamente cuando se conecta una ciudad. Se envía el texto escrito por el usuario al servicio de geocodificación y luego se consulta el clima mediante coordenadas.
+La aplicación no solicita GPS, contactos, cámara, micrófono ni acceso general al sistema de archivos. El selector musical entrega solo los archivos elegidos explícitamente.
 
-## Diagnóstico
+## Eliminación
 
-El diagnóstico contiene estado técnico del panel, mascotas, frames, errores de assets, permisos y almacenamiento. No está diseñado para registrar contenido de páginas, contraseñas ni historial completo. El usuario decide cuándo copiarlo o compartirlo.
+**Reiniciar todo** borra el progreso del juego. **Vaciar bóveda** elimina las copias musicales de IndexedDB sin borrar discos ni progreso. Desinstalar la extensión o eliminar los datos del sitio puede borrar el almacenamiento correspondiente.
 
-## Eliminación y exportación
+## Música privada
 
-La página de opciones permite exportar, importar, restaurar un respaldo de seguridad o borrar el estado local.
+Los archivos importados permanecen bajo control del navegador y del dispositivo. El repositorio público no contiene canciones comerciales y el service worker excluye la ruta reservada para pistas desbloqueables.

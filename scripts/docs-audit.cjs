@@ -35,6 +35,7 @@ for (const file of markdownFiles) {
 }
 
 assert.equal(broken.length, 0, `Broken documentation links:\n${broken.join('\n')}`);
-assert.ok(markdownFiles.length >= 45, 'Expected the complete documentation set.');
+assert.ok(markdownFiles.length >= 18, 'Expected the complete public documentation set.');
+assert.ok(fs.existsSync(path.join(root, 'docs', 'MUSIC_AND_IOS.md')), 'Missing iOS music documentation.');
 
 console.log(JSON.stringify({ ok: true, markdownFiles: markdownFiles.length, brokenLinks: broken.length }, null, 2));

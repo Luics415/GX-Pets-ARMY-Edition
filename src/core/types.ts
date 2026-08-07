@@ -52,6 +52,7 @@ export interface BallSnapshot {
 export interface EquippedCosmetics {
     skinId?: string;
     hatId?: string;
+    handId?: string;
 }
 
 export interface PetRenderSnapshot {
@@ -87,4 +88,5 @@ export interface PetSaveData {
     friendId?: string;
     skinId?: string;
     hatId?: string;
+    handId?: string;
 }
