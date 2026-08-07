@@ -55,6 +55,9 @@ test('purple room is a purchasable protected interior with dedicated layered art
   assert.match(html, /class="purple-room"/);
   assert.match(html, /purple-room__records/);
   assert.match(html, /purple-room__light-stick/);
+  assert.match(html, /purple-room__light-stick--four/);
+  assert.match(html, /purple-room__display-shelf/);
+  assert.match(html, /purple-room__pixel-logo/);
   assert.match(js, /'purple-room': \{ icon: '💜', name: 'Habitación violeta' \}/);
   assert.match(js, /'purple-room': \{ id: 'interior'/);
   assert.match(js, /id: 'scene-purple-room'.+price: 95.+assetKey: 'purple-room'/);
@@ -63,4 +66,6 @@ test('purple room is a purchasable protected interior with dedicated layered art
   assert.match(css, /data-scene="purple-room"\]\[data-weather="snow"\] \.purple-room__outside--snow/);
   assert.match(css, /data-scene="purple-room"\]\[data-weather="fog"\] \.purple-room__outside--fog/);
   assert.match(css, /data-reduced-motion="true"\] \.purple-room__lights i/);
+  assert.match(css, /\.purple-room__pixel-mark i:first-child/);
+  assert.match(css, /\.purple-room__shelf-star/);
 });
