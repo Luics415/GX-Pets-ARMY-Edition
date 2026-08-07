@@ -259,19 +259,19 @@ export class Pet {
     }
 
     equipCosmetic(
-        slot: 'skin' | 'hat',
+        slot: 'skin' | 'hat' | 'hand',
         itemId: string | undefined,
         events?: EventBus<EngineEvents>,
     ): void {
-        if (slot === 'skin') {
-            this.cosmetics = itemId === undefined
-                ? { ...(this.cosmetics.hatId ? { hatId: this.cosmetics.hatId } : {}) }
-                : { ...this.cosmetics, skinId: itemId };
-        } else {
-            this.cosmetics = itemId === undefined
-                ? { ...(this.cosmetics.skinId ? { skinId: this.cosmetics.skinId } : {}) }
-                : { ...this.cosmetics, hatId: itemId };
-        }
+        const key: keyof EquippedCosmetics = slot === 'skin'
+            ? 'skinId'
+            : slot === 'hat'
+                ? 'hatId'
+                : 'handId';
+        const cosmetics = { ...this.cosmetics };
+        if (itemId === undefined) delete cosmetics[key];
+        else cosmetics[key] = itemId;
+        this.cosmetics = cosmetics;
         events?.emit('cosmeticEquipped', itemId === undefined
             ? { pet: this, slot }
             : { pet: this, slot, itemId });
@@ -332,6 +332,7 @@ export class Pet {
             ...withFriend,
             ...(this.cosmetics.skinId ? { skinId: this.cosmetics.skinId } : {}),
             ...(this.cosmetics.hatId ? { hatId: this.cosmetics.hatId } : {}),
+            ...(this.cosmetics.handId ? { handId: this.cosmetics.handId } : {}),
         };
     }
 }

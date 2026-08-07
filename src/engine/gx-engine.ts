@@ -187,7 +187,7 @@ export class GxPetsEngine {
         this.world.consumeTarget(kind);
     }
 
-    equipCosmetic(petId: string, slot: 'skin' | 'hat', itemId?: string): boolean {
+    equipCosmetic(petId: string, slot: 'skin' | 'hat' | 'hand', itemId?: string): boolean {
         const pet = this.petsById.get(petId);
         if (!pet) return false;
         pet.equipCosmetic(slot, itemId, this.events);
@@ -224,6 +224,7 @@ export class GxPetsEngine {
                 cosmetics: {
                     ...(saved.skinId ? { skinId: saved.skinId } : {}),
                     ...(saved.hatId ? { hatId: saved.hatId } : {}),
+                    ...(saved.handId ? { handId: saved.handId } : {}),
                 },
             });
             pet.recoverState(saved.state, this.world);

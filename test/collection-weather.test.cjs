@@ -8,22 +8,27 @@ test('collection catalog summarizes owned items by category', () => {
   profile.grantItem('toy-tennis');
   profile.grantItem('scene-park');
   profile.grantItem('music-violet-moon');
+  profile.grantItem('hand-violet-beacon');
   const catalog = new GX.CollectionCatalog([
     { id: 'toy-tennis', name: 'Pelota', category: 'toy' },
     { id: 'toy-yarn', name: 'Ovillo', category: 'toy' },
     { id: 'scene-park', name: 'Parque', category: 'scene' },
     { id: 'effect-paws', name: 'Huellas', category: 'effect' },
     { id: 'music-violet-moon', name: 'Luna violeta', category: 'music' },
+    { id: 'hand-violet-beacon', name: 'Faro violeta', category: 'hand' },
   ]);
   const progress = catalog.progress(profile);
-  assert.equal(progress.owned, 3);
-  assert.equal(progress.total, 5);
-  assert.equal(progress.completion, 0.6);
+  assert.equal(progress.owned, 4);
+  assert.equal(progress.total, 6);
+  assert.equal(progress.completion, 4 / 6);
   assert.deepEqual(progress.categories.find((entry) => entry.category === 'toy'), {
     category: 'toy', owned: 1, total: 2, completion: 0.5,
   });
   assert.deepEqual(progress.categories.find((entry) => entry.category === 'music'), {
     category: 'music', owned: 1, total: 1, completion: 1,
+  });
+  assert.deepEqual(progress.categories.find((entry) => entry.category === 'hand'), {
+    category: 'hand', owned: 1, total: 1, completion: 1,
   });
 });
 

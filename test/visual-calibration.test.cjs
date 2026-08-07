@@ -16,16 +16,22 @@ test('1.0 preserves calibrated crab hats on a 150x90 species canvas', () => {
   }
 });
 
-test('ARMY Edition provides four original concert beacons for dog and crab animations', () => {
-  const hats = ['violet-beacon-v1','prism-beacon-v2','dual-orbit-v3','aurora-orbit-v4'];
-  const animations = ['idle','walk','walk_fast','with_ball','swipe','run','lie'];
-  for (const hat of hats) {
-    for (const species of ['dog','crab']) {
-      for (const animation of animations) {
-        const file = path.join(root,'apps','opera-sidebar','src','assets','hats',hat,`${species}_${animation}.png`);
-        assert.ok(fs.existsSync(file), `missing ${hat} overlay for ${species} ${animation}`);
-      }
-    }
+test('ARMY Edition provides four detailed transparent handheld concert beacons', () => {
+  for (const accessory of ['violet-beacon-v1','prism-beacon-v2','dual-orbit-v3','aurora-orbit-v4']) {
+    const file = path.join(root,'apps','opera-sidebar','src','assets','hand-accessories',`${accessory}.png`);
+    const data = fs.readFileSync(file);
+    assert.ok(data.length > 1_000, `low-detail accessory asset: ${accessory}`);
+    assert.ok(data.readUInt32BE(16) >= 45, `accessory is too narrow: ${accessory}`);
+    assert.equal(data.readUInt32BE(20),96);
+  }
+});
+
+test('ARMY Edition keeps all six approved mini-disc bitmap designs', () => {
+  for (const disc of ['violet-moon','pink-dawn','starlight','spring-leaf','violet-city','pearl-aurora']) {
+    const file = path.join(root,'apps','opera-sidebar','src','assets','discs',`${disc}.png`);
+    const data = fs.readFileSync(file);
+    assert.equal(data.readUInt32BE(16),128);
+    assert.equal(data.readUInt32BE(20),128);
   }
 });
 

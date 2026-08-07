@@ -89,10 +89,15 @@ test('ARMY stadium is a purchasable live venue with protected performance effect
   assert.match(css, /data-runtime-performance="constrained"\] \.army-stadium__confetti/);
 });
 
-test('ARMY Edition shop includes four original pixel-art concert beacons', () => {
+test('ARMY Edition shop includes four original pixel-art handheld concert beacons', () => {
+  const html = read('sidebar.html');
   const js = read('sidebar.js');
+  const renderer = fs.readFileSync(path.resolve(__dirname, '..', 'src', 'renderer', 'dom-gif-renderer.ts'), 'utf8');
+  assert.match(html, /data-shop-tab="accessories"/);
+  assert.match(renderer, /snapshot\.cosmetics\?\.handId/);
+  assert.match(renderer, /syncHandLayout/);
   for (const assetKey of ['violet-beacon-v1','prism-beacon-v2','dual-orbit-v3','aurora-orbit-v4']) {
-    assert.match(js, new RegExp(`id: 'hat-${assetKey}'.+slot: 'hat'.+assetKey: '${assetKey}'`));
+    assert.match(js, new RegExp(`id: 'hat-${assetKey}'.+slot: 'hand'.+assetKey: '${assetKey}'`));
   }
 });
 
@@ -104,6 +109,7 @@ test('ARMY Edition shop includes six collectible mini discs prepared for offline
   assert.match(css, /\.music-disc\[data-disc="pearl-aurora"\]/);
   for (const assetKey of ['violet-moon','pink-dawn','starlight','spring-leaf','violet-city','pearl-aurora']) {
     assert.match(js, new RegExp(`id: 'music-${assetKey}'.+slot: 'music'.+assetKey: '${assetKey}'`));
+    assert.match(css, new RegExp(`assets/discs/${assetKey}\\.png`));
   }
   assert.match(js, /selectedDisc: 'violet-moon'/);
   assert.match(js, /La reproducción se activará al agregar su pista acústica local/);

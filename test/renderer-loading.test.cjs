@@ -83,8 +83,10 @@ test('renderer redirects a failed optional animation to the idle reference', () 
     sprite: { style: {}, complete: false, naturalWidth: 0, naturalHeight: 0, src: '', alt: '' },
     speech: { style: {}, textContent: '' },
     hat: { style: {}, src: '' },
+    hand: { style: {}, src: '' },
     currentSpriteUrl: undefined,
     currentHatUrl: undefined,
+    currentHandUrl: undefined,
     latestSnapshot: snapshot
   };
 
@@ -95,4 +97,18 @@ test('renderer redirects a failed optional animation to the idle reference', () 
   assert.equal(elements.currentSpriteUrl, idleUrl);
   assert.equal(elements.sprite.src, idleUrl);
   assert.equal(elements.root.dataset.assetFallback, 'idle');
+});
+
+test('handheld accessories switch sides with the pet direction', () => {
+  const renderer = new DomGifRenderer(
+    { style: {}, dataset: {} },
+    { resolvePet: () => 'dog.gif' }
+  );
+  const elements = { hand: { style: {} } };
+  renderer.syncHandLayout(elements, { ...createSnapshot(), direction: 'right' });
+  assert.equal(elements.hand.style.left, '82%');
+  assert.match(elements.hand.style.transform, /scaleX\(1\)/);
+  renderer.syncHandLayout(elements, { ...createSnapshot(), direction: 'left' });
+  assert.equal(elements.hand.style.left, '18%');
+  assert.match(elements.hand.style.transform, /scaleX\(-1\)/);
 });

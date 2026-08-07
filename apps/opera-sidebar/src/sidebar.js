@@ -148,6 +148,7 @@
 
     const VISUAL_SPECIES = Object.freeze(['dog', 'clippy', 'cockatiel', 'crab', 'mod', 'rocky', 'rubber-duck', 'snake', 'zappy']);
     const HAT_COMPATIBLE_SPECIES = Object.freeze(['dog', 'crab']);
+    const HAND_ACCESSORY_KEYS = new Set(['violet-beacon-v1', 'prism-beacon-v2', 'dual-orbit-v3', 'aurora-orbit-v4']);
     const SPECIES_LABELS = Object.freeze({
         dog: 'Perro', clippy: 'Clippy', cockatiel: 'Ninfa', crab: 'Cangrejo',
         mod: 'Mod', rocky: 'Rocky', 'rubber-duck': 'Patito de goma', snake: 'Serpiente', zappy: 'Zappy'
@@ -280,10 +281,10 @@
         { id: 'hat-wizard', name: 'Sombrero mágico', price: 65, slot: 'hat', speciesIds: [...HAT_COMPATIBLE_SPECIES], assetKey: 'wizard' },
         { id: 'hat-cap', name: 'Gorra GX', price: 35, slot: 'hat', speciesIds: [...HAT_COMPATIBLE_SPECIES], assetKey: 'cap' },
         { id: 'hat-headphones', name: 'Auriculares GX', price: 55, slot: 'hat', speciesIds: [...HAT_COMPATIBLE_SPECIES], assetKey: 'headphones' },
-        { id: 'hat-violet-beacon-v1', name: 'Faro violeta I', price: 30, slot: 'hat', speciesIds: [...HAT_COMPATIBLE_SPECIES], assetKey: 'violet-beacon-v1' },
-        { id: 'hat-prism-beacon-v2', name: 'Prisma violeta II', price: 45, slot: 'hat', speciesIds: [...HAT_COMPATIBLE_SPECIES], assetKey: 'prism-beacon-v2' },
-        { id: 'hat-dual-orbit-v3', name: 'Órbita doble III', price: 60, slot: 'hat', speciesIds: [...HAT_COMPATIBLE_SPECIES], assetKey: 'dual-orbit-v3' },
-        { id: 'hat-aurora-orbit-v4', name: 'Aurora orbital IV', price: 80, slot: 'hat', speciesIds: [...HAT_COMPATIBLE_SPECIES], assetKey: 'aurora-orbit-v4' },
+        { id: 'hat-violet-beacon-v1', name: 'Faro violeta I', price: 30, slot: 'hand', speciesIds: [...HAT_COMPATIBLE_SPECIES], assetKey: 'violet-beacon-v1' },
+        { id: 'hat-prism-beacon-v2', name: 'Prisma violeta II', price: 45, slot: 'hand', speciesIds: [...HAT_COMPATIBLE_SPECIES], assetKey: 'prism-beacon-v2' },
+        { id: 'hat-dual-orbit-v3', name: 'Órbita doble III', price: 60, slot: 'hand', speciesIds: [...HAT_COMPATIBLE_SPECIES], assetKey: 'dual-orbit-v3' },
+        { id: 'hat-aurora-orbit-v4', name: 'Aurora orbital IV', price: 80, slot: 'hand', speciesIds: [...HAT_COMPATIBLE_SPECIES], assetKey: 'aurora-orbit-v4' },
         { id: 'toy-tennis', name: 'Pelota clásica', price: 0, slot: 'toy', assetKey: 'tennis' },
         { id: 'toy-yarn', name: 'Ovillo de lana', price: 20, slot: 'toy', assetKey: 'yarn' },
         { id: 'toy-star', name: 'Estrella saltarina', price: 35, slot: 'toy', assetKey: 'star' },
@@ -313,6 +314,8 @@
         category: item.slot,
         icon: item.slot === 'toy'
             ? TOY_LABELS[item.assetKey]?.icon
+            : item.slot === 'hand'
+                ? '🔦'
             : item.slot === 'scene'
                 ? SCENE_LABELS[item.assetKey]?.icon
                 : item.slot === 'effect'
@@ -384,13 +387,16 @@
     const hatsBase = isExtension
         ? chrome.runtime.getURL('assets/hats')
         : './assets/hats';
+    const handsBase = isExtension
+        ? chrome.runtime.getURL('assets/hand-accessories')
+        : './assets/hand-accessories';
     const world = new GX.World(initial.width, initial.height, initial.floor, new Date().getHours(), {
         hemisphere: 'north',
         weather: { kind: 'clear', source: 'manual' }
     });
     const renderer = new GX.DomGifRenderer(
         elements.scene,
-        new GX.LayeredLegacyGifAssetResolver({ baseUri: assetBase, hatsUri: hatsBase }),
+        new GX.LayeredLegacyGifAssetResolver({ baseUri: assetBase, hatsUri: hatsBase, handsUri: handsBase }),
         { pixelated: true, scaleMode: 'constant-pixel-density' }
     );
     const engine = new GX.GxPetsEngine({
@@ -628,7 +634,8 @@
                 bottom: Math.round(pet.bottom),
                 color: pet.color,
                 size: pet.size,
-                hatId: pet.save().hatId ?? null
+                hatId: pet.save().hatId ?? null,
+                handId: pet.save().handId ?? null
             }))
         };
         try {
@@ -1322,9 +1329,15 @@
             color: colorMap[saved.color] || 'akita',
             state: dog.legacyBehavior.startingState,
             hatId: undefined,
+            handId: undefined,
             skinId: undefined,
             bottom: world.floor
         };
+    }
+
+    function migrateHandAccessory(saved) {
+        if (!saved || !HAND_ACCESSORY_KEYS.has(saved.hatId)) return saved;
+        return { ...saved, handId: saved.handId || saved.hatId, hatId: undefined };
     }
 
     function randomNameForSpecies(speciesId, currentName = '') {
@@ -1450,6 +1463,7 @@
                 bottom: world.floor,
                 state: definition.legacyBehavior.startingState,
                 hatId: HAT_COMPATIBLE_SPECIES.includes(speciesId) ? saved.hatId : undefined,
+                handId: HAT_COMPATIBLE_SPECIES.includes(speciesId) ? saved.handId : undefined,
                 skinId: undefined
             } : saved);
             engine.restore({ version: 1, pets });
@@ -1691,6 +1705,7 @@
                 bottom: world.floor,
                 state: definition.legacyBehavior.startingState,
                 ...(HAT_COMPATIBLE_SPECIES.includes(settings.speciesId) && saved.hatId ? { hatId: saved.hatId } : { hatId: undefined }),
+                ...(HAT_COMPATIBLE_SPECIES.includes(settings.speciesId) && saved.handId ? { handId: saved.handId } : { handId: undefined }),
                 skinId: undefined
             };
         });
@@ -1788,25 +1803,29 @@
         for (const tab of elements.shopTabs) tab.classList.toggle('is-active', tab.dataset.shopTab === currentShopTab);
         const pet = getSelectedPet();
         const equippedHat = pet?.save().hatId;
-        const slotByTab = { hats: 'hat', toys: 'toy', scenes: 'scene', effects: 'effect', discs: 'music' };
+        const equippedHand = pet?.save().handId;
+        const slotByTab = { hats: 'hat', accessories: 'hand', toys: 'toy', scenes: 'scene', effects: 'effect', discs: 'music' };
         const activeSlot = slotByTab[currentShopTab] || 'hat';
         const items = shopCatalog.list().filter((item) => item.slot === activeSlot);
-        const compatibleItems = activeSlot === 'hat' && pet
+        const compatibleItems = (activeSlot === 'hat' || activeSlot === 'hand') && pet
             ? items.filter((item) => !item.speciesIds || item.speciesIds.includes(pet.species.id))
             : items;
         elements.shopGrid.replaceChildren();
-        elements.shopPetField.hidden = activeSlot !== 'hat';
-        elements.removeHatButton.hidden = activeSlot !== 'hat';
+        elements.shopPetField.hidden = activeSlot !== 'hat' && activeSlot !== 'hand';
+        elements.removeHatButton.hidden = activeSlot !== 'hat' && activeSlot !== 'hand';
+        elements.removeHatButton.textContent = activeSlot === 'hand' ? 'Quitar accesorio' : 'Quitar sombrero';
         if (compatibleItems.length === 0) {
             const empty = document.createElement('div');
             empty.className = 'shop-empty';
-            empty.textContent = 'La mascota seleccionada aún no comparte el sistema de sombreros. Perro y cangrejo ya cuentan con accesorios dedicados.';
+            empty.textContent = 'La mascota seleccionada aún no comparte este sistema. Perro y cangrejo ya cuentan con accesorios dedicados.';
             elements.shopGrid.appendChild(empty);
         }
         for (const item of compatibleItems) {
             const owned = item.price === 0 || profile.owns(item.id);
             const equipped = item.slot === 'hat'
                 ? equippedHat === item.assetKey
+                : item.slot === 'hand'
+                    ? equippedHand === item.assetKey
                 : item.slot === 'toy'
                     ? settings.selectedToy === item.assetKey
                     : item.slot === 'scene'
@@ -1821,6 +1840,11 @@
             if (item.slot === 'hat') {
                 const image = document.createElement('img');
                 image.src = `${hatsBase}/${item.assetKey}/${pet.species.id}_idle.png`;
+                image.alt = item.name;
+                preview.appendChild(image);
+            } else if (item.slot === 'hand') {
+                const image = document.createElement('img');
+                image.src = `${handsBase}/${item.assetKey}.png`;
                 image.alt = item.name;
                 preview.appendChild(image);
             } else if (item.slot === 'toy') {
@@ -1871,6 +1895,12 @@
                     engine.equipCosmetic(selected.id, 'hat', item.assetKey);
                     petProfiles.record(selected.id, 'cosmetic', item.assetKey);
                     advanceDailyMission('accessory', 1);
+                } else if (item.slot === 'hand') {
+                    const selected = getSelectedPet();
+                    if (!selected) return;
+                    engine.equipCosmetic(selected.id, 'hand', item.assetKey);
+                    petProfiles.record(selected.id, 'cosmetic', item.assetKey);
+                    advanceDailyMission('accessory', 1);
                 } else if (item.slot === 'toy') {
                     settings.selectedToy = item.assetKey;
                     if (!alreadyOwned) advanceAchievement('toy-collector', 1);
@@ -1892,9 +1922,11 @@
             card.append(preview, copy, action);
             elements.shopGrid.appendChild(card);
         }
-        elements.removeHatButton.disabled = !equippedHat;
+        elements.removeHatButton.disabled = activeSlot === 'hand' ? !equippedHand : !equippedHat;
         elements.shopNote.textContent = activeSlot === 'hat'
             ? 'Los sombreros se renderizan como una capa independiente con anclajes por especie.'
+            : activeSlot === 'hand'
+                ? 'El accesorio luminoso acompaña la mano del pet y cambia de lado al seguir sus movimientos.'
             : activeSlot === 'toy'
                 ? `Juguete activo: ${TOY_LABELS[settings.selectedToy]?.name || 'Pelota clásica'}. Todos comparten la misma física.`
                 : activeSlot === 'scene'
@@ -1911,7 +1943,7 @@
         elements.collectionPercent.textContent = `${Math.round(progress.completion * 100)}%`;
         elements.collectionOwnedLabel.textContent = `${progress.owned} ${progress.owned === 1 ? 'objeto encontrado' : 'objetos encontrados'}`;
         const categoryLabels = {
-            hat: ['🎩', 'Sombreros'], toy: ['🧸', 'Juguetes'], scene: ['🌄', 'Fondos'], effect: ['✨', 'Efectos'], music: ['◉', 'Discos']
+            hat: ['🎩', 'Sombreros'], hand: ['🔦', 'Accesorios'], toy: ['🧸', 'Juguetes'], scene: ['🌄', 'Fondos'], effect: ['✨', 'Efectos'], music: ['◉', 'Discos']
         };
         elements.collectionCategories.replaceChildren();
         for (const category of progress.categories) {
@@ -2281,13 +2313,14 @@
                         petCount: productState.snapshot.pets.length,
                         states: productState.snapshot.pets.map((pet) => pet.state)
                     });
-                    const migratedPets = productState.snapshot.pets.map(migrateRemovedSpeciesPet);
+                    const migratedPets = productState.snapshot.pets.map(migrateRemovedSpeciesPet).map(migrateHandAccessory);
                     const compatiblePets = migratedPets.filter((saved) => VISUAL_SPECIES.includes(saved.speciesId));
                     engine.restore({ version: 1, pets: compatiblePets });
                     for (const pet of engine.pets) {
                         careSystem.get(pet.id);
                         petProfiles.ensure(pet.id, `${pet.species.id}:${pet.id}`);
                         if (!HAT_COMPATIBLE_SPECIES.includes(pet.species.id) && pet.save().hatId) engine.equipCosmetic(pet.id, 'hat', undefined);
+                        if (!HAT_COMPATIBLE_SPECIES.includes(pet.species.id) && pet.save().handId) engine.equipCosmetic(pet.id, 'hand', undefined);
                     }
                     publishExternalDiagnostic('bootstrap', { phase: 'restore-complete' });
                 }
@@ -2485,8 +2518,9 @@
     elements.removeHatButton.addEventListener('click', () => {
         const pet = getSelectedPet();
         if (!pet) return;
-        engine.equipCosmetic(pet.id, 'hat', undefined);
-        showToast('Sombrero retirado');
+        const removingHand = currentShopTab === 'accessories';
+        engine.equipCosmetic(pet.id, removingHand ? 'hand' : 'hat', undefined);
+        showToast(removingHand ? 'Accesorio retirado' : 'Sombrero retirado');
         refreshProductUi();
         scheduleSave();
     });

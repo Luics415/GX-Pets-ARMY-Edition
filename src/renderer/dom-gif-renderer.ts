@@ -11,6 +11,7 @@ export interface PetAssetResolver {
      */
     resolveReferencePet?(snapshot: PetRenderSnapshot): string;
     resolveHat?(hatId: string, snapshot: PetRenderSnapshot): string | undefined;
+    resolveHand?(handId: string, snapshot: PetRenderSnapshot): string | undefined;
 }
 
 export type SpriteScaleMode = 'contain' | 'constant-pixel-density';
@@ -74,8 +75,10 @@ interface DomPetElements {
     sprite: HTMLImageElement;
     speech: HTMLDivElement;
     hat: HTMLImageElement;
+    hand: HTMLImageElement;
     currentSpriteUrl: string | undefined;
     currentHatUrl: string | undefined;
+    currentHandUrl: string | undefined;
     latestSnapshot: PetRenderSnapshot | undefined;
 }
 
@@ -154,7 +157,7 @@ export class DomGifRenderer implements PetRenderer {
 
     private renderPet(snapshot: PetRenderSnapshot): void {
         const elements = this.pets.get(snapshot.id) ?? this.createPetElements(snapshot.id);
-        const { root, sprite, speech, hat } = elements;
+        const { root, sprite, speech, hat, hand } = elements;
         elements.latestSnapshot = snapshot;
 
         root.style.left = `${Math.round(snapshot.x)}px`;
@@ -196,6 +199,23 @@ export class DomGifRenderer implements PetRenderer {
         } else {
             hat.style.display = 'none';
             elements.currentHatUrl = undefined;
+        }
+
+        const handId = snapshot.cosmetics?.handId;
+        const handUrl = handId ? this.assets.resolveHand?.(handId, snapshot) : undefined;
+        if (handUrl) {
+            if (elements.currentHandUrl !== handUrl) {
+                hand.src = handUrl;
+                elements.currentHandUrl = handUrl;
+            }
+            hand.alt = `${handId}, accesorio de ${snapshot.name}`;
+            hand.style.display = 'block';
+            root.dataset.hand = handId;
+            this.syncHandLayout(elements, snapshot);
+        } else {
+            hand.style.display = 'none';
+            elements.currentHandUrl = undefined;
+            delete root.dataset.hand;
         }
     }
 
@@ -294,6 +314,17 @@ export class DomGifRenderer implements PetRenderer {
         hat.style.transform = sprite.style.transform;
     }
 
+    private syncHandLayout(elements: DomPetElements, snapshot: PetRenderSnapshot): void {
+        const { hand } = elements;
+        const facesLeft = snapshot.direction === HorizontalDirection.Left;
+        const lying = snapshot.animation === 'lie';
+        hand.style.width = `${Math.round(snapshot.width * (lying ? 0.46 : 0.56))}px`;
+        hand.style.height = 'auto';
+        hand.style.left = facesLeft ? (lying ? '25%' : '18%') : (lying ? '75%' : '82%');
+        hand.style.bottom = `${Math.round(snapshot.width * (lying ? 0.02 : 0.08))}px`;
+        hand.style.transform = `translateX(-50%) scaleX(${facesLeft ? -1 : 1})`;
+    }
+
     private createPetElements(id: string): DomPetElements {
         const root = document.createElement('div');
         root.className = this.prefix;
@@ -339,6 +370,20 @@ export class DomGifRenderer implements PetRenderer {
             maxHeight: 'none',
         });
 
+        const hand = document.createElement('img');
+        hand.className = `${this.prefix}__hand`;
+        hand.draggable = false;
+        Object.assign(hand.style, {
+            position: 'absolute',
+            objectFit: 'contain',
+            pointerEvents: 'none',
+            transformOrigin: 'center bottom',
+            imageRendering: this.pixelated ? 'pixelated' : 'auto',
+            display: 'none',
+            maxWidth: 'none',
+            maxHeight: 'none',
+        });
+
         const speech = document.createElement('div');
         speech.className = `${this.prefix}__speech`;
         Object.assign(speech.style, {
@@ -356,15 +401,17 @@ export class DomGifRenderer implements PetRenderer {
             display: 'none',
         });
 
-        root.append(sprite, hat, speech);
+        root.append(sprite, hand, hat, speech);
         this.container.appendChild(root);
         const elements: DomPetElements = {
             root,
             sprite,
             speech,
             hat,
+            hand,
             currentSpriteUrl: undefined,
             currentHatUrl: undefined,
+            currentHandUrl: undefined,
             latestSnapshot: undefined,
         };
         sprite.addEventListener('load', () => {

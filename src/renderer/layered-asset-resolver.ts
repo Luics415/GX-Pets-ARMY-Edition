@@ -4,17 +4,20 @@ import type { PetAssetResolver } from './dom-gif-renderer';
 export interface LayeredAssetResolverOptions {
     baseUri: string;
     hatsUri?: string;
+    handsUri?: string;
     skinDirectories?: Readonly<Record<string, string>>;
 }
 
 export class LayeredLegacyGifAssetResolver implements PetAssetResolver {
     private readonly baseUri: string;
     private readonly hatsUri: string | undefined;
+    private readonly handsUri: string | undefined;
     private readonly skinDirectories: Readonly<Record<string, string>>;
 
     constructor(options: LayeredAssetResolverOptions) {
         this.baseUri = options.baseUri.replace(/\/$/, '');
         this.hatsUri = options.hatsUri?.replace(/\/$/, '');
+        this.handsUri = options.handsUri?.replace(/\/$/, '');
         this.skinDirectories = options.skinDirectories ?? {};
     }
 
@@ -39,5 +42,10 @@ export class LayeredLegacyGifAssetResolver implements PetAssetResolver {
     resolveHat(hatId: string, snapshot: PetRenderSnapshot): string | undefined {
         if (!this.hatsUri) return undefined;
         return `${this.hatsUri}/${hatId}/${snapshot.speciesId}_${snapshot.animation}.png`;
+    }
+
+    resolveHand(handId: string): string | undefined {
+        if (!this.handsUri) return undefined;
+        return `${this.handsUri}/${handId}.png`;
     }
 }
