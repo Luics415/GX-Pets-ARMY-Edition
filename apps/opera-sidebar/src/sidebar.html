@@ -184,6 +184,10 @@
       <div id="cursorMarker" class="cursor-marker" title="Objetivo del cursor" hidden></div>
       <div id="toyBall" class="toy-ball" data-toy="tennis" title="Juguete" hidden></div>
       <div id="particleLayer" class="particle-layer" aria-hidden="true"></div>
+      <div id="communityEventLayer" class="community-event-layer" aria-hidden="true" hidden>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <div class="community-event-layer__banner"><span id="communityEventSceneIcon">✦</span><strong id="communityEventSceneTitle">Evento comunitario</strong></div>
+      </div>
       <div class="floor"><span></span></div>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </section>
@@ -216,6 +220,7 @@
       <button id="tab-collection" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-collection" tabindex="-1" data-panel-tab="collection">Inventario</button>
       <button id="tab-missions" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-missions" tabindex="-1" data-panel-tab="missions">Misiones</button>
       <button id="tab-achievements" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-achievements" tabindex="-1" data-panel-tab="achievements">Logros</button>
+      <button id="tab-events" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-events" tabindex="-1" data-panel-tab="events">Eventos</button>
       <button id="tab-environment" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-environment" tabindex="-1" data-panel-tab="environment">Ambiente</button>
       <button id="tab-system" class="drawer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-system" tabindex="-1" data-panel-tab="system">Sistema</button>
     </nav>
@@ -411,6 +416,24 @@
         <span id="achievementSummary" class="achievement-summary">0/0</span>
       </div>
       <div id="achievementList" class="achievement-list"></div>
+    </section>
+
+    <section id="panel-events" class="drawer-section" role="tabpanel" aria-labelledby="tab-events" aria-hidden="true" data-panel="events">
+      <div class="section-heading">
+        <div><strong>Eventos comunitarios</strong><small>Una experiencia diferente cada día, completamente sin conexión.</small></div>
+        <span class="event-cycle-count">14 en rotación</span>
+      </div>
+      <article id="communityEventHero" class="community-event-hero">
+        <div class="community-event-hero__eyebrow"><span>EVENTO DE HOY</span><small id="communityEventCountdown">Cambia a medianoche</small></div>
+        <div class="community-event-hero__title"><span id="communityEventIcon" aria-hidden="true">✦</span><div><strong id="communityEventTitle">Evento comunitario</strong><small id="communityEventScene">Parque vivo · Noche</small></div></div>
+        <p id="communityEventDescription">La comunidad se reúne para compartir un momento especial.</p>
+        <div class="community-event-hero__reward"><span>Recompensa de participación</span><strong id="communityEventReward">+10 GX</strong></div>
+        <button id="communityEventJoinButton" class="primary-button community-event-hero__action" type="button">Entrar al evento</button>
+      </article>
+      <div class="event-subheading"><strong>Próximos eventos</strong><small>El calendario avanza automáticamente.</small></div>
+      <div id="communityEventUpcoming" class="community-event-upcoming"></div>
+      <div class="event-subheading"><strong>Ciclo completo</strong><small>Las 14 experiencias vuelven a rotar sin repetirse cada día.</small></div>
+      <div id="communityEventCycle" class="community-event-cycle"></div>
     </section>
 
     <section id="panel-environment" class="drawer-section" role="tabpanel" aria-labelledby="tab-environment" aria-hidden="true" data-panel="environment">

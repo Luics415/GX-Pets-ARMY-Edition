@@ -142,6 +142,24 @@ test('shop contains ten separate unlockable song discs and inventory controls', 
   }
 });
 
+test('community events rotate through fourteen offline experiences', () => {
+  const html = read('sidebar.html');
+  const css = read('sidebar.css');
+  const js = read('sidebar.js');
+  const eventBlock = js.match(/const COMMUNITY_EVENTS = Object\.freeze\(\[([\s\S]*?)\]\);/);
+  assert.ok(eventBlock, 'community event catalog must exist');
+  assert.equal((eventBlock[1].match(/\{ id:/g) || []).length, 14);
+  assert.match(html, /data-panel-tab="events"/);
+  assert.match(html, /id="communityEventJoinButton"/);
+  assert.match(html, /id="communityEventUpcoming"/);
+  assert.match(html, /id="communityEventCycle"/);
+  assert.match(js, /function communityEventForDate/);
+  assert.match(js, /function joinCommunityEvent/);
+  assert.match(js, /profile\.earn\(event\.rewardCoins\)/);
+  assert.match(css, /\.community-event-layer/);
+  assert.match(css, /data-reduced-motion="true"\] \.community-event-layer/);
+});
+
 test('offline music player loops seven original scene tracks and persists its controls', () => {
   const html = read('sidebar.html');
   const css = read('sidebar.css');

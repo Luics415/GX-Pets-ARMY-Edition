@@ -103,6 +103,19 @@
         dailyBonusStatus: document.querySelector('#dailyBonusStatus'),
         achievementList: document.querySelector('#achievementList'),
         achievementSummary: document.querySelector('#achievementSummary'),
+        communityEventLayer: document.querySelector('#communityEventLayer'),
+        communityEventSceneIcon: document.querySelector('#communityEventSceneIcon'),
+        communityEventSceneTitle: document.querySelector('#communityEventSceneTitle'),
+        communityEventHero: document.querySelector('#communityEventHero'),
+        communityEventCountdown: document.querySelector('#communityEventCountdown'),
+        communityEventIcon: document.querySelector('#communityEventIcon'),
+        communityEventTitle: document.querySelector('#communityEventTitle'),
+        communityEventScene: document.querySelector('#communityEventScene'),
+        communityEventDescription: document.querySelector('#communityEventDescription'),
+        communityEventReward: document.querySelector('#communityEventReward'),
+        communityEventJoinButton: document.querySelector('#communityEventJoinButton'),
+        communityEventUpcoming: document.querySelector('#communityEventUpcoming'),
+        communityEventCycle: document.querySelector('#communityEventCycle'),
         dayPhaseSelect: document.querySelector('#dayPhaseSelect'),
         seasonSelect: document.querySelector('#seasonSelect'),
         weatherSelect: document.querySelector('#weatherSelect'),
@@ -253,6 +266,22 @@
         starlight: { file: 'ambient-stadium.wav', credit: 'Pista ambiental original · Estadio vivo · 1:04' },
         'pearl-aurora': { file: 'ambient-gx-city.wav', credit: 'Pista ambiental original · Ciudad GX · 1:04' }
     });
+    const COMMUNITY_EVENTS = Object.freeze([
+        { id: 'violet-pulse-night', icon: '🎆', name: 'Noche del pulso violeta', description: 'El estadio enciende sus reflectores para una celebración nocturna con confeti y un mar de luces.', scene: 'army-stadium', phase: 'night', weather: 'clear', theme: 'concert', rewardCoins: 16 },
+        { id: 'lantern-festival', icon: '🏮', name: 'Festival de faroles', description: 'Faroles cálidos recorren el parque mientras las mascotas se reúnen para recibir la noche.', scene: 'park', phase: 'dusk', weather: 'clear', theme: 'lantern', rewardCoins: 10 },
+        { id: 'gx-meteor-shower', icon: '🌠', name: 'Lluvia de estrellas GX', description: 'La azotea se convierte en el mejor mirador para pedir deseos bajo una lluvia de estrellas.', scene: 'rooftop', phase: 'night', weather: 'clear', theme: 'meteor', rewardCoins: 12 },
+        { id: 'firefly-meetup', icon: '✨', name: 'Encuentro de luciérnagas', description: 'El bosque se ilumina suavemente para una caminata comunitaria entre destellos verdes.', scene: 'forest', phase: 'night', weather: 'clear', theme: 'firefly', rewardCoins: 11 },
+        { id: 'cozy-coffee-evening', icon: '☕', name: 'Tarde de café y mascotas', description: 'Una pausa tranquila en la habitación acogedora para descansar, escuchar música y compartir historias.', scene: 'cozy', phase: 'dusk', weather: 'rain', theme: 'cozy', rewardCoins: 9 },
+        { id: 'violet-record-club', icon: '💿', name: 'Club del disco violeta', description: 'La colección musical toma protagonismo en una reunión dedicada a descubrir nuevos discos.', scene: 'purple-room', phase: 'night', weather: 'clear', theme: 'concert', rewardCoins: 12 },
+        { id: 'gx-neon-parade', icon: '🌈', name: 'Desfile de neón GX', description: 'Ciudad GX celebra una ruta de colores, señales brillantes y reflejos que atraviesan sus calles.', scene: 'gx-city', phase: 'night', weather: 'clear', theme: 'neon', rewardCoins: 14 },
+        { id: 'dawn-picnic', icon: '🌅', name: 'Picnic del amanecer', description: 'La comunidad comienza el día en el parque con una reunión luminosa y juegos para las mascotas.', scene: 'park', phase: 'dawn', weather: 'clear', theme: 'lantern', rewardCoins: 8 },
+        { id: 'prismatic-concert', icon: '🔮', name: 'Concierto prismático', description: 'Una noche de concierto transforma el escenario del estadio en un espectáculo de luz cambiante.', scene: 'army-stadium', phase: 'night', weather: 'clear', theme: 'neon', rewardCoins: 18 },
+        { id: 'moon-wishes', icon: '🌙', name: 'Deseos bajo la luna', description: 'El bosque abre un claro especial para dejar mensajes, contemplar la luna y acompañar a los pets.', scene: 'forest', phase: 'night', weather: 'fog', theme: 'firefly', rewardCoins: 11 },
+        { id: 'stadium-light-wave', icon: '💡', name: 'Ola de luces del estadio', description: 'Las gradas coordinan una ola luminosa que recorre todo el estadio de un extremo al otro.', scene: 'army-stadium', phase: 'night', weather: 'clear', theme: 'concert', rewardCoins: 15 },
+        { id: 'rooftop-aurora', icon: '🌌', name: 'Aurora sobre la azotea', description: 'Una aurora inesperada colorea el cielo urbano para una sesión comunitaria de fotografías.', scene: 'rooftop', phase: 'night', weather: 'clear', theme: 'meteor', rewardCoins: 13 },
+        { id: 'pet-friendship-day', icon: '💗', name: 'Día de la amistad pet', description: 'Todos los compañeros celebran sus vínculos con juegos, saludos y pequeños corazones en el parque.', scene: 'park', phase: 'day', weather: 'clear', theme: 'hearts', rewardCoins: 10 },
+        { id: 'urban-rainbeat', icon: '🌧️', name: 'Ritmo de lluvia urbana', description: 'La lluvia convierte las calles de Ciudad GX en un escenario de reflejos y ritmo ambiental.', scene: 'gx-city', phase: 'night', weather: 'rain', theme: 'neon', rewardCoins: 13 }
+    ]);
     const WEATHER_ORIGINS = Object.freeze([
         'https://geocoding-api.open-meteo.com/*',
         'https://api.open-meteo.com/*'
@@ -295,6 +324,8 @@
         socialInteractions: true,
         activeScene: 'park',
         activeEffect: 'none',
+        activeCommunityEvent: '',
+        communityEventVisits: {},
         weatherCity: '',
         weatherLocation: undefined,
         realWeather: undefined,
@@ -1051,6 +1082,145 @@
         return `${year}-${month}-${day}`;
     }
 
+    function communityEventDayNumber(date = new Date()) {
+        return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000);
+    }
+
+    function communityEventForDate(date = new Date()) {
+        const index = ((communityEventDayNumber(date) % COMMUNITY_EVENTS.length) + COMMUNITY_EVENTS.length) % COMMUNITY_EVENTS.length;
+        return COMMUNITY_EVENTS[index];
+    }
+
+    function communityEventDate(offset = 0) {
+        const date = new Date();
+        date.setHours(12, 0, 0, 0);
+        date.setDate(date.getDate() + offset);
+        return date;
+    }
+
+    function communityEventCountdownLabel(date = new Date()) {
+        const midnight = new Date(date);
+        midnight.setHours(24, 0, 0, 0);
+        const minutes = Math.max(0, Math.ceil((midnight.getTime() - date.getTime()) / 60_000));
+        const hours = Math.floor(minutes / 60);
+        const remainder = minutes % 60;
+        return hours > 0 ? `Cambia en ${hours} h ${remainder} min` : `Cambia en ${remainder} min`;
+    }
+
+    function communityEventVisited(event = communityEventForDate(), date = new Date()) {
+        return settings.communityEventVisits?.[localDateKey(date)] === event.id;
+    }
+
+    function hasCommunityEventSceneAccess(sceneId = settings.activeScene) {
+        const event = communityEventForDate();
+        return settings.activeCommunityEvent === event.id
+            && communityEventVisited(event)
+            && event.scene === sceneId;
+    }
+
+    function applyCommunityEventLayer() {
+        if (!elements.communityEventLayer) return;
+        const event = communityEventForDate();
+        const active = settings.activeCommunityEvent === event.id
+            && communityEventVisited(event)
+            && settings.activeScene === event.scene;
+        elements.communityEventLayer.hidden = !active;
+        elements.scene.dataset.communityEvent = active ? event.id : 'none';
+        elements.scene.dataset.communityTheme = active ? event.theme : 'none';
+        if (!active) return;
+        elements.communityEventLayer.dataset.theme = event.theme;
+        elements.communityEventSceneIcon.textContent = event.icon;
+        elements.communityEventSceneTitle.textContent = event.name;
+    }
+
+    function renderCommunityEvents() {
+        if (!elements.communityEventHero) return;
+        const event = communityEventForDate();
+        const visited = communityEventVisited(event);
+        const eventActive = settings.activeCommunityEvent === event.id && settings.activeScene === event.scene;
+        elements.communityEventHero.dataset.theme = event.theme;
+        elements.communityEventCountdown.textContent = communityEventCountdownLabel();
+        elements.communityEventIcon.textContent = event.icon;
+        elements.communityEventTitle.textContent = event.name;
+        elements.communityEventScene.textContent = `${SCENE_LABELS[event.scene]?.name || 'Escenario'} · ${event.phase === 'night' ? 'Noche' : event.phase === 'dusk' ? 'Atardecer' : event.phase === 'dawn' ? 'Amanecer' : 'Día'}`;
+        elements.communityEventDescription.textContent = event.description;
+        elements.communityEventReward.textContent = visited ? 'Reclamada ✓' : `+${event.rewardCoins} monedas GX`;
+        elements.communityEventJoinButton.textContent = eventActive ? 'Evento activo' : visited ? 'Volver al evento' : 'Entrar al evento';
+        elements.communityEventJoinButton.classList.toggle('is-complete', visited);
+        elements.communityEventJoinButton.disabled = eventActive;
+
+        elements.communityEventUpcoming.replaceChildren();
+        for (let offset = 1; offset <= 3; offset += 1) {
+            const date = communityEventDate(offset);
+            const upcoming = communityEventForDate(date);
+            const item = document.createElement('article');
+            item.className = 'community-event-upcoming__item';
+            const icon = document.createElement('span');
+            icon.textContent = upcoming.icon;
+            const copy = document.createElement('div');
+            const title = document.createElement('strong');
+            title.textContent = upcoming.name;
+            const scene = document.createElement('small');
+            scene.textContent = SCENE_LABELS[upcoming.scene]?.name || 'Escenario';
+            copy.append(title, scene);
+            const time = document.createElement('time');
+            time.dateTime = localDateKey(date);
+            time.textContent = offset === 1 ? 'Mañana' : new Intl.DateTimeFormat('es-MX', { weekday: 'short', day: 'numeric' }).format(date);
+            item.append(icon, copy, time);
+            elements.communityEventUpcoming.appendChild(item);
+        }
+
+        elements.communityEventCycle.replaceChildren();
+        for (const candidate of COMMUNITY_EVENTS) {
+            const item = document.createElement('div');
+            item.className = `community-event-cycle__item${candidate.id === event.id ? ' is-today' : ''}`;
+            const icon = document.createElement('span');
+            icon.textContent = candidate.icon;
+            const title = document.createElement('strong');
+            title.textContent = candidate.name;
+            item.append(icon, title);
+            elements.communityEventCycle.appendChild(item);
+        }
+        applyCommunityEventLayer();
+    }
+
+    function joinCommunityEvent() {
+        const event = communityEventForDate();
+        const dateKey = localDateKey();
+        const firstVisit = !communityEventVisited(event);
+        settings.communityEventVisits = { ...settings.communityEventVisits, [dateKey]: event.id };
+        settings.activeCommunityEvent = event.id;
+        settings.activeScene = event.scene;
+        settings.dayPhase = event.phase;
+        settings.weather = event.weather;
+        settings.ambientIntensity = 'high';
+        applyEnvironmentVisuals(true);
+        if (settings.musicMode !== 'song') syncMusicToScene({ autoplay: settings.musicEnabled });
+        if (firstVisit) profile.earn(event.rewardCoins);
+        updateHud();
+        syncControls();
+        renderShop();
+        renderCollection();
+        renderCommunityEvents();
+        emitParticles(getSelectedPet(), event.icon, 8);
+        scheduleSave(0);
+        showToast(firstVisit
+            ? `${event.icon} ${event.name} · +${event.rewardCoins} monedas GX`
+            : `${event.icon} Regresaste a ${event.name}`);
+    }
+
+    function syncCommunityEventRotation() {
+        const event = communityEventForDate();
+        if (settings.activeCommunityEvent && settings.activeCommunityEvent !== event.id) {
+            settings.activeCommunityEvent = '';
+            if (!profile.owns(`scene-${settings.activeScene}`)) settings.activeScene = 'park';
+            applyEnvironmentVisuals(true);
+            if (settings.musicMode !== 'song') syncMusicToScene({ autoplay: settings.musicEnabled });
+            scheduleSave();
+        }
+        renderCommunityEvents();
+    }
+
     function automaticLocalWeather(season, phase, date = new Date()) {
         const seed = (date.getFullYear() * 372 + (date.getMonth() + 1) * 31 + date.getDate() + Math.floor(date.getHours() / 4) * 17) % 20;
         if (season === 'winter' && seed < 6) return 'snow';
@@ -1723,6 +1893,15 @@
         else if (!SONG_DISC_KEYS.has(settings.selectedDisc)) settings.musicMode = 'ambient';
         if (settings.musicMode === 'ambient') settings.selectedDisc = ambientDiscForScene(settings.activeScene);
         if (!Object.hasOwn(EFFECT_LABELS, settings.activeEffect)) settings.activeEffect = 'none';
+        if (!settings.communityEventVisits || typeof settings.communityEventVisits !== 'object' || Array.isArray(settings.communityEventVisits)) {
+            settings.communityEventVisits = {};
+        } else {
+            settings.communityEventVisits = Object.fromEntries(Object.entries(settings.communityEventVisits)
+                .filter(([date, eventId]) => /^\d{4}-\d{2}-\d{2}$/.test(date) && COMMUNITY_EVENTS.some((event) => event.id === eventId))
+                .slice(-45));
+        }
+        if (!COMMUNITY_EVENTS.some((event) => event.id === settings.activeCommunityEvent)) settings.activeCommunityEvent = '';
+        if (settings.activeCommunityEvent && settings.activeCommunityEvent !== communityEventForDate().id) settings.activeCommunityEvent = '';
         if (typeof settings.weatherCity !== 'string') settings.weatherCity = '';
         if (!Number.isFinite(settings.realWeatherUpdatedAt)) settings.realWeatherUpdatedAt = 0;
         if (settings.weatherLocation && (!Number.isFinite(settings.weatherLocation.latitude) || !Number.isFinite(settings.weatherLocation.longitude))) settings.weatherLocation = undefined;
@@ -1839,6 +2018,7 @@
         elements.scene.dataset.scene = settings.activeScene;
         elements.scene.dataset.sceneProfile = sceneProfile.id;
         elements.scene.dataset.effect = settings.activeEffect;
+        applyCommunityEventLayer();
         renderSceneProfile(sceneProfile);
 
         if (!force && visualKey === lastEnvironmentVisualKey) return;
@@ -1961,6 +2141,7 @@
         if (tab === 'collection') renderCollection();
         if (tab === 'missions') renderDailyMissions();
         if (tab === 'achievements') renderAchievements();
+        if (tab === 'events') renderCommunityEvents();
         if (tab === 'system') renderSystemStatus();
     }
 
@@ -2045,6 +2226,7 @@
         }
         for (const item of compatibleItems) {
             const owned = item.price === 0 || profile.owns(item.id);
+            const temporaryEventAccess = item.slot === 'scene' && !owned && hasCommunityEventSceneAccess(item.assetKey);
             const equipped = item.slot === 'hat'
                 ? equippedHat === item.assetKey
                 : item.slot === 'hand'
@@ -2052,7 +2234,7 @@
                 : item.slot === 'toy'
                     ? settings.selectedToy === item.assetKey
                     : item.slot === 'scene'
-                        ? settings.activeScene === item.assetKey
+                        ? settings.activeScene === item.assetKey && !temporaryEventAccess
                         : item.slot === 'effect'
                             ? settings.activeEffect === item.assetKey
                             : settings.musicMode === 'song' && settings.selectedDisc === item.assetKey;
@@ -2096,7 +2278,8 @@
             const name = document.createElement('strong');
             name.textContent = item.name;
             const detail = document.createElement('small');
-            if (owned) detail.textContent = 'Disponible en tu colección';
+            if (temporaryEventAccess) detail.textContent = 'Acceso temporal por el evento de hoy';
+            else if (owned) detail.textContent = 'Disponible en tu colección';
             else detail.append('Precio ', createGxCoinAmount(item.price, { compact: true }));
             if (owned && item.slot === 'music' && !MUSIC_TRACKS[item.assetKey]) {
                 detail.textContent = 'Disco coleccionado \u00B7 pista local pendiente';
@@ -2410,6 +2593,7 @@
         renderCollection();
         renderDailyMissions();
         renderAchievements();
+        renderCommunityEvents();
         syncControls();
     }
 
@@ -2715,7 +2899,7 @@
         profile.grantItem('scene-park');
         profile.grantItem('effect-none');
         if (settings.selectedToy !== 'tennis' && !profile.owns(`toy-${settings.selectedToy}`)) settings.selectedToy = 'tennis';
-        if (!profile.owns(`scene-${settings.activeScene}`)) settings.activeScene = 'park';
+        if (!profile.owns(`scene-${settings.activeScene}`) && !hasCommunityEventSceneAccess()) settings.activeScene = 'park';
         if (!profile.owns(`effect-${settings.activeEffect}`)) settings.activeEffect = 'none';
         if (settings.musicMode === 'song' && !profile.owns(`music-${settings.selectedDisc}`)) settings.musicMode = 'ambient';
         if (settings.musicMode === 'ambient') settings.selectedDisc = ambientDiscForScene(settings.activeScene);
@@ -2744,6 +2928,7 @@
                 scheduleSave();
                 showToast('Nuevas misiones diarias disponibles');
             }
+            syncCommunityEventRotation();
             applyEnvironmentVisuals();
             if (settings.weather === 'real' && settings.weatherLocation) void refreshRealWeather(false);
         }, 60_000);
@@ -2821,6 +3006,7 @@
     elements.shopButton.addEventListener('click', () => openPanel('shop'));
     elements.coinButton.addEventListener('click', () => openPanel('shop'));
     elements.missionButton.addEventListener('click', () => openPanel('missions'));
+    elements.communityEventJoinButton?.addEventListener('click', joinCommunityEvent);
     for (const tab of elements.panelTabs) {
         tab.addEventListener('click', () => setPanelTab(tab.dataset.panelTab));
     }
