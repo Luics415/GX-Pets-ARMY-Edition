@@ -5,7 +5,8 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const source = path.join(root, 'apps', 'opera-sidebar', 'dist');
 const manifest = JSON.parse(fs.readFileSync(path.join(source, 'manifest.json'), 'utf8'));
-assert.equal(manifest.version, '1.0.0');
+assert.equal(manifest.version, '2.0.0');
+assert.equal(manifest.name, 'GX-Pets-ARMY-Edition');
 assert.deepEqual(manifest.permissions, ['storage']);
 assert.ok(Array.isArray(manifest.optional_permissions));
 
@@ -33,5 +34,11 @@ function walk(dir) {
   }
 }
 walk(source);
+
+const privateAudioDirectory = path.join(source, 'assets', 'audio', 'unlockable');
+assert.equal(fs.existsSync(privateAudioDirectory), false, 'private unlockable audio must not be bundled');
+for (const file of ['web-app-manifest.json', 'service-worker.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png']) {
+  assert.ok(fs.existsSync(path.join(source, file)), `missing PWA file: ${file}`);
+}
 
 console.log(JSON.stringify({ ok: true, version: manifest.version, ids: ids.length, species: requiredSpecies.length }, null, 2));

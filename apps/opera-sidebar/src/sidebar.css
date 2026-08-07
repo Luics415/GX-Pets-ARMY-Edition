@@ -306,6 +306,7 @@ button:disabled { opacity: .48; cursor: default; }
 .music-disc[data-disc="two-three"] { background-image: url('./assets/discs/unlockable/two-three.png'); }
 .music-disc[data-disc="house-of-cards"] { background-image: url('./assets/discs/unlockable/house-of-cards.png'); }
 .music-disc[data-disc="hooligan"] { background-image: url('./assets/discs/unlockable/hooligan.png'); }
+.music-disc[data-disc="personal-eleven"] { border:2px solid #271737;background-image:radial-gradient(circle at 50% 50%,#0b0c12 0 8%,#f4e7ff 9% 12%,#8b5cf6 13% 24%,#2de2e6 25% 29%,#11131b 30% 41%,#050609 42% 55%,#1c1d25 56% 58%,#07080c 59% 70%,#21222a 71% 73%,#08090d 74%);box-shadow:inset 0 0 0 2px rgba(215,180,255,.18); }
 .music-player { display: grid; grid-template-columns: 42px 68px minmax(0,1fr); align-items: center; gap: 10px; padding: 12px; border: 1px solid rgba(182,123,255,.3); border-radius: 13px; background: radial-gradient(circle at 22% 20%,rgba(139,92,246,.16),transparent 45%),rgba(0,0,0,.2); box-shadow: inset 0 0 22px rgba(139,92,246,.035); }
 .music-player__toggle { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(202,163,255,.42); border-radius: 50%; color: #fff; background: linear-gradient(145deg,#7c3bb5,#37204f); box-shadow: 0 0 13px rgba(168,89,234,.28); cursor: pointer; font-size: 13px; }
 .music-player__toggle:hover { border-color: rgba(226,202,255,.82); box-shadow: 0 0 16px rgba(190,111,255,.46); }
@@ -324,6 +325,20 @@ button:disabled { opacity: .48; cursor: default; }
 .music-library-heading strong { font-size: 12px; }
 .music-library-heading small { color: var(--text-muted); font-size: 9px; line-height: 1.35; }
 .music-library-heading > span { flex: 0 0 auto; padding: 4px 6px; border: 1px solid rgba(45,226,230,.18); border-radius: 7px; color: #bff8ff; background: rgba(45,226,230,.05); font-size: 8px; }
+.private-music-vault { display: grid; gap: 9px; padding: 11px; border: 1px solid rgba(178,106,236,.28); border-radius: 13px; background: linear-gradient(145deg,rgba(139,92,246,.12),rgba(45,226,230,.045)); }
+.private-music-vault__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; }
+.private-music-vault__heading > div { display: grid; gap: 3px; min-width: 0; }
+.private-music-vault__heading strong { font-size: 11px; }
+.private-music-vault__heading small { color: var(--text-muted); font-size: 8px; line-height: 1.4; }
+.private-music-vault__heading > span { flex: 0 0 auto; padding: 4px 6px; border: 1px solid rgba(45,226,230,.2); border-radius: 7px; color: #bff8ff; background: rgba(45,226,230,.06); font-size: 8px; }
+.private-music-vault__actions { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.72fr); gap: 7px; }
+.private-music-vault__actions button { min-height: 36px; font-size: 9px; }
+.secondary-button--danger { border-color: rgba(255,91,123,.24); color: #ffb3c1; }
+.secondary-button--danger:hover:not(:disabled) { border-color: rgba(255,91,123,.55); }
+.private-music-vault__status { color: var(--text-muted); font-size: 8px; line-height: 1.4; }
+.private-music-vault__status.is-success { color: #8fffc7; }
+.private-music-vault__status.is-error { color: #ff9caf; }
+.visually-hidden { position: fixed !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
 .music-library { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
 .music-library-card { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 8px 9px; overflow: hidden; border: 1px solid rgba(132,111,180,.24); border-radius: 13px; background: radial-gradient(circle at 50% 30%,rgba(139,92,246,.12),transparent 53%),linear-gradient(155deg,rgba(255,255,255,.035),rgba(0,0,0,.13)); box-shadow: inset 0 1px rgba(255,255,255,.025),0 6px 18px rgba(0,0,0,.11); }
 .music-library-card.is-selected { border-color: rgba(45,226,230,.55); background: radial-gradient(circle at 50% 30%,rgba(45,226,230,.13),transparent 52%),linear-gradient(155deg,rgba(139,92,246,.12),rgba(0,0,0,.12)); box-shadow: inset 0 0 0 1px rgba(45,226,230,.09),0 0 18px rgba(45,226,230,.08); }
@@ -342,6 +357,8 @@ button:disabled { opacity: .48; cursor: default; }
 @media (max-width: 285px) {
   .music-player { grid-template-columns: 38px 56px minmax(0,1fr); padding: 10px; }
   .music-player__disc { width: 54px; height: 54px; }
+  .private-music-vault__heading { flex-direction: column; }
+  .private-music-vault__actions { grid-template-columns: 1fr; }
   .music-library { grid-template-columns: 1fr; }
   .music-library-card__disc { width: 112px; height: 112px; }
 }
@@ -2026,6 +2043,13 @@ input[type="checkbox"] { accent-color: var(--gx-pink); }
 .gx-city-world__sign { position:absolute; z-index:6; padding:3px 5px; border:1px solid currentColor; border-radius:3px; background:rgba(7,9,17,.82); font-size:clamp(6px,2.2vw,9px); font-weight:950; letter-spacing:.13em; }
 .gx-city-world__sign--cyan { right:clamp(48px,18%,82px); top:31%; color:#74f8ff; box-shadow:0 0 10px rgba(45,226,230,.45),inset 0 0 7px rgba(45,226,230,.12); transform:rotate(-2deg); }
 .gx-city-world__sign--pink { left:clamp(87px,34%,158px); top:20%; color:#ff78bb; box-shadow:0 0 10px rgba(255,27,141,.45),inset 0 0 7px rgba(255,27,141,.12); transform:rotate(1.5deg); }
+.gx-city-world__sign--violet { left:8%; top:40%; color:#c6a3ff; box-shadow:0 0 10px rgba(164,111,255,.42),inset 0 0 7px rgba(164,111,255,.12); transform:rotate(-1deg); }
+.gx-city-world__sign--amber { right:8%; top:14%; color:#ffd985; box-shadow:0 0 10px rgba(255,190,81,.4),inset 0 0 7px rgba(255,190,81,.1); transform:rotate(2deg); }
+.gx-city-world__sign--green { left:57%; top:50%; color:#92ffc0; box-shadow:0 0 10px rgba(90,255,161,.34),inset 0 0 7px rgba(90,255,161,.1); transform:rotate(-2deg); }
+.gx-city-world__sign--luics { left:14%; top:10%; color:#8cf7ff; transform:rotate(-2deg); }
+.gx-city-world__sign--azlynn { right:31%; top:40%; color:#ff9fd0; transform:rotate(1deg); }
+.gx-city-world__sign--luics,
+.gx-city-world__sign--azlynn { opacity:.3 !important; background:rgba(7,9,17,.38); box-shadow:0 0 8px currentColor; }
 .scene[data-scene="gx-city"][data-day-phase="day"] .gx-city-world__sign { opacity:.46; box-shadow:none; }
 
 .gx-city-world__lamp { position:absolute; bottom:48px; width:23px; height:107px; z-index:5; }
@@ -2073,7 +2097,9 @@ input[type="checkbox"] { accent-color: var(--gx-pink); }
 .scene[data-intensity="low"][data-scene="gx-city"] .gx-city-world__sign,
 .scene[data-intensity="low"][data-scene="gx-city"] .gx-city-world__lamp--right,
 .scene[data-intensity="low"][data-scene="gx-city"] .gx-city-world__crosswalk,
-.scene[data-intensity="low"][data-scene="gx-city"] .gx-city-world__reflections { display:none; }
+.scene[data-intensity="low"][data-scene="gx-city"] .gx-city-world__reflections,
+.scene[data-intensity="low"][data-scene="gx-city"] .gx-city-world__autumn-pumpkins,
+.scene[data-intensity="low"][data-scene="rooftop"] .rooftop-world__autumn-lantern { display:none !important; }
 .scene[data-intensity="high"][data-scene="rooftop"] .rooftop-world__skyline { filter:drop-shadow(0 0 5px rgba(255,207,119,.1)); }
 .scene[data-intensity="high"][data-scene="forest"] .forest-world__fireflies { background-size:91px 72px; }
 .scene[data-intensity="high"][data-scene="gx-city"] .gx-city-world__sign { filter:brightness(1.18); }
@@ -2089,7 +2115,12 @@ input[type="checkbox"] { accent-color: var(--gx-pink); }
   .rooftop-world__antenna { right:-5px; transform:scale(.82); transform-origin:right bottom; }
   .forest-world__trunk { width:58px; }
   .forest-world__mushrooms i:nth-child(2), .forest-world__mushrooms i:nth-child(3) { display:none; }
-  .gx-city-world__sign--pink, .gx-city-world__lamp--right { display:none; }
+  .gx-city-world__sign--pink,
+  .gx-city-world__sign--violet,
+  .gx-city-world__sign--green,
+  .gx-city-world__sign--luics,
+  .gx-city-world__sign--azlynn,
+  .gx-city-world__lamp--right { display:none; }
   .gx-city-world__shop { left:38px; transform:scale(.88); transform-origin:left bottom; }
 }
 
@@ -2226,7 +2257,13 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 .scene[data-runtime-performance="constrained"] .forest-world__fireflies,
 .scene[data-runtime-performance="constrained"] .forest-world__stones,
 .scene[data-runtime-performance="constrained"] .gx-city-world__reflections,
-.scene[data-runtime-performance="constrained"] .gx-city-world__sign--pink { display: none !important; }
+.scene[data-runtime-performance="constrained"] .gx-city-world__sign--pink,
+.scene[data-runtime-performance="constrained"] .gx-city-world__sign--violet,
+.scene[data-runtime-performance="constrained"] .gx-city-world__sign--green,
+.scene[data-runtime-performance="constrained"] .gx-city-world__sign--luics,
+.scene[data-runtime-performance="constrained"] .gx-city-world__sign--azlynn,
+.scene[data-runtime-performance="constrained"] .gx-city-world__autumn-pumpkins,
+.scene[data-runtime-performance="constrained"] .rooftop-world__autumn-lantern { display: none !important; }
 .scene[data-runtime-performance="constrained"] .weather-fx { animation-duration: 1.8s !important; }
 @media (max-width: 255px) { .system-status-grid, .system-actions { grid-template-columns: 1fr; } }
 @media (forced-colors: active) {
@@ -2236,6 +2273,32 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 }
 @media (prefers-reduced-motion: reduce) {
   .settings, .onboarding, button, select, input { transition-duration: .01ms !important; }
+}
+
+@supports (padding: env(safe-area-inset-top)) {
+  .topbar {
+    padding-left: max(9px, env(safe-area-inset-left));
+    padding-right: max(9px, env(safe-area-inset-right));
+  }
+  .statusbar {
+    height: calc(30px + env(safe-area-inset-bottom));
+    flex-basis: calc(30px + env(safe-area-inset-bottom));
+    padding-right: max(10px, env(safe-area-inset-right));
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: max(10px, env(safe-area-inset-left));
+  }
+  .settings {
+    padding-top: calc(15px + env(safe-area-inset-top));
+    padding-right: calc(15px + env(safe-area-inset-right));
+    padding-bottom: calc(15px + env(safe-area-inset-bottom));
+  }
+  .settings__header {
+    top: calc(-15px - env(safe-area-inset-top));
+    margin-top: calc(-15px - env(safe-area-inset-top));
+    margin-right: calc(-15px - env(safe-area-inset-right));
+    padding-top: calc(15px + env(safe-area-inset-top));
+    padding-right: calc(15px + env(safe-area-inset-right));
+  }
 }
 
 /* v0.16 RC1 release health */
@@ -3161,6 +3224,180 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 
 @keyframes army-hero-haze { from { opacity:.2; transform:scale(.94); } to { opacity:.46; transform:scale(1.06); } }
 @keyframes army-beam-rise { from { transform:rotate(-9deg) scaleX(.78); opacity:.2; } to { transform:rotate(9deg) scaleX(1.08); opacity:.42; } }
+
+/* -------------------------------------------------------------------------- */
+/* GX Pets 2.0 · sistema estacional renovado                                  */
+/* -------------------------------------------------------------------------- */
+.season-atmosphere {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .8s ease,filter .8s ease;
+}
+.season-atmosphere--back { z-index:1; }
+.season-atmosphere--front { z-index:8; overflow:hidden; }
+.season-atmosphere::before,.season-atmosphere::after { content:''; position:absolute; inset:0; transition:background .8s ease,opacity .8s ease; }
+.season-atmosphere i { position:absolute; top:-8%; left:var(--season-x,10%); width:var(--season-size,7px); height:var(--season-size,7px); opacity:.82; animation-delay:var(--season-delay,0s); animation-duration:var(--season-duration,9s); }
+.season-atmosphere i:nth-child(1){--season-x:5%;--season-size:6px;--season-delay:-2s;--season-duration:10.8s}
+.season-atmosphere i:nth-child(2){--season-x:17%;--season-size:8px;--season-delay:-7s;--season-duration:13s}
+.season-atmosphere i:nth-child(3){--season-x:31%;--season-size:5px;--season-delay:-4s;--season-duration:9.4s}
+.season-atmosphere i:nth-child(4){--season-x:44%;--season-size:9px;--season-delay:-10s;--season-duration:14s}
+.season-atmosphere i:nth-child(5){--season-x:58%;--season-size:6px;--season-delay:-5.5s;--season-duration:11.6s}
+.season-atmosphere i:nth-child(6){--season-x:70%;--season-size:8px;--season-delay:-1s;--season-duration:12.8s}
+.season-atmosphere i:nth-child(7){--season-x:83%;--season-size:5px;--season-delay:-8.5s;--season-duration:10.1s}
+.season-atmosphere i:nth-child(8){--season-x:94%;--season-size:7px;--season-delay:-3s;--season-duration:13.6s}
+.season-atmosphere i:nth-child(9){--season-x:11%;--season-size:7px;--season-delay:-9.2s;--season-duration:11.2s}
+.season-atmosphere i:nth-child(10){--season-x:24%;--season-size:5px;--season-delay:-1.8s;--season-duration:9.8s}
+.season-atmosphere i:nth-child(11){--season-x:38%;--season-size:8px;--season-delay:-6.4s;--season-duration:12.3s}
+.season-atmosphere i:nth-child(12){--season-x:54%;--season-size:6px;--season-delay:-11.1s;--season-duration:13.1s}
+.season-atmosphere i:nth-child(13){--season-x:76%;--season-size:7px;--season-delay:-4.7s;--season-duration:10.6s}
+.season-atmosphere i:nth-child(14){--season-x:89%;--season-size:5px;--season-delay:-7.7s;--season-duration:9.5s}
+.season-particle--autumn { display:none; }
+
+/* Primavera: flores nuevas, pétalos suaves y luz fresca. */
+.scene[data-season="spring"] .season-atmosphere { opacity:1; }
+.scene[data-season="spring"] .season-atmosphere--back::before { background:radial-gradient(circle at 18% 34%,rgba(255,181,215,.13),transparent 18%),radial-gradient(circle at 78% 23%,rgba(176,255,211,.1),transparent 21%); }
+.scene[data-season="spring"] .season-atmosphere--back::after { inset:auto 0 20px;height:18%;background:radial-gradient(ellipse at 14% 100%,rgba(115,201,126,.22),transparent 34%),radial-gradient(ellipse at 82% 100%,rgba(255,147,198,.14),transparent 32%); }
+.scene[data-season="spring"] .season-atmosphere--front i { border-radius:70% 20% 70% 20%; background:linear-gradient(135deg,#fff3fb,#ff9ac8 58%,#bd77df); box-shadow:0 0 4px rgba(255,167,213,.48); animation:season-petal-fall var(--season-duration) ease-in-out infinite; }
+.scene[data-season="spring"] .season-decor { height:45px; opacity:.96; background:radial-gradient(circle at 8% 74%,#ff91c1 0 3px,#fff0f8 3.5px 4.5px,transparent 5px),radial-gradient(circle at 27% 51%,#ffe28a 0 3px,#fff7d5 3.5px 4.5px,transparent 5px),radial-gradient(circle at 49% 80%,#bc91ff 0 3px,#eee1ff 3.5px 4.5px,transparent 5px),radial-gradient(circle at 70% 47%,#91e6be 0 3px,#e0fff1 3.5px 4.5px,transparent 5px),radial-gradient(circle at 91% 72%,#ff9ea9 0 3px,#fff0ef 3.5px 4.5px,transparent 5px),repeating-linear-gradient(76deg,transparent 0 10px,rgba(62,137,73,.75) 11px 13px,transparent 14px 20px); filter:drop-shadow(0 2px 2px rgba(17,48,27,.28)); }
+
+/* Verano: vegetación densa, destellos cálidos y aire luminoso. */
+.scene[data-season="summer"] .season-atmosphere { opacity:1; }
+.scene[data-season="summer"] .season-atmosphere--back::before { background:radial-gradient(circle at 75% 11%,rgba(255,225,119,.18),transparent 23%),linear-gradient(180deg,rgba(255,195,95,.035),transparent 48%); }
+.scene[data-season="summer"] .season-atmosphere--back::after { inset:auto 0 20px;height:26%;background:radial-gradient(ellipse at 50% 100%,rgba(67,151,80,.2),transparent 65%); }
+.scene[data-season="summer"] .season-atmosphere--front i { border-radius:50%; background:#fff3a4; box-shadow:0 0 5px #ffdf72,0 0 11px rgba(128,255,186,.62); animation:season-summer-mote var(--season-duration) ease-in-out infinite alternate; }
+.scene[data-season="summer"] .season-decor { height:47px; opacity:.92; background:radial-gradient(ellipse at 12% 72%,#7fc456 0 8px,transparent 9px),radial-gradient(ellipse at 36% 45%,#4d9b54 0 10px,transparent 11px),radial-gradient(ellipse at 62% 73%,#80c44f 0 9px,transparent 10px),radial-gradient(ellipse at 87% 39%,#3e8f4d 0 10px,transparent 11px),repeating-linear-gradient(72deg,transparent 0 8px,rgba(52,124,61,.8) 9px 12px,transparent 13px 20px); filter:drop-shadow(0 2px 3px rgba(8,44,20,.34)); }
+
+/* Otoño: paleta ámbar, hojas con trayectoria propia y suelo crujiente. */
+.scene[data-season="autumn"] .season-atmosphere { opacity:1; }
+.scene[data-season="autumn"] .season-atmosphere--back::before { background:linear-gradient(180deg,rgba(190,88,39,.08),transparent 55%),radial-gradient(circle at 12% 30%,rgba(255,170,73,.1),transparent 20%); }
+.scene[data-season="autumn"] .season-atmosphere--back::after { opacity:0; background:none; }
+.scene[data-season="autumn"] .season-atmosphere--front i { border-radius:80% 10% 80% 10%; background:linear-gradient(135deg,#f3ad43,#c65f2d 61%,#7d3028); box-shadow:1px 1px 0 rgba(82,32,22,.35); animation:season-leaf-fall var(--season-duration) ease-in-out infinite; }
+.scene[data-season="autumn"] .season-atmosphere--front i:nth-child(3n) { background:linear-gradient(135deg,#f0c44f,#a84a31); }
+.scene[data-season="autumn"] .season-atmosphere--front .season-particle--autumn { display:block; }
+.scene[data-season="autumn"] .season-decor { height:42px; opacity:.98; background:radial-gradient(ellipse at 8% 76%,#c6522f 0 6px,transparent 7px),radial-gradient(ellipse at 26% 55%,#e59a35 0 6px,transparent 7px),radial-gradient(ellipse at 49% 82%,#933a2e 0 6px,transparent 7px),radial-gradient(ellipse at 72% 52%,#d86b2d 0 6px,transparent 7px),radial-gradient(ellipse at 91% 75%,#e0af3c 0 6px,transparent 7px); animation:season-ground-leaves 3.4s ease-in-out infinite alternate; }
+
+/* Invierno: escarcha, acumulación y cristales; no depende del clima nevado. */
+.scene[data-season="winter"] .season-atmosphere { opacity:1; }
+.scene[data-season="winter"] .season-atmosphere--back::before { background:linear-gradient(180deg,rgba(183,218,242,.1),transparent 52%),radial-gradient(circle at 72% 20%,rgba(235,249,255,.13),transparent 22%); }
+.scene[data-season="winter"] .season-atmosphere--back::after { inset:auto -5% 18px;height:15%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(239,248,251,.72),rgba(179,203,218,.26) 45%,transparent 80%);filter:drop-shadow(0 -2px 5px rgba(226,244,255,.24)); }
+.scene[data-season="winter"] .season-atmosphere--front i { background:#effaff; clip-path:polygon(44% 0,56% 0,56% 38%,91% 18%,97% 29%,62% 50%,97% 71%,91% 82%,56% 62%,56% 100%,44% 100%,44% 62%,9% 82%,3% 71%,38% 50%,3% 29%,9% 18%,44% 38%); filter:drop-shadow(0 0 4px rgba(195,230,255,.8)); animation:season-crystal-fall var(--season-duration) linear infinite; }
+.scene[data-season="winter"] .season-decor { bottom:18px;height:30px;opacity:1;border-radius:50% 52% 12% 14%;background:radial-gradient(ellipse at 20% 70%,#f5fbfd 0 18%,transparent 19%),radial-gradient(ellipse at 52% 55%,#e4f0f5 0 26%,transparent 27%),radial-gradient(ellipse at 84% 73%,#f6fbfd 0 20%,transparent 21%);filter:drop-shadow(0 -2px 4px rgba(218,239,250,.34)); }
+
+/* Parque: cada estación modifica copa, horizonte y piso. */
+.scene[data-scene="park"][data-season="spring"] .tree i,.scene[data-scene="park"][data-season="spring"] .tree::before,.scene[data-scene="park"][data-season="spring"] .tree::after { background:#4e9765;box-shadow:0 0 0 8px rgba(72,148,91,.68),0 0 0 16px rgba(255,146,196,.2),12px -7px 0 -5px #ffd1e5,-14px 6px 0 -6px #ffe4a8; }
+.scene[data-scene="park"][data-season="summer"] .tree i,.scene[data-scene="park"][data-season="summer"] .tree::before,.scene[data-scene="park"][data-season="summer"] .tree::after { background:#235c3b;box-shadow:0 0 0 10px rgba(31,92,54,.82),0 0 0 19px rgba(19,67,43,.5); }
+.scene[data-scene="park"][data-season="autumn"] .floor { border-top-color:rgba(226,133,58,.38);background:repeating-linear-gradient(90deg,#34241c 0 34px,#432a1d 35px 69px); }
+.scene[data-scene="park"][data-season="winter"] .floor { border-top-color:rgba(220,241,251,.7);background:linear-gradient(180deg,#dcecf3 0 5px,#384551 6px,#202933 100%); }
+
+/* Azotea: el concreto, la neblina urbana y el metal responden a la estación. */
+.scene[data-scene="rooftop"][data-season="spring"] .rooftop-world__haze { background:radial-gradient(ellipse at 50% 100%,rgba(255,144,196,.16),transparent 67%); }
+.scene[data-scene="rooftop"][data-season="summer"] .rooftop-world__haze { background:repeating-linear-gradient(180deg,rgba(255,211,112,.055) 0 2px,transparent 3px 18px);filter:blur(3px); }
+.scene[data-scene="rooftop"][data-season="summer"] .rooftop-world__foreground { box-shadow:inset 0 5px rgba(255,202,105,.08); }
+.scene[data-scene="rooftop"][data-season="autumn"] .rooftop-world__skyline--near { filter:sepia(.3) saturate(.85); }
+.scene[data-scene="rooftop"][data-season="autumn"] .rooftop-world__foreground { background:linear-gradient(180deg,#3f3535,#25242b 16%,#171922); }
+.rooftop-world__autumn-lantern { display:none;position:absolute;right:13%;bottom:48px;width:21px;height:27px;z-index:7;border:3px solid #3e251d;border-radius:3px;background:linear-gradient(90deg,#a94c27,#ffc35d 34% 66%,#a94c27);box-shadow:0 0 13px rgba(255,164,61,.48),inset 0 0 4px #fff0a1; }
+.rooftop-world__autumn-lantern::before { content:'';position:absolute;left:1px;top:-13px;width:13px;height:11px;border:2px solid #574039;border-bottom:0;border-radius:8px 8px 0 0; }
+.rooftop-world__autumn-lantern::after { content:'';position:absolute;left:-24px;top:20px;width:61px;height:13px;background:radial-gradient(ellipse at 8% 70%,#c5532e 0 7px,transparent 8px),radial-gradient(ellipse at 34% 48%,#e99b36 0 7px,transparent 8px),radial-gradient(ellipse at 70% 72%,#8f3b2d 0 7px,transparent 8px),radial-gradient(ellipse at 94% 45%,#d66c2d 0 6px,transparent 7px); }
+.scene[data-scene="rooftop"][data-season="autumn"] .rooftop-world__autumn-lantern { display:block; }
+.scene[data-scene="rooftop"][data-season="winter"] .rooftop-world__water-tank,.scene[data-scene="rooftop"][data-season="winter"] .rooftop-world__utility { filter:saturate(.55) brightness(1.13); }
+.scene[data-scene="rooftop"][data-season="winter"] .rooftop-world__foreground { background:linear-gradient(180deg,#dce8ee 0 5px,#29323e 6px 15%,#171b23 16%);box-shadow:inset 0 2px #f8fdff; }
+
+/* Habitaciones: la estación se percibe en la ventana, textiles y plantas. */
+.scene[data-scene-profile="interior"] .season-atmosphere--front { clip-path:polygon(27% 9%,73% 9%,73% 43%,27% 43%);opacity:.48; }
+.scene[data-scene-profile="interior"] .season-atmosphere--back { clip-path:polygon(27% 9%,73% 9%,73% 43%,27% 43%);opacity:.28; }
+.scene[data-scene-profile="interior"] .season-decor,
+.scene[data-scene="army-stadium"] .season-decor { display:none; }
+.scene[data-scene-profile="interior"] .season-atmosphere--back::after,
+.scene[data-scene="army-stadium"] .season-atmosphere--back::after { opacity:0; }
+.scene[data-scene="cozy"][data-season="spring"] .cozy-room__curtain { filter:hue-rotate(16deg) saturate(1.12) brightness(1.08); }
+.scene[data-scene="cozy"][data-season="spring"] .cozy-room__view { background:linear-gradient(180deg,#8fc8d9,#f3b8cb 56%,#557c68 57%); }
+.scene[data-scene="cozy"][data-season="summer"] .cozy-room__view { background:linear-gradient(180deg,#69b9dc,#f5d18a 57%,#376b52 58%);filter:saturate(1.1); }
+.scene[data-scene="cozy"][data-season="summer"] .cozy-room__plant { filter:saturate(1.25) brightness(1.08); }
+.scene[data-scene="cozy"][data-season="autumn"] .cozy-room__view { background:linear-gradient(180deg,#c77b75,#e6a66d 56%,#715244 57%); }
+.scene[data-scene="cozy"][data-season="autumn"] .cozy-room__curtain { filter:sepia(.34) saturate(1.18); }
+.scene[data-scene="cozy"][data-season="winter"] .cozy-room__view { background:linear-gradient(180deg,#6d8ca6,#c7d9e3 56%,#69747c 57%); }
+.scene[data-scene="cozy"][data-season="winter"] .cozy-room__plant { filter:saturate(.55) brightness(.9); }
+.scene[data-scene="cozy"][data-season="winter"] .cozy-room__sofa { box-shadow:inset 0 5px rgba(255,255,255,.05),0 8px 16px rgba(0,0,0,.22),0 0 24px rgba(168,205,230,.08); }
+
+.scene[data-scene="purple-room"][data-season="spring"] .purple-room__view { background:linear-gradient(180deg,#7eacd0,#e98fbf 57%,#5f577d 58%); }
+.scene[data-scene="purple-room"][data-season="spring"] .purple-room__shelf-plant { filter:hue-rotate(-8deg) saturate(1.28) brightness(1.12); }
+.scene[data-scene="purple-room"][data-season="summer"] .purple-room__view { background:linear-gradient(180deg,#599ed0,#e9bb78 57%,#4b5778 58%); }
+.scene[data-scene="purple-room"][data-season="summer"] .purple-room__lights i { background:#fff0b0;box-shadow:0 0 8px #ffd879,0 0 14px rgba(255,181,94,.7); }
+.scene[data-scene="purple-room"][data-season="autumn"] .purple-room__view { background:linear-gradient(180deg,#8e587f,#d37b72 57%,#55405f 58%); }
+.scene[data-scene="purple-room"][data-season="autumn"] .purple-room__curtain { filter:sepia(.2) saturate(1.12); }
+.scene[data-scene="purple-room"][data-season="winter"] .purple-room__view { background:linear-gradient(180deg,#657ca8,#b7c7dc 57%,#535a79 58%); }
+.scene[data-scene="purple-room"][data-season="winter"] .purple-room__lights i { background:#e4f7ff;box-shadow:0 0 8px #b8e8ff,0 0 14px rgba(141,189,255,.7); }
+
+/* Bosque encantado: cuatro ecosistemas, con invierno completamente diseñado. */
+.scene[data-scene="forest"][data-season="spring"] .forest-world__canopy--far { background:radial-gradient(ellipse at 8% 43%,#367255 0 15%,transparent 16%),radial-gradient(ellipse at 29% 22%,#4b8560 0 19%,transparent 20%),radial-gradient(ellipse at 50% 36%,#356f52 0 20%,transparent 21%),radial-gradient(ellipse at 73% 20%,#579064 0 20%,transparent 21%),radial-gradient(ellipse at 94% 42%,#3c7354 0 18%,transparent 19%); }
+.scene[data-scene="forest"][data-season="spring"] .forest-world__canopy--near { background:radial-gradient(circle at 8% 68%,#ffb9d8 0 7px,transparent 8px),radial-gradient(circle at 27% 46%,#f2c6ff 0 6px,transparent 7px),radial-gradient(circle at 43% 63%,#ffe0a1 0 7px,transparent 8px),radial-gradient(circle at 63% 43%,#ffb8d4 0 7px,transparent 8px),radial-gradient(circle at 81% 61%,#e7c5ff 0 6px,transparent 7px),radial-gradient(circle at 94% 47%,#ffc8db 0 7px,transparent 8px),radial-gradient(ellipse at 2% 80%,#275d43 0 19%,transparent 20%),radial-gradient(ellipse at 21% 46%,#326d48 0 23%,transparent 24%),radial-gradient(ellipse at 46% 30%,#2a6545 0 22%,transparent 23%),radial-gradient(ellipse at 70% 48%,#38734b 0 24%,transparent 25%),radial-gradient(ellipse at 98% 75%,#275d42 0 22%,transparent 23%); }
+.scene[data-scene="forest"][data-season="spring"] .forest-world__canopy--near::before { content:'';position:absolute;inset:34% 1% 0;z-index:2;background:radial-gradient(circle at 7% 58%,#ffc0df 0 4px,transparent 5px),radial-gradient(circle at 17% 35%,#fff0ba 0 3px,transparent 4px),radial-gradient(circle at 29% 62%,#efb1ff 0 4px,transparent 5px),radial-gradient(circle at 41% 31%,#ffc4dc 0 3px,transparent 4px),radial-gradient(circle at 53% 66%,#ffe3a6 0 4px,transparent 5px),radial-gradient(circle at 64% 37%,#ffc1d5 0 4px,transparent 5px),radial-gradient(circle at 76% 61%,#d5b7ff 0 4px,transparent 5px),radial-gradient(circle at 89% 34%,#ffc6e1 0 3px,transparent 4px),radial-gradient(circle at 97% 63%,#fff0b5 0 4px,transparent 5px);filter:drop-shadow(0 0 5px rgba(255,186,221,.56)); }
+.scene[data-scene="forest"][data-season="spring"] .forest-world__ground { background:radial-gradient(ellipse at 16% 100%,rgba(111,190,91,.58),transparent 31%),radial-gradient(ellipse at 76% 100%,rgba(94,178,104,.48),transparent 30%),linear-gradient(0deg,rgba(17,58,31,.62),transparent); }
+.scene[data-scene="forest"][data-season="spring"] .forest-world__plants i::after { content:'';position:absolute;left:50%;top:-6px;width:9px;height:9px;border-radius:50%;background:#ffb4d4;box-shadow:6px 2px #ffe4a2,-5px 3px #d8b7ff;transform:translateX(-50%); }
+.scene[data-scene="forest"][data-season="summer"] .forest-world__canopy--near { filter:saturate(1.35) brightness(.82) drop-shadow(0 10px 13px rgba(2,16,7,.34)); }
+.scene[data-scene="forest"][data-season="summer"] .forest-world__plants i { background:linear-gradient(135deg,#70b566,#276c45); }
+.scene[data-scene="forest"][data-season="summer"] .forest-world__light { opacity:.55;background:linear-gradient(112deg,transparent 0 21%,rgba(255,236,157,.21) 22% 30%,transparent 31% 45%,rgba(202,255,190,.13) 46% 53%,transparent 54%); }
+.scene[data-scene="forest"][data-season="autumn"] .forest-world__ground { background:radial-gradient(ellipse at 15% 100%,rgba(172,89,44,.48),transparent 31%),radial-gradient(ellipse at 78% 100%,rgba(201,124,47,.38),transparent 30%),linear-gradient(0deg,rgba(61,29,20,.55),transparent); }
+.scene[data-scene="forest"][data-season="autumn"] .forest-world__mushrooms i::before { background:#d78442; }
+.scene[data-scene="forest"][data-season="autumn"] .forest-world__trunk { filter:sepia(.42) saturate(.82) brightness(.9); }
+.scene[data-scene="forest"][data-season="autumn"] .forest-world__fireflies { opacity:0 !important; }
+.scene[data-scene="forest"][data-season="autumn"] .scene-glow,
+.scene[data-scene="forest"][data-season="winter"] .scene-glow { opacity:0; }
+.scene[data-scene="forest"][data-season="winter"] { background:radial-gradient(circle at 58% 18%,rgba(219,241,255,.18),transparent 28%),linear-gradient(180deg,#27394b 0%,#425568 43%,#263a42 72%,#101d22 100%); }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__canopy--far { top:-14%;height:48%;opacity:.68;filter:blur(1px);background:radial-gradient(ellipse at 8% 43%,#c8d9e1 0 15%,transparent 16%),radial-gradient(ellipse at 29% 22%,#e3edf1 0 19%,transparent 20%),radial-gradient(ellipse at 50% 36%,#bfced7 0 20%,transparent 21%),radial-gradient(ellipse at 73% 20%,#eef6f8 0 20%,transparent 21%),radial-gradient(ellipse at 94% 42%,#c9dce4 0 18%,transparent 19%); }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__canopy--near { top:-19%;height:39%;filter:drop-shadow(0 8px 12px rgba(20,42,53,.28));background:radial-gradient(ellipse at 2% 80%,#edf6f8 0 19%,transparent 20%),radial-gradient(ellipse at 21% 46%,#d8e8ed 0 23%,transparent 24%),radial-gradient(ellipse at 46% 30%,#f5fafb 0 22%,transparent 23%),radial-gradient(ellipse at 70% 48%,#dcebf0 0 24%,transparent 25%),radial-gradient(ellipse at 98% 75%,#eff7f9 0 22%,transparent 23%); }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__canopy--near::after { opacity:0; }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__trunks--far { opacity:.52;background:repeating-linear-gradient(96deg,transparent 0 12%,rgba(69,83,89,.8) 12.5% 15%,transparent 15.5% 25%); }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__trunk { filter:none;background:linear-gradient(90deg,#25353b,#52646a 45%,#213037);box-shadow:inset 7px 0 rgba(236,248,252,.08),inset -9px 0 rgba(8,18,24,.16),0 8px 18px rgba(0,0,0,.24),0 -4px 0 -1px #dcecf2; }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__trunk i { background:linear-gradient(#6f8288,#2b3b41);box-shadow:0 -3px 0 -1px #e4f1f5; }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__light { opacity:.36;background:linear-gradient(112deg,transparent 0 22%,rgba(211,239,255,.22) 23% 32%,transparent 33% 48%,rgba(235,248,255,.12) 49% 55%,transparent 56%); }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__mushrooms { opacity:0; }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__plants { opacity:.1;filter:grayscale(1); }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__stones i { background:linear-gradient(145deg,#899ba2,#485a62);box-shadow:inset 3px 2px rgba(255,255,255,.08),0 -4px 0 -1px #eaf5f8; }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__fireflies { opacity:0 !important; }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__ground { height:48px;background:radial-gradient(ellipse at 12% 100%,rgba(244,250,252,.96) 0 24%,transparent 25%),radial-gradient(ellipse at 46% 100%,rgba(218,234,240,.92) 0 31%,transparent 32%),radial-gradient(ellipse at 85% 100%,rgba(244,250,252,.95) 0 27%,transparent 28%),linear-gradient(0deg,#b8d0da,transparent 72%); }
+.scene[data-scene="forest"][data-season="winter"] .forest-world__foreground { height:39px;opacity:.88;background:repeating-linear-gradient(76deg,transparent 0 26px,rgba(208,226,233,.55) 27px 30px,transparent 31px 54px); }
+.scene[data-scene="forest"][data-season="winter"] .floor { border-top-color:rgba(240,250,253,.78);background:linear-gradient(180deg,#e6f2f6 0 6px,#728892 7px 10px,#25353c 11px 100%); }
+
+/* Estadio y Ciudad GX: estaciones expresadas mediante dirección de arte lumínica. */
+.scene[data-scene="army-stadium"] .season-atmosphere--front { opacity:.38; }
+.scene[data-scene="army-stadium"][data-season="spring"] .army-stadium__sky { filter:hue-rotate(23deg) saturate(1.12); }
+.scene[data-scene="army-stadium"][data-season="spring"] .army-stadium__stage { box-shadow:inset 0 0 0 2px rgba(255,210,235,.14),0 7px 0 #0d0913,0 0 42px rgba(255,139,208,.38); }
+.scene[data-scene="army-stadium"][data-season="summer"] .army-stadium__spotlights i { background:linear-gradient(180deg,rgba(255,232,157,.8),rgba(208,127,255,.2) 58%,transparent); }
+.scene[data-scene="army-stadium"][data-season="summer"] .army-stadium__crowd { filter:hue-rotate(-19deg) brightness(1.08); }
+.scene[data-scene="army-stadium"][data-season="autumn"] .army-stadium__sky { filter:hue-rotate(-22deg) saturate(.9); }
+.scene[data-scene="army-stadium"][data-season="autumn"] .army-stadium__light-ring { border-color:rgba(255,180,104,.34);box-shadow:inset 0 0 19px rgba(255,164,91,.17),0 0 15px rgba(255,174,104,.24); }
+.scene[data-scene="army-stadium"][data-season="winter"] .army-stadium__sky { filter:hue-rotate(28deg) saturate(.68) brightness(.92); }
+.scene[data-scene="army-stadium"][data-season="winter"] .army-stadium__spotlights i { background:linear-gradient(180deg,rgba(202,239,255,.86),rgba(121,154,232,.2) 58%,transparent); }
+.scene[data-scene="army-stadium"][data-season="winter"] .army-stadium__light-ring { border-color:rgba(190,229,255,.36); }
+
+.scene[data-scene="gx-city"] .season-atmosphere--front { opacity:.34; }
+.scene[data-scene="gx-city"][data-season="spring"] .gx-city-world__horizon { filter:hue-rotate(22deg) saturate(1.18); }
+.scene[data-scene="gx-city"][data-season="spring"] .gx-city-world__sign--pink { color:#ffd1ea;text-shadow:0 0 5px #ff93ca,0 0 13px rgba(126,255,193,.44); }
+.scene[data-scene="gx-city"][data-season="summer"] .gx-city-world__lamp i { box-shadow:0 0 13px #ffe69c,0 0 24px rgba(255,181,79,.48); }
+.scene[data-scene="gx-city"][data-season="summer"] .gx-city-world__street { filter:sepia(.1) brightness(1.08); }
+.scene[data-scene="gx-city"][data-season="autumn"] .gx-city-world__buildings { filter:sepia(.26) saturate(.88); }
+.scene[data-scene="gx-city"][data-season="autumn"] .gx-city-world__reflections { filter:hue-rotate(-28deg) saturate(.92); }
+.gx-city-world__autumn-pumpkins { display:none;position:absolute;right:12%;bottom:38px;z-index:8;align-items:flex-end;gap:3px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.34)); }
+.scene[data-scene="gx-city"][data-season="autumn"] .gx-city-world__autumn-pumpkins { display:flex; }
+.gx-city-world__autumn-pumpkins i { position:relative;width:22px;height:18px;border:2px solid #592719;border-radius:5px;background:repeating-linear-gradient(90deg,#9d3f21 0 4px,#df6f27 5px 9px,#f19231 10px 13px);box-shadow:inset 0 -3px rgba(83,29,17,.28); }
+.gx-city-world__autumn-pumpkins i::before { content:'';position:absolute;left:8px;top:-7px;width:5px;height:7px;background:#536a32;box-shadow:2px -2px #334b28; }
+.gx-city-world__autumn-pumpkins i::after { content:'';position:absolute;left:4px;top:7px;width:3px;height:3px;background:#2a1512;box-shadow:9px 0 #2a1512,4px 5px #2a1512,7px 5px #2a1512; }
+.gx-city-world__autumn-pumpkins i:nth-child(1){width:17px;height:14px;transform:rotate(-4deg)}
+.gx-city-world__autumn-pumpkins i:nth-child(3){width:18px;height:15px;transform:rotate(5deg)}
+.scene[data-scene="gx-city"][data-season="winter"] .gx-city-world__buildings { filter:saturate(.55) brightness(1.05); }
+.scene[data-scene="gx-city"][data-season="winter"] .gx-city-world__reflections { filter:hue-rotate(28deg) saturate(.62) brightness(1.14); }
+
+.scene[data-intensity="low"] .season-atmosphere--front i:nth-child(even),.scene[data-runtime-performance="constrained"] .season-atmosphere--front i:nth-child(n+5) { display:none; }
+.scene[data-reduced-motion="true"] .season-atmosphere i,.scene[data-runtime-performance="constrained"] .season-atmosphere i { animation:none !important; }
+
+@keyframes season-petal-fall { 0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0} 12%{opacity:.86} 58%{transform:translate3d(34px,52vh,0) rotate(190deg)} 100%{transform:translate3d(-18px,112vh,0) rotate(390deg);opacity:0} }
+@keyframes season-summer-mote { from{transform:translate3d(-8px,30vh,0) scale(.65);opacity:.25} to{transform:translate3d(16px,72vh,0) scale(1.15);opacity:.92} }
+@keyframes season-leaf-fall { 0%{transform:translate3d(0,-10vh,0) rotate(15deg);opacity:0} 10%{opacity:.95} 48%{transform:translate3d(-30px,48vh,0) rotate(210deg)} 76%{transform:translate3d(24px,78vh,0) rotate(330deg)} 100%{transform:translate3d(-8px,112vh,0) rotate(470deg);opacity:0} }
+@keyframes season-crystal-fall { 0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0} 14%{opacity:.82} 100%{transform:translate3d(22px,112vh,0) rotate(180deg);opacity:0} }
+@keyframes season-ground-leaves { to{transform:translateX(4px) rotate(1deg);filter:brightness(1.08)} }
 
 @media (max-width: 285px) {
   .drawer-tabs { grid-template-columns: repeat(2,1fr); }

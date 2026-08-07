@@ -2,8 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GX Pets</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120a22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GX Pets ARMY">
+  <title>GX-Pets-ARMY-Edition</title>
+  <link rel="manifest" href="web-app-manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="sidebar.css">
 </head>
 <body data-ui-scale="normal" data-high-contrast="false">
@@ -139,6 +145,7 @@
           <div class="rooftop-world__utility"><i></i><i></i></div>
           <div class="rooftop-world__rail"></div>
           <div class="rooftop-world__puddles"></div>
+          <div class="rooftop-world__autumn-lantern"><i></i></div>
           <div class="rooftop-world__foreground"></div>
         </div>
         <div class="forest-world" aria-hidden="true">
@@ -163,12 +170,26 @@
           <div class="gx-city-world__shop"><i></i><span>GX</span></div>
           <div class="gx-city-world__sign gx-city-world__sign--cyan">PETS</div>
           <div class="gx-city-world__sign gx-city-world__sign--pink">PLAY</div>
+          <div class="gx-city-world__sign gx-city-world__sign--violet">MUSIC</div>
+          <div class="gx-city-world__sign gx-city-world__sign--amber">LIVE</div>
+          <div class="gx-city-world__sign gx-city-world__sign--green">DREAM</div>
+          <div class="gx-city-world__sign gx-city-world__sign--luics">LUICS</div>
+          <div class="gx-city-world__sign gx-city-world__sign--azlynn">AZLYNN</div>
           <div class="gx-city-world__lamp gx-city-world__lamp--left"><i></i></div>
           <div class="gx-city-world__lamp gx-city-world__lamp--right"><i></i></div>
+          <div class="gx-city-world__autumn-pumpkins"><i></i><i></i><i></i></div>
           <div class="gx-city-world__street"></div>
           <div class="gx-city-world__crosswalk"></div>
           <div class="gx-city-world__reflections"></div>
           <div class="gx-city-world__foreground"></div>
+        </div>
+        <div class="season-atmosphere season-atmosphere--back" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="season-atmosphere season-atmosphere--front" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i class="season-particle--autumn"></i><i class="season-particle--autumn"></i><i class="season-particle--autumn"></i>
+          <i class="season-particle--autumn"></i><i class="season-particle--autumn"></i><i class="season-particle--autumn"></i>
         </div>
         <div class="scene-vignette"></div>
         <div class="weather-fx weather-fx--rain"></div>
@@ -208,7 +229,7 @@
     <div class="settings__header">
       <div>
         <strong id="settingsTitle">GX Pets</strong>
-        <small>Opera GX Sidebar v1.0.0</small>
+        <small>Opera GX Sidebar v2.0.0</small>
       </div>
       <button id="closeSettingsButton" class="icon-button" type="button" aria-label="Cerrar panel">✕</button>
     </div>
@@ -456,6 +477,21 @@
         <div><strong>Biblioteca musical</strong><small>La pista ambiental cambia junto con el fondo.</small></div>
         <span id="musicLibraryCount">1 disponible</span>
       </div>
+      <section id="privateMusicVault" class="private-music-vault" aria-labelledby="privateMusicVaultTitle">
+        <div class="private-music-vault__heading">
+          <div>
+            <strong id="privateMusicVaultTitle">Bóveda musical privada</strong>
+            <small>Importa desde Archivos. Las canciones quedan en este dispositivo y nunca se suben a GX Pets.</small>
+          </div>
+          <span id="privateMusicVaultCount">0/11 guardadas</span>
+        </div>
+        <input id="privateMusicInput" class="visually-hidden" type="file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/*" multiple>
+        <div class="private-music-vault__actions">
+          <button id="importPrivateMusicButton" class="secondary-button" type="button">Importar canciones</button>
+          <button id="clearPrivateMusicButton" class="secondary-button secondary-button--danger" type="button" disabled>Vaciar bóveda</button>
+        </div>
+        <div id="privateMusicVaultStatus" class="private-music-vault__status" role="status" aria-live="polite">Puedes seleccionar las 11 canciones a la vez.</div>
+      </section>
       <div id="musicLibrary" class="music-library" role="list" aria-label="Canciones disponibles"></div>
       <div class="environment-grid">
         <label class="field"><span>Momento del día</span><select id="dayPhaseSelect"><option value="auto">Automático</option><option value="dawn">Amanecer</option><option value="day">Día</option><option value="dusk">Atardecer</option><option value="night">Noche</option></select></label>
@@ -527,7 +563,7 @@
         <button id="openDiagnosticsButton" class="secondary-button" type="button">Diagnóstico y respaldos</button>
         <button id="saveNowButton" class="secondary-button" type="button">Guardar ahora</button>
       </div>
-      <p class="permission-note">GX Pets v1.0.0 · versión estable. Solo almacenamiento local es obligatorio.</p>
+      <p class="permission-note">GX-Pets-ARMY-Edition v2.0.0 · versión estable. Solo almacenamiento local es obligatorio.</p>
     </section>
   </aside>
 

@@ -1,6 +1,6 @@
 # Créditos de GX Pets
 
-GX Pets 1.0 es el resultado de diseño iterativo, pruebas reales dentro de Opera GX y una colaboración prolongada entre dirección humana y asistencia técnica generativa.
+GX-Pets-ARMY-Edition 2.0 es el resultado de diseño iterativo, pruebas reales dentro de Opera GX y una colaboración prolongada entre dirección humana y asistencia técnica generativa.
 
 ## Equipo principal
 

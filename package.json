@@ -1,7 +1,7 @@
 {
-  "name": "gx-pets-engine",
-  "version": "1.0.0",
-  "description": "Motor desacoplado y extensión de mascotas para la barra lateral de Opera GX.",
+  "name": "gx-pets-army-edition",
+  "version": "2.0.0",
+  "description": "Mascotas pixel art para Opera GX y PWA, con escenarios vivos, eventos y música privada local.",
   "license": "MIT",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -17,6 +17,7 @@
     "test": "npm run clean && npm run build && node --test test/*.test.cjs",
     "demo": "npm run build && node examples/headless.cjs",
     "build:opera": "npm run clean && npm run build && node scripts/build-opera-prototype.mjs",
+    "build:pwa": "npm run build:opera",
     "soak": "npm run build && node scripts/soak-test.cjs",
     "audit:package": "npm run build:opera && node scripts/package-audit.cjs",
     "audit:visual": "npm run build:opera && node scripts/visual-audit.cjs",
@@ -32,6 +33,7 @@
     "virtual-pets",
     "typescript",
     "browser-extension",
+    "pwa",
     "pixel-art"
   ],
   "author": "Luics415, Sol y ChatGPT-5.6"

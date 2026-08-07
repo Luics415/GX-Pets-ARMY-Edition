@@ -1,13 +1,16 @@
-# GX Pets 1.0.0
+# GX-Pets-ARMY-Edition 2.0.0
 
-GX Pets is an independent animated-pet extension built for the Opera GX desktop sidebar. It includes multiple pets, physical toys, care, missions, achievements, collections, reactive environments, optional city weather, adaptive performance, backups, and external diagnostics.
+GX-Pets-ARMY-Edition is a pixel-art virtual-pet experience for the Opera GX sidebar and an installable iPhone PWA. It includes seven living scenes, care, missions, achievements, separate shop and inventory views, fourteen rotating community events, original ambient audio, collectible discs and private on-device music import.
 
-Spanish is the primary project language. Start with [README.md](README.md), or use these English pointers:
+The public repository contains no commercial recordings. Users may import audio files they are authorized to use; those files remain in IndexedDB on that device and are excluded from Git, backups and the service-worker cache.
+
+Spanish is the primary project language:
 
 - [Installation](docs/INSTALLATION.md)
 - [Architecture](docs/ARCHITECTURE.md)
-- [Version history](CHANGELOG.md)
+- [Development](docs/DEVELOPMENT.md)
+- [Private music and iPhone](docs/MUSIC_AND_IOS.md)
 - [Privacy](PRIVACY.md)
 - [Credits](CREDITS.md)
 
-GX Pets is not an official Opera, Microsoft, VS Code, OpenAI, or `vscode-pets` product.
+This is an independent fan-community project. It is not affiliated with or endorsed by Opera, artists, labels, fan clubs or other third-party brands.

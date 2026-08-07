@@ -1,27 +1,37 @@
-# Recursos y licencias
+# Assets, música y licencias
 
-## Código propio
+## Código
 
-El código de GX Pets está bajo licencia MIT.
+El código propio de GX-Pets-ARMY-Edition usa licencia MIT. Los componentes heredados de `vscode-pets` mantienen su atribución y sus licencias en `licenses/` y `THIRD_PARTY_NOTICES.md`.
 
-## vscode-pets
+## Arte
 
-GX Pets conserva conceptos, datos y recursos revisados de `vscode-pets`, cuyo código está bajo MIT. El aviso original se incluye en `licenses/vscode-pets-MIT.txt` y en la extensión compilada.
+Los fondos violeta, estadio, discos y accesorios luminosos fueron creados como pixel art original para este proyecto. No son copias de productos, fotografías, logotipos ni empaques oficiales. La identidad verbal pública evita presentar afiliación o respaldo de terceros.
 
-## Perros
+## Audio incluido
 
-Los recursos de perro de NVPH Studio se incluyen sin modificaciones bajo CC BY-ND 4.0. La licencia se conserva en el paquete.
+La edición pública contiene siete pistas ambientales originales:
 
-## Especies adicionales
+- `ambient-park.wav`
+- `ambient-rooftop.wav`
+- `ambient-forest.wav`
+- `ambient-cozy.wav`
+- `violet-moon.wav`
+- `ambient-stadium.wav`
+- `ambient-gx-city.wav`
 
-Clippy, ninfa, cangrejo, Mod, Rocky, patito de goma, serpiente y Zappy proceden del conjunto upstream acreditado. Los recolores del cangrejo se realizaron sobre el recurso compatible conservando sus atribuciones.
+Su autoría y licencia deben registrarse en `THIRD_PARTY_NOTICES.md` antes de un release si fueron creadas por una herramienta o persona externa.
 
-## Gatos
+## Audio privado
 
-No se redistribuyen los Catset originales. Tampoco se incluyen los prototipos propios descartados de GX Pets.
+`apps/opera-sidebar/src/assets/audio/unlockable/*.mp3` está ignorado por Git. Ningún build público ni ZIP debe contener esa carpeta. La UI permite importar archivos autorizados en el dispositivo; esta capacidad técnica no concede derechos sobre la grabación ni la composición.
 
-## Open-Meteo
+Una versión acústica, cover o fragmento corto no es automáticamente libre de derechos. Para redistribuir audio hace falta una licencia que cubra, según corresponda, composición, grabación, adaptación, sincronización y distribución.
 
-El clima opcional usa datos bajo CC BY 4.0 y muestra atribución dentro de la interfaz.
+## Revisión previa a publicar
 
-Antes de añadir un asset nuevo, confirma por escrito que la licencia permite distribución y, cuando corresponda, modificaciones.
+- Ejecutar `git ls-files | rg -i "\.(mp3|m4a|aac|flac|ogg)$"`.
+- Revisar `THIRD_PARTY_NOTICES.md` y todos los archivos de `licenses/`.
+- Confirmar que las imágenes nuevas tienen origen y permiso documentados.
+- Confirmar que los nombres visibles no sugieren afiliación oficial.
+- Auditar el ZIP final, no solo el árbol Git.

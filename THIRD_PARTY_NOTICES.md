@@ -22,3 +22,7 @@ Los Catset originales no se incluyen por petición expresa de su autor.
 La función opcional de clima usa Open-Meteo. Los datos meteorológicos se ofrecen bajo CC BY 4.0 y la búsqueda de ubicaciones utiliza datos basados en GeoNames a través de su geocodificador.
 
 Consulta `docs/ASSETS_AND_LICENSING.md` y `apps/opera-sidebar/src/licenses/` para los textos completos.
+
+## Música
+
+El repositorio público no incluye grabaciones comerciales. Las pistas ambientales incluidas fueron creadas para GX-Pets-ARMY-Edition. Los archivos que una persona importe en la bóveda privada permanecen en su dispositivo y no forman parte de esta distribución.

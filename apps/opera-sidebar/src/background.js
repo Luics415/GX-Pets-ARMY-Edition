@@ -9,7 +9,7 @@ const SAFETY_BACKUP_KEY = 'gxPetsSafetyBackupV1';
 const SESSION_JOURNAL_KEY = 'gxPetsRcSessionJournalV1';
 const RC_HEALTH_KEY = 'gxPetsRcHealthV1';
 const RELEASE_CHANNEL = 'stable';
-const RELEASE_VERSION = '1.0.0';
+const RELEASE_VERSION = '2.0.0';
 const MAX_BACKGROUND_LOGS = 80;
 let badgeTimer;
 let lastHeartbeatWriteAt = 0;

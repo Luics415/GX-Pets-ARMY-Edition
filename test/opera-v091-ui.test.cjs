@@ -28,7 +28,7 @@ test('v0.11.0 sidebar preserves identity and adds collection controls', () => {
         assert.match(html, new RegExp(`id="${id}"`));
         assert.match(js, new RegExp(id));
     }
-    assert.match(html, /Opera GX Sidebar v1\.0\.0/);
+    assert.match(html, /Opera GX Sidebar v2\.0\.0/);
     assert.match(js, /version: 7/);
     assert.match(js, /new GX\.PetProfileSystem/);
     assert.match(js, /new GX\.PetSocialSystem/);

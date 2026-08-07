@@ -1,4 +1,4 @@
-# Problemas conocidos de GX Pets 1.0.0
+# Problemas conocidos de GX-Pets-ARMY-Edition 2.0.0
 
 No hay problemas bloqueantes conocidos al publicar esta compilación.
 

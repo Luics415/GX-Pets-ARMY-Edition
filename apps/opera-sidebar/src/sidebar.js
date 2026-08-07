@@ -8,9 +8,16 @@
     const LAST_ACTIVITY_KEY = 'gxPetsLastTabActivity';
     const DIAGNOSTICS_KEY = 'gxPetsDiagnosticsV1';
     const RELEASE_CHANNEL = 'stable';
-    const RELEASE_VERSION = '1.0.0';
+    const RELEASE_VERSION = '2.0.0';
     const isExtension = Boolean(globalThis.chrome?.runtime?.id);
-    const debugMode = new URLSearchParams(location.search).has('debug') || !isExtension;
+    const queryParameters = new URLSearchParams(location.search);
+    const debugMode = queryParameters.has('debug') || !isExtension;
+    const visualPreview = Object.freeze({
+        scene: queryParameters.get('previewScene'),
+        season: queryParameters.get('previewSeason'),
+        dayPhase: queryParameters.get('previewDay'),
+        weather: queryParameters.get('previewWeather')
+    });
 
     const elements = {
         scene: document.querySelector('#scene'),
@@ -130,6 +137,11 @@
         musicVolumeRange: document.querySelector('#musicVolumeRange'),
         musicLibrary: document.querySelector('#musicLibrary'),
         musicLibraryCount: document.querySelector('#musicLibraryCount'),
+        privateMusicInput: document.querySelector('#privateMusicInput'),
+        importPrivateMusicButton: document.querySelector('#importPrivateMusicButton'),
+        clearPrivateMusicButton: document.querySelector('#clearPrivateMusicButton'),
+        privateMusicVaultCount: document.querySelector('#privateMusicVaultCount'),
+        privateMusicVaultStatus: document.querySelector('#privateMusicVaultStatus'),
         sceneProfileCard: document.querySelector('#sceneProfileCard'),
         sceneProfileBadge: document.querySelector('#sceneProfileBadge'),
         sceneProfileTitle: document.querySelector('#sceneProfileTitle'),
@@ -230,7 +242,8 @@
         'make-it-right': { icon: '♡', name: 'Make It Right', kind: 'song' },
         'two-three': { icon: '∴', name: '2! 3!', kind: 'song' },
         'house-of-cards': { icon: '◈', name: 'House of Cards', kind: 'song' },
-        hooligan: { icon: '⚡', name: 'Hooligan', kind: 'song' }
+        hooligan: { icon: '⚡', name: 'Hooligan', kind: 'song' },
+        'personal-eleven': { icon: '✦', name: 'Pista personal 11', kind: 'song' }
     });
     const SCENE_MUSIC_MAP = Object.freeze({
         park: 'park-live',
@@ -241,9 +254,11 @@
         'army-stadium': 'starlight',
         'gx-city': 'pearl-aurora'
     });
+    const PERSONAL_MUSIC_KEY = 'personal-eleven';
+    const PRIVATE_MUSIC_CAPACITY = 11;
     const SONG_DISC_KEYS = new Set([
         'anpanman', '21st-century-girl', 'coffee', 'home', 'wings',
-        'mikrokosmos', 'make-it-right', 'two-three', 'house-of-cards', 'hooligan'
+        'mikrokosmos', 'make-it-right', 'two-three', 'house-of-cards', 'hooligan', PERSONAL_MUSIC_KEY
     ]);
     const SONG_TRACK_FILES = Object.freeze({
         anpanman: 'unlockable/anpanman.mp3',
@@ -257,6 +272,9 @@
         'house-of-cards': 'unlockable/house-of-cards.mp3',
         hooligan: 'unlockable/hooligan.mp3'
     });
+    const MUSIC_VAULT_DB = 'gx-pets-army-private-music';
+    const MUSIC_VAULT_STORE = 'tracks';
+    const MUSIC_VAULT_VERSION = 1;
     const MUSIC_TRACKS = Object.freeze({
         'park-live': { file: 'ambient-park.wav', credit: 'Pista ambiental original · Parque vivo · 1:04' },
         'violet-city': { file: 'ambient-rooftop.wav', credit: 'Pista ambiental original · Azotea nocturna · 1:04' },
@@ -448,6 +466,9 @@
     let saveInFlight = Promise.resolve();
     let lastSavedAt = 0;
     const unavailableMusicTracks = new Set();
+    const privateMusicUrls = new Map();
+    const privateMusicRecords = new Map();
+    let privateMusicDatabase;
     let runtimePerformance = 'balanced';
     let averageFrameMs = 16.7;
     let slowFrameScore = 0;
@@ -578,10 +599,169 @@
     }
 
     function selectedMusicTrack() {
-        if (unavailableMusicTracks.has(settings.selectedDisc)) return undefined;
         if (MUSIC_TRACKS[settings.selectedDisc]) return MUSIC_TRACKS[settings.selectedDisc];
+        const privateUrl = privateMusicUrls.get(settings.selectedDisc);
+        if (privateUrl) return { url: privateUrl, credit: 'Bóveda privada · guardada únicamente en este dispositivo' };
+        if (unavailableMusicTracks.has(settings.selectedDisc)) return undefined;
         const file = SONG_TRACK_FILES[settings.selectedDisc];
         return file ? { file, credit: 'Canci\u00F3n desbloqueable \u00B7 archivo local' } : undefined;
+    }
+
+    function openPrivateMusicVault() {
+        if (privateMusicDatabase) return Promise.resolve(privateMusicDatabase);
+        if (!globalThis.indexedDB) return Promise.reject(new Error('IndexedDB no está disponible'));
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(MUSIC_VAULT_DB, MUSIC_VAULT_VERSION);
+            request.onupgradeneeded = () => {
+                const database = request.result;
+                if (!database.objectStoreNames.contains(MUSIC_VAULT_STORE)) {
+                    database.createObjectStore(MUSIC_VAULT_STORE, { keyPath: 'key' });
+                }
+            };
+            request.onsuccess = () => {
+                privateMusicDatabase = request.result;
+                privateMusicDatabase.onversionchange = () => privateMusicDatabase.close();
+                resolve(privateMusicDatabase);
+            };
+            request.onerror = () => reject(request.error || new Error('No se pudo abrir la bóveda musical'));
+        });
+    }
+
+    function musicVaultRequest(mode, operation) {
+        return openPrivateMusicVault().then((database) => new Promise((resolve, reject) => {
+            const transaction = database.transaction(MUSIC_VAULT_STORE, mode);
+            const store = transaction.objectStore(MUSIC_VAULT_STORE);
+            let request;
+            try {
+                request = operation(store);
+            } catch (error) {
+                reject(error);
+                return;
+            }
+            transaction.oncomplete = () => resolve(request?.result);
+            transaction.onerror = () => reject(transaction.error || request?.error || new Error('Falló el almacenamiento local'));
+            transaction.onabort = () => reject(transaction.error || new Error('Se canceló el almacenamiento local'));
+        }));
+    }
+
+    function updatePrivateMusicUrl(record) {
+        const previous = privateMusicUrls.get(record.key);
+        if (previous) URL.revokeObjectURL(previous);
+        privateMusicRecords.set(record.key, record);
+        privateMusicUrls.set(record.key, URL.createObjectURL(record.blob));
+        unavailableMusicTracks.delete(record.key);
+    }
+
+    function renderPrivateMusicVault(message = '', tone = '') {
+        const count = privateMusicRecords.size;
+        if (elements.privateMusicVaultCount) elements.privateMusicVaultCount.textContent = `${count}/${PRIVATE_MUSIC_CAPACITY} guardadas`;
+        if (elements.clearPrivateMusicButton) elements.clearPrivateMusicButton.disabled = count === 0;
+        if (elements.privateMusicVaultStatus) {
+            elements.privateMusicVaultStatus.textContent = message || (count
+                ? 'La música está disponible sin conexión en este dispositivo.'
+                : `Puedes seleccionar las ${PRIVATE_MUSIC_CAPACITY} canciones a la vez.`);
+            elements.privateMusicVaultStatus.className = `private-music-vault__status${tone ? ` is-${tone}` : ''}`;
+        }
+    }
+
+    async function initializePrivateMusicVault() {
+        try {
+            const records = await musicVaultRequest('readonly', (store) => store.getAll());
+            for (const record of records || []) {
+                if (SONG_DISC_KEYS.has(record?.key) && record.blob instanceof Blob) updatePrivateMusicUrl(record);
+            }
+            if (navigator.storage?.persist) void navigator.storage.persist().catch(() => false);
+            renderPrivateMusicVault();
+        } catch (error) {
+            renderPrivateMusicVault('Este navegador no permite guardar música privada.', 'error');
+            recordDiagnostic('private-music-vault-error', serializeError(error));
+        }
+    }
+
+    function normalizePrivateMusicName(filename) {
+        return filename
+            .replace(/\.[^.]+$/, '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
+    }
+
+    function privateMusicKeyForFile(file) {
+        const normalized = normalizePrivateMusicName(file.name);
+        const aliases = {
+            anpanman: 'anpanman',
+            'anpanman-bts': 'anpanman',
+            '21st-century-girl': '21st-century-girl',
+            '21st-century-girl-bts': '21st-century-girl',
+            coffee: 'coffee', 'coffee-bts': 'coffee',
+            home: 'home', 'home-bts': 'home',
+            wings: 'wings', 'wings-bts': 'wings',
+            mikrokosmos: 'mikrokosmos', 'mikrokosmos-bts': 'mikrokosmos',
+            'make-it-right': 'make-it-right', 'make-it-right-bts': 'make-it-right',
+            'two-three': 'two-three', '2-3': 'two-three', '2-3-bts': 'two-three',
+            'house-of-cards': 'house-of-cards', 'house-of-cards-bts': 'house-of-cards',
+            hooligan: 'hooligan', 'hooligan-bts': 'hooligan'
+        };
+        return aliases[normalized] || PERSONAL_MUSIC_KEY;
+    }
+
+    async function importPrivateMusic(files) {
+        const accepted = [];
+        const skipped = [];
+        for (const file of files) {
+            const key = privateMusicKeyForFile(file);
+            if (!key) {
+                skipped.push(file.name);
+                continue;
+            }
+            const record = {
+                key,
+                name: file.name,
+                type: file.type || 'audio/mpeg',
+                size: file.size,
+                updatedAt: Date.now(),
+                blob: file
+            };
+            await musicVaultRequest('readwrite', (store) => store.put(record));
+            updatePrivateMusicUrl(record);
+            if (!accepted.includes(key)) accepted.push(key);
+        }
+        renderMusicPlayer();
+        if (accepted.length) {
+            renderPrivateMusicVault(`${accepted.length} ${accepted.length === 1 ? 'canción guardada' : 'canciones guardadas'}${skipped.length ? ` · ${skipped.length} sin nombre reconocido` : ''}.`, 'success');
+            showToast(`${accepted.length} pista${accepted.length === 1 ? '' : 's'} guardada${accepted.length === 1 ? '' : 's'} en este dispositivo`);
+        } else {
+            renderPrivateMusicVault('No reconocí los nombres. Consulta la guía de música para usar los nombres esperados.', 'error');
+        }
+    }
+
+    async function clearPrivateMusicVault() {
+        await musicVaultRequest('readwrite', (store) => store.clear());
+        for (const url of privateMusicUrls.values()) URL.revokeObjectURL(url);
+        privateMusicUrls.clear();
+        privateMusicRecords.clear();
+        if (SONG_DISC_KEYS.has(settings.selectedDisc)) {
+            elements.musicAudio?.pause();
+            elements.musicAudio?.removeAttribute('src');
+            if (elements.musicAudio) elements.musicAudio.dataset.track = '';
+        }
+        if (settings.selectedDisc === PERSONAL_MUSIC_KEY) {
+            settings.musicMode = 'ambient';
+            settings.selectedDisc = ambientDiscForScene();
+        }
+        renderPrivateMusicVault('Bóveda vacía. No se borraron tus discos ni tu progreso.');
+        renderMusicPlayer();
+    }
+
+    function registerWebApp() {
+        if (isExtension || !('serviceWorker' in navigator)) return;
+        const secureContext = location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+        if (!secureContext) return;
+        navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' }).catch((error) => {
+            recordDiagnostic('service-worker-error', serializeError(error));
+        });
     }
 
     function ambientDiscForScene(sceneId = settings.activeScene) {
@@ -600,9 +780,9 @@
         const ambientKey = ambientDiscForScene();
         const entries = [
             { key: ambientKey, available: true, ambient: true },
-            ...[...SONG_DISC_KEYS].map((key) => ({
+            ...[...SONG_DISC_KEYS].filter((key) => key !== PERSONAL_MUSIC_KEY || privateMusicRecords.has(key)).map((key) => ({
                 key,
-                available: profile.owns(`music-${key}`),
+                available: key === PERSONAL_MUSIC_KEY ? privateMusicRecords.has(key) : profile.owns(`music-${key}`),
                 ambient: false
             }))
         ];
@@ -625,12 +805,16 @@
             disc.setAttribute('aria-hidden', 'true');
 
             const title = document.createElement('strong');
-            title.textContent = label.name;
+            title.textContent = entry.key === PERSONAL_MUSIC_KEY && privateMusicRecords.get(entry.key)?.name
+                ? privateMusicRecords.get(entry.key).name.replace(/\.[^.]+$/, '')
+                : label.name;
 
             const meta = document.createElement('small');
             meta.textContent = entry.ambient
                 ? `Pista de ${SCENE_LABELS[settings.activeScene]?.name || 'este fondo'}`
-                : entry.available ? 'Disco desbloqueado' : 'Disponible en la tienda';
+                : privateMusicRecords.has(entry.key)
+                    ? 'Guardada en este dispositivo'
+                    : entry.available ? 'Disco desbloqueado · audio por importar' : 'Disponible en la tienda';
 
             const button = document.createElement('button');
             button.className = 'music-library-card__action';
@@ -652,9 +836,12 @@
         if (!elements.musicPlayer || !elements.musicAudio) return;
         const track = selectedMusicTrack();
         const label = MUSIC_LABELS[settings.selectedDisc] || MUSIC_LABELS['park-live'];
+        const privateTitle = settings.selectedDisc === PERSONAL_MUSIC_KEY && privateMusicRecords.get(settings.selectedDisc)?.name
+            ? privateMusicRecords.get(settings.selectedDisc).name.replace(/\.[^.]+$/, '')
+            : label.name;
         const isPlaying = Boolean(track) && !elements.musicAudio.paused;
         elements.musicNowDisc.dataset.disc = settings.selectedDisc;
-        elements.musicTrackTitle.textContent = label.name;
+        elements.musicTrackTitle.textContent = privateTitle;
         elements.musicVolumeRange.value = String(Math.round(settings.musicVolume * 100));
         elements.musicPlayer.dataset.reducedMotion = settings.reducedMotion ? 'true' : 'false';
         elements.musicPlayer.dataset.state = track ? (isPlaying ? 'playing' : 'paused') : 'pending';
@@ -687,7 +874,7 @@
             return false;
         }
         if (elements.musicAudio.dataset.track !== settings.selectedDisc) {
-            elements.musicAudio.src = `${audioBase}/${track.file}`;
+            elements.musicAudio.src = track.url || `${audioBase}/${track.file}`;
             elements.musicAudio.dataset.track = settings.selectedDisc;
             elements.musicAudio.load();
         }
@@ -1998,24 +2185,29 @@
 
     function applyEnvironmentVisuals(force = false) {
         const automatic = world.environment.snapshot;
-        const phase = settings.dayPhase === 'auto' ? automatic.dayPhase : settings.dayPhase;
-        const season = settings.season === 'auto' ? automatic.season : settings.season;
-        const weather = settings.weather === 'real'
+        const previewScene = debugMode && Object.hasOwn(SCENE_LABELS, visualPreview.scene) ? visualPreview.scene : undefined;
+        const previewSeason = debugMode && ['spring', 'summer', 'autumn', 'winter'].includes(visualPreview.season) ? visualPreview.season : undefined;
+        const previewDay = debugMode && ['dawn', 'day', 'dusk', 'night'].includes(visualPreview.dayPhase) ? visualPreview.dayPhase : undefined;
+        const previewWeather = debugMode && ['clear', 'cloudy', 'rain', 'storm', 'snow', 'fog'].includes(visualPreview.weather) ? visualPreview.weather : undefined;
+        const sceneId = previewScene || settings.activeScene;
+        const phase = previewDay || (settings.dayPhase === 'auto' ? automatic.dayPhase : settings.dayPhase);
+        const season = previewSeason || (settings.season === 'auto' ? automatic.season : settings.season);
+        const weather = previewWeather || (settings.weather === 'real'
             ? (settings.realWeather?.kind || automaticLocalWeather(season, phase))
             : settings.weather === 'auto'
                 ? automaticLocalWeather(season, phase)
-                : settings.weather;
+                : settings.weather);
         const hourByPhase = { dawn: 6.5, day: 12, dusk: 19, night: 23 };
-        const resolvedHour = settings.dayPhase === 'auto' ? new Date().getHours() : (hourByPhase[phase] ?? 12);
-        const sceneProfile = SCENE_PROFILES[settings.activeScene] || SCENE_PROFILES.park;
-        const visualKey = [phase, season, weather, settings.ambientIntensity, settings.reducedMotion, resolvedHour, settings.activeScene, sceneProfile.id, settings.activeEffect].join('|');
+        const resolvedHour = previewDay ? (hourByPhase[phase] ?? 12) : settings.dayPhase === 'auto' ? new Date().getHours() : (hourByPhase[phase] ?? 12);
+        const sceneProfile = SCENE_PROFILES[sceneId] || SCENE_PROFILES.park;
+        const visualKey = [phase, season, weather, settings.ambientIntensity, settings.reducedMotion, resolvedHour, sceneId, sceneProfile.id, settings.activeEffect].join('|');
 
         elements.scene.dataset.dayPhase = phase;
         elements.scene.dataset.season = season;
         elements.scene.dataset.weather = weather;
         elements.scene.dataset.intensity = settings.ambientIntensity;
         elements.scene.dataset.reducedMotion = settings.reducedMotion ? 'true' : 'false';
-        elements.scene.dataset.scene = settings.activeScene;
+        elements.scene.dataset.scene = sceneId;
         elements.scene.dataset.sceneProfile = sceneProfile.id;
         elements.scene.dataset.effect = settings.activeEffect;
         applyCommunityEventLayer();
@@ -2347,7 +2539,7 @@
                         ? `Efecto activo: ${EFFECT_LABELS[settings.activeEffect]?.name}. Se reduce automáticamente al activar movimiento reducido.`
                         : `Disco preparado: ${MUSIC_LABELS[settings.selectedDisc]?.name}. La reproducción se activará al agregar su pista acústica local.`;
         if (activeSlot === 'music') {
-            elements.shopNote.textContent = 'Las diez canciones son desbloqueables. Cada una espera un archivo local autorizado y aparece en Inventario despu\u00E9s de comprarla.';
+            elements.shopNote.textContent = 'Diez canciones usan discos desbloqueables y la pista personal 11 se agrega directamente desde la bóveda privada.';
         }
     }
 
@@ -2828,7 +3020,10 @@
     async function initialize() {
         void sendRuntimeMessage({ type: 'GX_PANEL_SESSION_START', sessionId, startedAt: sessionStartedAt });
         publishExternalDiagnostic('bootstrap', { phase: 'storage-read-start' });
-        const stored = await storageGet([STORE_KEY, LAST_ACTIVITY_KEY]);
+        const [stored] = await Promise.all([
+            storageGet([STORE_KEY, LAST_ACTIVITY_KEY]),
+            initializePrivateMusicVault()
+        ]);
         publishExternalDiagnostic('bootstrap', { phase: 'storage-read-complete' });
         let productState = stored[STORE_KEY];
         const storedStateLooksValid = productState
@@ -2901,7 +3096,7 @@
         if (settings.selectedToy !== 'tennis' && !profile.owns(`toy-${settings.selectedToy}`)) settings.selectedToy = 'tennis';
         if (!profile.owns(`scene-${settings.activeScene}`) && !hasCommunityEventSceneAccess()) settings.activeScene = 'park';
         if (!profile.owns(`effect-${settings.activeEffect}`)) settings.activeEffect = 'none';
-        if (settings.musicMode === 'song' && !profile.owns(`music-${settings.selectedDisc}`)) settings.musicMode = 'ambient';
+        if (settings.musicMode === 'song' && settings.selectedDisc !== PERSONAL_MUSIC_KEY && !profile.owns(`music-${settings.selectedDisc}`)) settings.musicMode = 'ambient';
         if (settings.musicMode === 'ambient') settings.selectedDisc = ambientDiscForScene(settings.activeScene);
         if (engine.pets.length === 0) spawnConfiguredPet();
         if (!engine.pets.some((pet) => pet.id === settings.selectedPetId)) settings.selectedPetId = engine.pets[0]?.id;
@@ -3182,6 +3377,34 @@
         renderMusicPlayer();
         scheduleSave();
     });
+    elements.importPrivateMusicButton?.addEventListener('click', () => elements.privateMusicInput?.click());
+    elements.privateMusicInput?.addEventListener('change', async () => {
+        const files = [...(elements.privateMusicInput.files || [])];
+        if (!files.length) return;
+        elements.importPrivateMusicButton.disabled = true;
+        renderPrivateMusicVault('Guardando canciones en este dispositivo…');
+        try {
+            await importPrivateMusic(files);
+        } catch (error) {
+            renderPrivateMusicVault(error?.name === 'QuotaExceededError'
+                ? 'No hay espacio suficiente en el dispositivo para guardar estas canciones.'
+                : 'No se pudieron guardar las canciones seleccionadas.', 'error');
+            recordDiagnostic('private-music-import-error', serializeError(error));
+        } finally {
+            elements.privateMusicInput.value = '';
+            elements.importPrivateMusicButton.disabled = false;
+        }
+    });
+    elements.clearPrivateMusicButton?.addEventListener('click', async () => {
+        if (!confirm('¿Vaciar la música privada guardada en este dispositivo?')) return;
+        try {
+            await clearPrivateMusicVault();
+            showToast('Bóveda musical vaciada');
+        } catch (error) {
+            renderPrivateMusicVault('No se pudo vaciar la bóveda musical.', 'error');
+            recordDiagnostic('private-music-clear-error', serializeError(error));
+        }
+    });
     elements.musicLibrary?.addEventListener('click', (event) => {
         const button = event.target instanceof Element ? event.target.closest('[data-music-key]') : null;
         if (!(button instanceof HTMLButtonElement) || button.disabled) return;
@@ -3190,7 +3413,7 @@
         if (button.dataset.musicKind === 'ambient') {
             syncMusicToScene({ autoplay: settings.musicEnabled });
             showToast(`Pista de ${SCENE_LABELS[settings.activeScene]?.name || 'fondo'} activada`);
-        } else if (SONG_DISC_KEYS.has(key) && profile.owns(`music-${key}`)) {
+        } else if (SONG_DISC_KEYS.has(key) && (key === PERSONAL_MUSIC_KEY ? privateMusicRecords.has(key) : profile.owns(`music-${key}`))) {
             unavailableMusicTracks.delete(key);
             settings.musicMode = 'song';
             settings.selectedDisc = key;
@@ -3371,6 +3594,7 @@
         });
     }
 
+    registerWebApp();
     initialize().catch((error) => {
         lastEngineError = serializeError(error);
         recordDiagnostic('initialize-error', lastEngineError);

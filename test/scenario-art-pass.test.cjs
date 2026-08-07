@@ -13,7 +13,7 @@ test('v0.12.0 includes dedicated art layers for the three polished outdoor scene
     assert.match(html, new RegExp(`class="${className}"`));
     assert.match(css, new RegExp(`\\.${className}`));
   }
-  assert.match(html, /Opera GX Sidebar v1\.0\.0/);
+  assert.match(html, /Opera GX Sidebar v2\.0\.0/);
 });
 
 test('rooftop responds to weather with puddles, fog depth and snow accumulation', () => {

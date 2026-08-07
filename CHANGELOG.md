@@ -2,6 +2,24 @@
 
 Todas las fechas corresponden al ciclo de desarrollo culminado el **27 de julio de 2026**. Las versiones anteriores a 1.0 fueron prototipos o candidatas y no se consideran soporte estable.
 
+## 2.0.0 — ARMY Edition
+
+- Sistema estacional reconstruido para los siete fondos, con dirección de arte propia para primavera, verano, otoño e invierno.
+- Invierno completo del Bosque encantado con copas blancas, escarcha, vegetación dormida y nieve acumulada.
+- Otoño refinado con más hojas, farol de azotea, calabazas pixel art en Ciudad GX y neones comunitarios.
+- Bóveda privada ampliada a once canciones: diez discos desbloqueables y una pista personal flexible.
+- Capas estacionales separadas del clima, con fallbacks para movimiento reducido y rendimiento limitado.
+- Siete fondos con pistas ambientales originales asociadas.
+- Habitación violeta y estadio vivo con arte pixel original.
+- Cuatro accesorios luminosos de mano y diez discos desbloqueables.
+- Tienda e inventario separados.
+- Catorce eventos comunitarios en rotación diaria.
+- Reproductor ambiental, volumen, bucle y selección visual de discos.
+- PWA instalable para iPhone con shell sin conexión.
+- Bóveda musical privada en IndexedDB e importación desde Archivos.
+- Movimiento reducido, rendimiento adaptativo y auditorías ampliadas.
+- Identidad pública renombrada a `GX-Pets-ARMY-Edition`.
+
 ## 1.0.0 — Lanzamiento estable
 
 - Promoción de `0.17.2 RC3 Hotfix 1` a versión estable.
@@ -185,4 +203,4 @@ Todas las fechas corresponden al ciclo de desarrollo culminado el **27 de julio 
 - Importación de 26 definiciones de especies.
 - Pruebas headless de estados y transiciones.
 
-Consulta [docs/history/README.md](docs/history/README.md) para documentos individuales y decisiones detalladas.
+Las versiones anteriores se conservan en este registro compacto; los documentos internos de prototipo se retiraron de la edición pública 2.0.

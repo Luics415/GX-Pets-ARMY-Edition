@@ -1,44 +1,63 @@
 # Arquitectura
 
-GX Pets separa el comportamiento del entorno de ejecución.
+GX-Pets-ARMY-Edition comparte un motor entre dos superficies: la extensión lateral de Opera GX y una PWA instalable. La UI no contiene la lógica de comportamiento de las mascotas.
 
 ```mermaid
 flowchart LR
-    A[Catálogo de especies] --> B[GX Engine]
-    C[BehaviorGraph] --> B
-    D[StateRegistry] --> B
-    B --> E[Snapshots]
-    E --> F[DomGifRenderer]
-    F --> G[Opera GX Sidebar]
-    H[Storage / Tabs / Weather] --> G
+    Catalog[Catálogos y estado] --> Engine[Motor TypeScript]
+    Engine --> Snapshot[Snapshots]
+    Snapshot --> Renderer[Renderer DOM + GIF]
+    Renderer --> UI[HTML, CSS y JavaScript]
+    UI --> Opera[APIs de Opera GX]
+    UI --> PWA[Service Worker y Web App Manifest]
+    UI --> Storage[Progreso local]
+    UI --> Vault[IndexedDB: audio privado]
 ```
 
-## Capas
+## Motor
 
-### Motor
+`src/engine`, `src/pet`, `src/behavior` y `src/species` son independientes del DOM y de Opera. El motor mantiene mascotas, estados, objetivos virtuales y eventos; cada actualización produce datos que el renderer puede dibujar.
 
-`src/engine`, `src/pet`, `src/behavior` y `src/species` no dependen de Opera ni del DOM. El motor actualiza mascotas y produce snapshots.
+Los sistemas de producto viven en módulos separados: progresión, tienda, colección, cuidados, relaciones, misiones, entorno y clima. El estado de producto actual usa el esquema `version: 7` y conserva migración desde las versiones 1–7.
 
-### Renderer
+## Aplicación
 
-`DomGifRenderer` consume snapshots, conserva la cadencia original de GIF, evita reiniciar recursos innecesariamente y mantiene densidad de píxel constante. Los sombreros se resuelven como capas independientes.
+`apps/opera-sidebar/src/sidebar.js` es el adaptador principal. Se encarga de:
 
-### Producto
+- enlazar controles, renderer y motor;
+- persistir progreso con `chrome.storage.local` en Opera o `localStorage` en web;
+- aplicar escenas, clima, eventos, música y rendimiento adaptativo;
+- pedir permisos opcionales para pestañas y clima real;
+- mantener diagnósticos y recuperación del motor.
 
-`progression`, `shop`, `collection`, `social`, `environment` y `weather` contienen sistemas reutilizables y persistibles.
+`background.js` contiene la integración de ciclo de vida y pestañas. No se ejecuta en la PWA.
 
-### Adaptador Opera GX
+## Música
 
-`apps/opera-sidebar/src` conecta UI, APIs de extensión, almacenamiento, permisos opcionales, pestañas, diagnóstico y ambiente visual.
+Existe un solo elemento `HTMLAudioElement`, requisito importante para Safari móvil. Las siete pistas ambientales se sirven como assets del proyecto. Las pistas privadas se guardan como `Blob` en IndexedDB y se reproducen mediante URL de objeto; nunca entran en el estado serializado ni en Cache Storage.
 
-## Persistencia
+La bóveda usa la base `gx-pets-army-private-music`, almacén `tracks`, versión 1. Los registros contienen clave de disco, nombre, tipo MIME, tamaño, fecha y blob. Al iniciar se reconstruyen las URL temporales y al borrar se revocan.
 
-El estado de producto actual es `version: 7`. El importador admite estados 1–7. Los estados temporales de interacción no se persisten.
+## PWA y modo sin conexión
 
-## Principios
+`web-app-manifest.json` declara la experiencia standalone. `service-worker.js` precarga el shell y usa cache-first para assets del mismo origen. Excluye explícitamente `assets/audio/unlockable/`: la música privada pertenece a IndexedDB y no al caché público.
 
-- datos de especie en lugar de subclases;
-- estados registrados en lugar de un switch central;
-- targets virtuales separados de juguetes;
-- degradación visual sin degradación funcional;
-- recuperación y diagnóstico fuera del panel.
+El registro del service worker está desactivado dentro de la extensión y se permite únicamente bajo HTTPS o localhost.
+
+## Entorno, estaciones y clima
+
+La escena publica `data-scene`, `data-season`, `data-day-phase` y `data-weather` como contratos visuales independientes. La estación se construye con paleta, geometría específica del fondo y dos capas `.season-atmosphere`; el clima conserva sus capas `.weather-fx` y adaptaciones de superficie.
+
+Esta separación impide que un cambio de estación altere el proveedor de clima o que una condición temporal reemplace la dirección de arte. Los interiores recortan ambos fenómenos al exterior de la ventana. Consulta [Estaciones y clima](SEASONS_AND_WEATHER.md) para la matriz completa y los parámetros de previsualización.
+
+## Seguridad y privacidad
+
+- Sin servidor propio, cuenta ni telemetría.
+- Permiso obligatorio de extensión: almacenamiento.
+- Pestañas y clima real: permisos opcionales.
+- Música importada: dispositivo y origen actuales.
+- Ningún archivo privado forma parte del backup JSON del progreso.
+
+## Rendimiento
+
+El bucle visual mide tiempos de frame y reduce efectos costosos cuando detecta presión sostenida. `prefers-reduced-motion` y el ajuste manual detienen animaciones ambientales sin detener el comportamiento de los pets. Al ocultar el panel, el bucle puede pausarse y guardar el estado.

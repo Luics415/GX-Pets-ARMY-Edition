@@ -7,8 +7,8 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('1.0 manifest freezes stable version and mandatory permissions', () => {
   const manifest = JSON.parse(read('apps/opera-sidebar/src/manifest.json'));
-  assert.equal(manifest.version, '1.0.0');
-  assert.equal(manifest.name, 'GX Pets');
+  assert.equal(manifest.version, '2.0.0');
+  assert.equal(manifest.name, 'GX-Pets-ARMY-Edition');
   assert.deepEqual(manifest.permissions, ['storage']);
 });
 

@@ -48,7 +48,7 @@ function pngSize(file) {
 
 const report = {
   ok: true,
-  version: '1.0.0',
+  version: '2.0.0',
   generatedAt: new Date().toISOString(),
   species: {},
   hats: {},
@@ -92,5 +92,5 @@ for (const hat of hats) {
 const jsonPath = path.join(dist, 'VISUAL-AUDIT.json');
 const mdPath = path.join(dist, 'VISUAL-AUDIT.md');
 fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2));
-fs.writeFileSync(mdPath, `# GX Pets v1.0.0 · Auditoría visual\n\n- Estado: **correcto**\n- Especies auditadas: ${report.totals.species}\n- GIF obligatorios: ${report.totals.gifFiles}\n- Overlays de sombrero: ${report.totals.pngFiles}\n- Colores de cangrejo: ${report.totals.crabColors}\n- Gato retirado: confirmado\n\nTodos los recursos obligatorios existen y tienen dimensiones válidas.\n`);
+fs.writeFileSync(mdPath, `# GX-Pets-ARMY-Edition v2.0.0 · Auditoría visual\n\n- Estado: **correcto**\n- Especies auditadas: ${report.totals.species}\n- GIF obligatorios: ${report.totals.gifFiles}\n- Overlays de sombrero: ${report.totals.pngFiles}\n- Colores de cangrejo: ${report.totals.crabColors}\n- Gato retirado: confirmado\n\nTodos los recursos obligatorios existen y tienen dimensiones válidas.\n`);
 console.log(JSON.stringify(report.totals, null, 2));

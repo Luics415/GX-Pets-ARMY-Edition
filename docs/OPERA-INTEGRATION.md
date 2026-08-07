@@ -1,6 +1,6 @@
 # Integración con Opera GX
 
-GX Pets 1.0 utiliza una página HTML declarada como `sidebar_action.default_panel` en Manifest V2. El panel es responsive porque Opera controla su tamaño y puede recrearlo al cerrar o reabrir la barra lateral.
+GX-Pets-ARMY-Edition 2.0 utiliza una página HTML declarada como `sidebar_action.default_panel` en Manifest V2. El panel es responsive porque Opera controla su tamaño y puede recrearlo al cerrar o reabrir la barra lateral.
 
 ## Persistencia
 
@@ -24,4 +24,4 @@ El proceso de fondo conserva heartbeats y una página de opciones externa. Esto 
 
 ## Portabilidad
 
-La arquitectura permite crear adaptadores futuros, pero 1.0 está probado y empaquetado exclusivamente para Opera GX de escritorio.
+La misma página funciona como PWA cuando no existe `chrome.runtime.id`. En ese modo cambia a almacenamiento web, desactiva las integraciones exclusivas de Opera y registra el service worker. El motor y la experiencia de producto son compartidos.

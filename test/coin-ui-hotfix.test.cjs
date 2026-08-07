@@ -17,8 +17,8 @@ test('GX coin component is used across store, missions and achievements', () => 
   assert.match(html, /id="dailyBonusStatus"[\s\S]*gx-coin-amount/);
 });
 
-test('v1.0.0 keeps storage and economy behavior untouched', () => {
+test('v2.0.0 keeps storage and economy behavior compatible', () => {
   const manifest = JSON.parse(read('apps/opera-sidebar/src/manifest.json'));
-  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.version, '2.0.0');
   assert.deepEqual(manifest.permissions, ['storage']);
 });

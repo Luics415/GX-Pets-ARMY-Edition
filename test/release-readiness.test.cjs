@@ -6,9 +6,9 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
-test('manifest keeps mandatory permissions minimal for v1.0.0', () => {
+test('manifest keeps mandatory permissions minimal for v2.0.0', () => {
   const manifest = JSON.parse(read('apps/opera-sidebar/src/manifest.json'));
-  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.version, '2.0.0');
   assert.deepEqual(manifest.permissions, ['storage']);
   assert.ok(manifest.optional_permissions.includes('tabs'));
 });

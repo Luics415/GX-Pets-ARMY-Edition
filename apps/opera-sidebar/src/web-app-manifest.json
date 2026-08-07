@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "GX-Pets-ARMY-Edition",
+  "short_name": "GX Pets ARMY",
+  "description": "Mascotas pixel art, escenarios vivos, música local y eventos comunitarios.",
+  "lang": "es-MX",
+  "start_url": "./sidebar.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120a22",
+  "theme_color": "#120a22",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
