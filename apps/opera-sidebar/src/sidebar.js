@@ -168,6 +168,7 @@
         forest: { icon: '🌲', name: 'Bosque encantado' },
         cozy: { icon: '🛋️', name: 'Habitación acogedora' },
         'purple-room': { icon: '💜', name: 'Habitación violeta' },
+        'army-stadium': { icon: '🏟️', name: 'Estadio ARMY' },
         'gx-city': { icon: '🌆', name: 'Ciudad GX' }
     });
     const SCENE_PROFILES = Object.freeze({
@@ -176,6 +177,7 @@
         forest: { id: 'outdoor', badge: 'Exterior completo', description: 'El clima atraviesa dos profundidades de bosque y modifica vegetación, luz y suelo.' },
         cozy: { id: 'interior', badge: 'Interior protegido', description: 'La lluvia, nieve y niebla permanecen fuera, visibles a través de la ventana.' },
         'purple-room': { id: 'interior', badge: 'Interior luminoso', description: 'Una habitación violeta con colección musical, luces ambientales y clima visible desde la ventana.' },
+        'army-stadium': { id: 'venue', badge: 'Recinto de concierto', description: 'Un estadio cubierto con graderías luminosas, escenario vivo y un mar de luces de la comunidad.' },
         'gx-city': { id: 'outdoor', badge: 'Exterior urbano', description: 'El clima afecta edificios, neones, calle y reflejos de Ciudad GX.' }
     });
     const EFFECT_LABELS = Object.freeze({
@@ -278,6 +280,7 @@
         { id: 'scene-forest', name: 'Bosque encantado', price: 55, slot: 'scene', assetKey: 'forest' },
         { id: 'scene-cozy', name: 'Habitación acogedora', price: 65, slot: 'scene', assetKey: 'cozy' },
         { id: 'scene-purple-room', name: 'Habitación violeta', price: 95, slot: 'scene', assetKey: 'purple-room' },
+        { id: 'scene-army-stadium', name: 'Estadio ARMY', price: 140, slot: 'scene', assetKey: 'army-stadium' },
         { id: 'scene-gx-city', name: 'Ciudad GX', price: 85, slot: 'scene', assetKey: 'gx-city' },
         { id: 'effect-none', name: 'Sin efecto', price: 0, slot: 'effect', assetKey: 'none' },
         { id: 'effect-paws', name: 'Rastro de huellas', price: 25, slot: 'effect', assetKey: 'paws' },

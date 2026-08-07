@@ -69,3 +69,19 @@ test('purple room is a purchasable protected interior with dedicated layered art
   assert.match(css, /\.purple-room__pixel-mark i:first-child/);
   assert.match(css, /\.purple-room__shelf-star/);
 });
+
+test('ARMY stadium is a purchasable live venue with protected performance effects', () => {
+  const html = read('sidebar.html');
+  const css = read('sidebar.css');
+  const js = read('sidebar.js');
+  assert.match(html, /class="army-stadium"/);
+  assert.match(html, /army-stadium__stage/);
+  assert.match(html, /army-stadium__crowd/);
+  assert.match(html, /army-stadium__spotlights/);
+  assert.match(js, /'army-stadium': \{ icon: '🏟️', name: 'Estadio ARMY' \}/);
+  assert.match(js, /'army-stadium': \{ id: 'venue'/);
+  assert.match(js, /id: 'scene-army-stadium'.+price: 140.+assetKey: 'army-stadium'/);
+  assert.match(css, /data-scene="army-stadium"\] \.army-stadium \{ display: block; \}/);
+  assert.match(css, /data-reduced-motion="true"\] \.army-stadium__crowd/);
+  assert.match(css, /data-runtime-performance="constrained"\] \.army-stadium__confetti/);
+});
