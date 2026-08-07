@@ -16,6 +16,19 @@ test('1.0 preserves calibrated crab hats on a 150x90 species canvas', () => {
   }
 });
 
+test('ARMY Edition provides four original concert beacons for dog and crab animations', () => {
+  const hats = ['violet-beacon-v1','prism-beacon-v2','dual-orbit-v3','aurora-orbit-v4'];
+  const animations = ['idle','walk','walk_fast','with_ball','swipe','run','lie'];
+  for (const hat of hats) {
+    for (const species of ['dog','crab']) {
+      for (const animation of animations) {
+        const file = path.join(root,'apps','opera-sidebar','src','assets','hats',hat,`${species}_${animation}.png`);
+        assert.ok(fs.existsSync(file), `missing ${hat} overlay for ${species} ${animation}`);
+      }
+    }
+  }
+});
+
 test('1.0 rooftop varies aircraft by day phase, weather and performance', () => {
   const css = read('apps/opera-sidebar/src/sidebar.css');
   assert.match(css,/rooftop-plane-pass-night/);

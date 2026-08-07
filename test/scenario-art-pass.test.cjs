@@ -88,3 +88,10 @@ test('ARMY stadium is a purchasable live venue with protected performance effect
   assert.match(css, /data-reduced-motion="true"\] \.army-stadium__crowd/);
   assert.match(css, /data-runtime-performance="constrained"\] \.army-stadium__confetti/);
 });
+
+test('ARMY Edition shop includes four original pixel-art concert beacons', () => {
+  const js = read('sidebar.js');
+  for (const assetKey of ['violet-beacon-v1','prism-beacon-v2','dual-orbit-v3','aurora-orbit-v4']) {
+    assert.match(js, new RegExp(`id: 'hat-${assetKey}'.+slot: 'hat'.+assetKey: '${assetKey}'`));
+  }
+});
