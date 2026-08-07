@@ -29,3 +29,15 @@ test('ticket artwork is pixel-styled without changing notification behavior', ()
   assert.match(script, /currentTargetKind = 'notification'/);
   assert.match(script, /kind === 'notification' \? 5 : 3/);
 });
+
+test('notification target and feedback share the ticket presentation', () => {
+  const css = read('sidebar.css');
+  const script = read('sidebar.js');
+  const trigger = script.match(/function triggerNotification\(\) \{[\s\S]*?\n    \}/)?.[0] ?? '';
+
+  assert.match(trigger, /icon: '✦', label: 'Ticket', catchMessage: '¡Ticket atrapado!', variant: 'ticket'/);
+  assert.doesNotMatch(trigger, /🔔|Notificaci[oó]n/);
+  assert.match(css, /\.activity-target\[data-variant="ticket"\]\s*\{/);
+  assert.match(css, /\.activity-target\[data-variant="ticket"\]::after\s*\{/);
+  assert.match(script, /kind === 'notification' \? '🎟️' : '✨'/);
+});

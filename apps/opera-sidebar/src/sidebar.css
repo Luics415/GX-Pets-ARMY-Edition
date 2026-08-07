@@ -44,6 +44,48 @@ button { color: inherit; }
 .activity-target[hidden] { display: none; }
 .activity-target__icon { font-size: 14px; }
 .activity-target__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; font-weight: 700; }
+.activity-target[data-variant="ticket"] {
+  min-width: 88px;
+  max-width: 112px;
+  gap: 5px;
+  padding: 6px 14px 6px 8px;
+  overflow: hidden;
+  border: 2px solid #fff0df;
+  border-radius: 2px;
+  color: #fff9ee;
+  background:
+    linear-gradient(180deg, transparent 0 6px, #c51f3b 6px 22px, transparent 22px),
+    #fff4e6;
+  box-shadow: 0 0 0 1px #741126, 0 0 16px rgba(255, 49, 83, .34);
+  image-rendering: pixelated;
+}
+.activity-target[data-variant="ticket"]::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 10px;
+  border-left: 1px dashed rgba(255, 244, 230, .9);
+  background:
+    radial-gradient(circle at 5px 5px, #fff4e6 0 1px, transparent 1.5px),
+    radial-gradient(circle at 5px 13px, #fff4e6 0 1px, transparent 1.5px),
+    radial-gradient(circle at 5px 21px, #fff4e6 0 1px, transparent 1.5px),
+    #a91631;
+}
+.activity-target[data-variant="ticket"] .activity-target__icon {
+  color: #fff8e8;
+  font-family: monospace;
+  font-size: 10px;
+  line-height: 12px;
+}
+.activity-target[data-variant="ticket"] .activity-target__label {
+  position: relative;
+  z-index: 1;
+  color: #fff9ee;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .65px;
+  text-transform: uppercase;
+}
 @keyframes target-pulse { 50% { transform: translateY(-2px); box-shadow: 0 0 25px rgba(255, 27, 141, 0.2); } }
 .cursor-marker { position: absolute; width: 12px; height: 12px; margin: -6px; border: 1px solid rgba(255,255,255,.88); border-radius: 50%; background: transparent; box-shadow: 0 0 12px rgba(45,226,230,.78), inset 0 0 5px rgba(45,226,230,.45); z-index: 3; pointer-events: none; }
 .cursor-marker::before, .cursor-marker::after { content: ''; position: absolute; left: 50%; top: 50%; background: rgba(45,226,230,.9); transform: translate(-50%, -50%); }

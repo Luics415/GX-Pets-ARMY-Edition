@@ -2885,6 +2885,7 @@
     function positionActivityTarget(x, descriptor) {
         elements.targetIcon.textContent = descriptor.icon;
         elements.targetLabel.textContent = descriptor.label;
+        elements.target.dataset.variant = descriptor.variant || '';
         elements.target.hidden = false;
         const width = Math.min(142, Math.max(72, elements.target.offsetWidth || 100));
         const left = Math.max(6, Math.min(world.width - width - 6, x - width / 2));
@@ -2926,7 +2927,7 @@
 
     function triggerNotification() {
         const x = activitySequence++ % 2 ? 46 : Math.max(46, world.width - 46);
-        const descriptor = { icon: '🔔', label: 'Notificación', catchMessage: '¡Notificación atrapada!' };
+        const descriptor = { icon: '✦', label: 'Ticket', catchMessage: '¡Ticket atrapado!', variant: 'ticket' };
         currentTargetKind = 'notification';
         currentCatchMessage = descriptor.catchMessage;
         positionActivityTarget(x, descriptor);
@@ -3160,7 +3161,7 @@
         petProfiles.record(pet.id, 'target');
         advanceDailyMission('target', 1);
         pet.say(currentCatchMessage, 1700, engine.events);
-        emitParticles(pet, kind === 'notification' ? '🔔' : '✨', 5);
+        emitParticles(pet, kind === 'notification' ? '🎟️' : '✨', 5);
         showToast(`${currentCatchMessage} +${reward} monedas GX`);
         renderPetProfile();
         scheduleSave();
