@@ -78,6 +78,8 @@ test('ARMY stadium is a purchasable live venue with protected performance effect
   assert.match(html, /army-stadium__stage/);
   assert.match(html, /army-stadium__crowd/);
   assert.match(html, /army-stadium__spotlights/);
+  assert.match(html, /army-stadium__hero/);
+  assert.match(html, /army-stadium__scoreboard/);
   assert.match(js, /'army-stadium': \{ icon: '🏟️', name: 'Estadio ARMY' \}/);
   assert.match(js, /'army-stadium': \{ id: 'venue'/);
   assert.match(js, /id: 'scene-army-stadium'.+price: 140.+assetKey: 'army-stadium'/);

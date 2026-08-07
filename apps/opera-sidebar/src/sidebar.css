@@ -2747,6 +2747,7 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 .scene[data-intensity="low"][data-scene="army-stadium"] .army-stadium__spotlights,
 .scene[data-intensity="low"][data-scene="army-stadium"] .army-stadium__confetti { opacity: .36; }
 .scene[data-intensity="high"][data-scene="army-stadium"] .army-stadium__stage { box-shadow: inset 0 0 0 2px rgba(224,194,255,.12),0 7px 0 #0d0913,0 13px 25px rgba(0,0,0,.48),0 0 39px rgba(184,107,255,.48); }
+.scene[data-reduced-motion="true"] .army-stadium__hero::before,
 .scene[data-reduced-motion="true"] .army-stadium__crowd,
 .scene[data-reduced-motion="true"] .army-stadium__crowd i,
 .scene[data-reduced-motion="true"] .army-stadium__stage::before,
@@ -2755,6 +2756,7 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 .scene[data-reduced-motion="true"] .army-stadium__light-ring::before,
 .scene[data-reduced-motion="true"] .army-stadium__confetti i { animation: none !important; }
 .scene[data-scene="army-stadium"][data-runtime-performance="constrained"] .army-stadium__confetti { display: none; }
+.scene[data-scene="army-stadium"][data-runtime-performance="constrained"] .army-stadium__hero::before,
 .scene[data-scene="army-stadium"][data-runtime-performance="constrained"] .army-stadium__crowd,
 .scene[data-scene="army-stadium"][data-runtime-performance="constrained"] .army-stadium__crowd i,
 .scene[data-scene="army-stadium"][data-runtime-performance="constrained"] .army-stadium__spotlights i,
@@ -2767,3 +2769,211 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 @keyframes army-runway-flow { to { background-position: 0 84px; } }
 @keyframes army-ring-spin { to { transform:rotate(360deg); } }
 @keyframes army-confetti-fall { 0% { transform:translate3d(0,-10px,0) rotate(0); opacity:0; } 12% { opacity:.84; } 100% { transform:translate3d(22px,520px,0) rotate(520deg); opacity:0; } }
+
+/* Estadio ARMY · composición de concierto abierto inspirada en una vista panorámica. */
+.army-stadium__sky {
+  background:
+    radial-gradient(circle at 13% 8%,rgba(255,255,255,.7) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 78% 13%,rgba(220,207,255,.68) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 34% 20%,rgba(255,255,255,.42) 0 1px,transparent 1.5px),
+    radial-gradient(circle at 91% 25%,rgba(185,164,255,.55) 0 1px,transparent 1.5px),
+    radial-gradient(ellipse at 50% 23%,rgba(171,99,244,.27),transparent 31%),
+    linear-gradient(180deg,#070b20 0,#11102e 35%,#160d2c 55%,#090712 100%);
+}
+.army-stadium__hero {
+  position: absolute;
+  left: 50%;
+  top: clamp(32px,5%,48px);
+  width: 92%;
+  height: clamp(150px,22%,198px);
+  z-index: 5;
+  display: grid;
+  place-content: start center;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.army-stadium__hero::before {
+  content: '';
+  position: absolute;
+  left: 19%;
+  right: 19%;
+  top: 18px;
+  height: 126px;
+  opacity: .34;
+  background: radial-gradient(ellipse,rgba(217,179,255,.78),rgba(151,91,221,.24) 39%,transparent 72%);
+  filter: blur(13px);
+  animation: army-hero-haze 4.8s ease-in-out infinite alternate;
+}
+.army-stadium__hero strong {
+  position: relative;
+  color: rgba(214,181,255,.12);
+  font: 950 clamp(82px,27vw,126px)/.86 Impact,"Arial Black",sans-serif;
+  letter-spacing: clamp(2px,1.3vw,7px);
+  -webkit-text-stroke: clamp(2px,.8vw,4px) #eadcff;
+  text-shadow: 0 0 4px #fff,0 0 11px #d6adff,0 0 28px rgba(177,102,245,.9),4px 5px 0 rgba(88,44,128,.34);
+  filter: drop-shadow(0 8px 15px rgba(126,70,183,.5));
+}
+.army-stadium__hero small {
+  position: relative;
+  margin-top: 9px;
+  color: #eadcff;
+  font: 800 9px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing: 5px;
+  text-indent: 5px;
+  text-shadow: 0 0 8px #c691ff;
+}
+
+.army-stadium__roof {
+  left: -18%;
+  right: -18%;
+  top: clamp(206px,25%,232px);
+  height: clamp(105px,16%,145px);
+  z-index: 3;
+  border: 0;
+  border-bottom: 10px solid #332047;
+  border-radius: 0 0 50% 50%;
+  background: transparent;
+  box-shadow: 0 8px 0 rgba(133,84,178,.33),0 14px 24px rgba(0,0,0,.5),0 3px 20px rgba(179,112,244,.2);
+}
+.army-stadium__roof::before {
+  inset: auto 9% -20px;
+  height: 34px;
+  border: 0;
+  border-top: 3px solid rgba(205,163,255,.35);
+  border-radius: 50%;
+  background: repeating-linear-gradient(90deg,transparent 0 17px,rgba(204,170,235,.18) 18px 20px);
+  box-shadow: 0 -4px 15px rgba(187,120,250,.16);
+}
+.army-stadium__roof i { display: none; }
+
+.army-stadium__stands {
+  left: -7%;
+  right: -7%;
+  top: clamp(245px,29%,270px);
+  height: calc(100% - clamp(245px,29%,270px) - var(--stadium-floor));
+  border: 7px solid #1c1228;
+  border-radius: 49% 49% 7% 7% / 12% 12% 4% 4%;
+  background:
+    repeating-linear-gradient(180deg,rgba(167,105,218,.3) 0 3px,rgba(16,10,24,.9) 4px 23px,rgba(101,62,136,.32) 24px 28px),
+    radial-gradient(ellipse at 50% 72%,#2c1649,#0b0812 69%);
+  box-shadow: inset 0 9px 0 rgba(180,122,231,.18),inset 0 0 0 3px rgba(223,191,255,.05),inset 0 -46px 70px rgba(0,0,0,.64),0 18px 34px rgba(0,0,0,.45);
+}
+.army-stadium__stands::before {
+  inset: 9% 7% 6%;
+  border: 0;
+  border-top: 4px solid rgba(168,109,222,.3);
+  border-bottom: 7px solid rgba(87,53,116,.42);
+  border-radius: 48%;
+  box-shadow: 0 -13px 0 rgba(71,44,94,.28),0 17px 0 rgba(131,79,171,.18),inset 0 -25px 36px rgba(0,0,0,.42);
+}
+.army-stadium__stands::after {
+  left: 10%;
+  right: 10%;
+  bottom: -5%;
+  height: 58%;
+  border: 2px solid rgba(174,121,222,.18);
+  border-radius: 48% 48% 4px 4px;
+  background: radial-gradient(ellipse at 50% 87%,#24133b 0 21%,#10091c 44%,#07050d 73%);
+  box-shadow: inset 0 9px 24px rgba(167,92,230,.11),0 -6px 20px rgba(156,87,219,.1);
+}
+
+.army-stadium__crowd {
+  inset: clamp(274px,33%,302px) 1.5% auto;
+  height: calc(100% - clamp(274px,33%,302px) - var(--stadium-floor) + 8px);
+  border-radius: 45% 45% 5% 5%;
+  background-size: 14px 15px,19px 20px,25px 24px,31px 29px;
+  background-position: 0 0,7px 5px,12px 9px,3px 16px;
+  -webkit-mask: radial-gradient(ellipse at 50% 63%,transparent 0 17%,#000 20% 84%,transparent 88%);
+  mask: radial-gradient(ellipse at 50% 63%,transparent 0 17%,#000 20% 84%,transparent 88%);
+  opacity: .93;
+}
+.army-stadium__crowd i { width: 6px; height: 12px; box-shadow: 0 0 8px #d2a7ff,0 0 14px rgba(171,104,239,.58); }
+
+.army-stadium__scoreboard {
+  position: absolute;
+  left: 50%;
+  top: clamp(300px,35%,326px);
+  width: 72px;
+  height: 42px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 4px solid #181022;
+  border-radius: 3px;
+  color: #efe1ff;
+  font: 800 9px/1 ui-monospace,monospace;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px #c38aff;
+  background: linear-gradient(145deg,#513074,#201332);
+  box-shadow: 0 5px 0 #0d0912,0 8px 14px rgba(0,0,0,.42),0 0 13px rgba(180,106,244,.35);
+  transform: translateX(-50%);
+}
+.army-stadium__scoreboard::before { content: ''; position: absolute; left: 50%; top: -25px; width: 2px; height: 22px; background: #74608d; box-shadow: 0 0 5px rgba(205,171,242,.4); }
+.army-stadium__scoreboard i { width: 7px; height: 14px; background: repeating-linear-gradient(180deg,#78e1e8 0 2px,#ec85d2 3px 5px); box-shadow: 0 0 5px rgba(98,222,235,.5); }
+
+.army-stadium__stage {
+  top: clamp(390px,45%,418px);
+  width: clamp(184px,58%,264px);
+  height: 96px;
+  border-color: #130c1c;
+  background: radial-gradient(circle at 50% 43%,rgba(240,217,255,.3),transparent 24%),linear-gradient(145deg,#351b56,#7541a5 54%,#1b102a);
+  box-shadow: inset 0 0 0 2px rgba(240,214,255,.1),0 7px 0 #0b0710,0 13px 24px rgba(0,0,0,.5),0 0 32px rgba(180,100,255,.36);
+}
+.army-stadium__stage::before { left: 5%; right: 5%; }
+.army-stadium__stage::after { left: -13%; right: -13%; }
+.army-stadium__stage span { inset: 25px 20% 16px; font-size: clamp(16px,4.6vw,22px); }
+.army-stadium__screen { top: 14px; width: 36px; height: 62px; }
+.army-stadium__screen--left { left: -32px; }
+.army-stadium__screen--right { right: -32px; }
+
+.army-stadium__spotlights i {
+  top: clamp(190px,22%,208px);
+  width: clamp(74px,24%,108px);
+  height: clamp(260px,34%,310px);
+  opacity: .34;
+  background: linear-gradient(0deg,rgba(244,227,255,.76),rgba(170,111,231,.19) 58%,transparent);
+  clip-path: polygon(0 0,100% 0,54% 100%,46% 100%);
+  transform-origin: 50% 100%;
+  animation-name: army-beam-rise;
+}
+.army-stadium__spotlights i:nth-child(1) { left: 5%; }
+.army-stadium__spotlights i:nth-child(2) { left: 25%; }
+.army-stadium__spotlights i:nth-child(3) { right: 25%; }
+.army-stadium__spotlights i:nth-child(4) { right: 5%; }
+
+.army-stadium__runway {
+  top: clamp(490px,55%,510px);
+  bottom: calc(var(--stadium-floor) + 12px);
+  width: clamp(88px,27%,122px);
+  background: linear-gradient(90deg,#120b1c,rgba(144,83,191,.58) 46% 54%,#120b1c),repeating-linear-gradient(180deg,transparent 0 28px,rgba(231,205,255,.12) 29px 32px);
+  clip-path: polygon(28% 0,72% 0,100% 100%,0 100%);
+  box-shadow: 0 0 21px rgba(158,91,224,.22),inset 13px 0 18px rgba(0,0,0,.36),inset -13px 0 18px rgba(0,0,0,.36);
+}
+.army-stadium__runway::after { content: ''; position: absolute; left: -37%; right: -37%; top: -10px; height: 23px; border-radius: 3px; background: linear-gradient(180deg,#d7b3ff,#5f3486 18%,#171020 22% 100%); box-shadow: 0 0 18px rgba(204,151,255,.42); }
+
+.army-stadium__light-ring {
+  left: -7%;
+  right: -7%;
+  top: clamp(236px,28%,256px);
+  height: clamp(105px,15%,138px);
+  border: 0;
+  border-bottom: 4px solid rgba(210,170,255,.32);
+  border-radius: 50%;
+  box-shadow: 0 8px 13px rgba(158,93,218,.18),inset 0 -4px 11px rgba(184,116,245,.11);
+}
+.army-stadium__light-ring::before { inset: auto 8% -7px; height: 16px; border-width: 2px; }
+.army-stadium__confetti { inset: 35% 10% 29%; }
+.army-stadium__foreground {
+  height: 27%;
+  background:
+    radial-gradient(circle at 8% 78%,#dfc8ff 0 2px,transparent 3px),
+    radial-gradient(circle at 19% 62%,#bd8aff 0 2px,transparent 3px),
+    radial-gradient(circle at 82% 67%,#e8d4ff 0 2px,transparent 3px),
+    radial-gradient(circle at 94% 82%,#b77df1 0 2px,transparent 3px),
+    radial-gradient(ellipse at 50% 100%,transparent 0 29%,rgba(12,7,20,.25) 51%,rgba(4,3,8,.72) 100%);
+}
+
+@keyframes army-hero-haze { from { opacity:.2; transform:scale(.94); } to { opacity:.46; transform:scale(1.06); } }
+@keyframes army-beam-rise { from { transform:rotate(-9deg) scaleX(.78); opacity:.2; } to { transform:rotate(9deg) scaleX(1.08); opacity:.42; } }
