@@ -318,7 +318,7 @@ export class DomGifRenderer implements PetRenderer {
         const { hand } = elements;
         const facesLeft = snapshot.direction === HorizontalDirection.Left;
         const lying = snapshot.animation === 'lie';
-        hand.style.width = `${Math.round(snapshot.width * (lying ? 0.46 : 0.56))}px`;
+        hand.style.width = `${Math.round(snapshot.width * (lying ? 0.29 : 0.34))}px`;
         hand.style.height = 'auto';
         hand.style.left = facesLeft ? (lying ? '25%' : '18%') : (lying ? '75%' : '82%');
         hand.style.bottom = `${Math.round(snapshot.width * (lying ? 0.02 : 0.08))}px`;

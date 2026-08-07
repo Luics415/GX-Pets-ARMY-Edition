@@ -106,6 +106,7 @@ test('handheld accessories switch sides with the pet direction', () => {
   );
   const elements = { hand: { style: {} } };
   renderer.syncHandLayout(elements, { ...createSnapshot(), direction: 'right' });
+  assert.equal(elements.hand.style.width, '19px');
   assert.equal(elements.hand.style.left, '82%');
   assert.match(elements.hand.style.transform, /scaleX\(1\)/);
   renderer.syncHandLayout(elements, { ...createSnapshot(), direction: 'left' });
