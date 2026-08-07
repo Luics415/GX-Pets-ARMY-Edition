@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'gx-pets-army-shell-v2.0.0-r5';
+const CACHE_VERSION = 'gx-pets-army-shell-v2.0.0-r6';
 const APP_SHELL = [
   './',
   './sidebar.html',

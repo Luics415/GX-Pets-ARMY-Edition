@@ -21,7 +21,7 @@ test('iOS web app declares an installable standalone manifest', () => {
 
 test('service worker keeps the shell offline without caching unlockable recordings', () => {
   const worker = read('service-worker.js');
-  assert.match(worker, /CACHE_VERSION = 'gx-pets-army-shell-v2\.0\.0-r5'/);
+  assert.match(worker, /CACHE_VERSION = 'gx-pets-army-shell-v2\.0\.0-r6'/);
   assert.match(worker, /caches\.open/);
   assert.match(worker, /assets\/audio\/unlockable/);
 });

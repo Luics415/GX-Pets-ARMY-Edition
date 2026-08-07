@@ -670,6 +670,66 @@ button:active:not(:disabled) { transform: translateY(1px); }
   background: linear-gradient(180deg, rgba(45,226,230,.11), rgba(45,226,230,.045));
   box-shadow: inset 0 1px rgba(255,255,255,.05), 0 0 16px rgba(45,226,230,.08);
 }
+.ticket-button {
+  width: 45px;
+  flex-basis: 45px;
+  padding: 4px;
+  border-color: rgba(241, 74, 99, .34);
+}
+.ticket-button__ticket {
+  position: relative;
+  display: block;
+  width: 35px;
+  height: 21px;
+  overflow: hidden;
+  border: 2px solid #fff0df;
+  border-radius: 2px;
+  color: #fff8ed;
+  background:
+    linear-gradient(180deg, transparent 0 5px, #c51f3b 5px 16px, transparent 16px),
+    #fff4e6;
+  box-shadow: 0 0 0 1px #741126, 0 0 8px rgba(255, 49, 83, .26);
+  image-rendering: pixelated;
+  transform: rotate(-2deg);
+  transition: transform .16s ease, filter .16s ease;
+}
+.ticket-button__spark {
+  position: absolute;
+  left: 3px;
+  top: 5px;
+  z-index: 1;
+  color: #fff9e9;
+  font-family: monospace;
+  font-size: 7px;
+  line-height: 10px;
+}
+.ticket-button__label {
+  position: absolute;
+  left: 10px;
+  top: 7px;
+  z-index: 1;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 5px;
+  font-weight: 900;
+  line-height: 7px;
+  letter-spacing: .45px;
+}
+.ticket-button__stub {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 7px;
+  border-left: 1px dashed rgba(255, 244, 230, .84);
+  background:
+    radial-gradient(circle at 4px 4px, #fff4e6 0 1px, transparent 1.5px),
+    radial-gradient(circle at 4px 10px, #fff4e6 0 1px, transparent 1.5px),
+    radial-gradient(circle at 4px 16px, #fff4e6 0 1px, transparent 1.5px),
+    #a91631;
+}
+.ticket-button:hover .ticket-button__ticket,
+.ticket-button:focus-visible .ticket-button__ticket {
+  filter: brightness(1.1);
+  transform: rotate(1deg) scale(1.04);
+}
 .scene {
   box-shadow: inset 0 1px rgba(255,255,255,.025), inset 0 -1px rgba(0,0,0,.45);
 }

@@ -4,6 +4,7 @@ Todas las fechas corresponden al ciclo de desarrollo culminado el **27 de julio 
 
 ## 2.0.0 — ARMY Edition
 
+- El botón superior de notificaciones ahora se presenta como un ticket de concierto pixel art, conservando sus recompensas y actividad de pestañas.
 - Sistema estacional reconstruido para los siete fondos, con dirección de arte propia para primavera, verano, otoño e invierno.
 - Invierno completo del Bosque encantado con copas blancas, escarcha, vegetación dormida y nieve acumulada.
 - Otoño refinado con más hojas, farol de azotea, calabazas pixel art en Ciudad GX y neones comunitarios.
