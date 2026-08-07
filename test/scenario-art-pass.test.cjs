@@ -95,3 +95,16 @@ test('ARMY Edition shop includes four original pixel-art concert beacons', () =>
     assert.match(js, new RegExp(`id: 'hat-${assetKey}'.+slot: 'hat'.+assetKey: '${assetKey}'`));
   }
 });
+
+test('ARMY Edition shop includes six collectible mini discs prepared for offline music', () => {
+  const html = read('sidebar.html');
+  const css = read('sidebar.css');
+  const js = read('sidebar.js');
+  assert.match(html, /data-shop-tab="discs"/);
+  assert.match(css, /\.music-disc\[data-disc="pearl-aurora"\]/);
+  for (const assetKey of ['violet-moon','pink-dawn','starlight','spring-leaf','violet-city','pearl-aurora']) {
+    assert.match(js, new RegExp(`id: 'music-${assetKey}'.+slot: 'music'.+assetKey: '${assetKey}'`));
+  }
+  assert.match(js, /selectedDisc: 'violet-moon'/);
+  assert.match(js, /La reproducción se activará al agregar su pista acústica local/);
+});

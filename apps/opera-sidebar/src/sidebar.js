@@ -187,6 +187,14 @@
         hearts: { icon: '💗', name: 'Corazones' },
         neon: { icon: '⚡', name: 'Aura neón' }
     });
+    const MUSIC_LABELS = Object.freeze({
+        'violet-moon': { icon: '☾', name: 'Luna violeta' },
+        'pink-dawn': { icon: '◒', name: 'Amanecer rosa' },
+        starlight: { icon: '✦', name: 'Luz de estrellas' },
+        'spring-leaf': { icon: '❧', name: 'Primavera suave' },
+        'violet-city': { icon: '▥', name: 'Ciudad violeta' },
+        'pearl-aurora': { icon: '◇', name: 'Aurora perlada' }
+    });
     const WEATHER_ORIGINS = Object.freeze([
         'https://geocoding-api.open-meteo.com/*',
         'https://api.open-meteo.com/*'
@@ -217,6 +225,7 @@
         richTabs: false,
         selectedPetId: undefined,
         selectedToy: 'tennis',
+        selectedDisc: 'violet-moon',
         dayPhase: 'auto',
         season: 'auto',
         weather: 'auto',
@@ -290,7 +299,13 @@
         { id: 'effect-paws', name: 'Rastro de huellas', price: 25, slot: 'effect', assetKey: 'paws' },
         { id: 'effect-sparkles', name: 'Destellos', price: 35, slot: 'effect', assetKey: 'sparkles' },
         { id: 'effect-hearts', name: 'Corazones', price: 45, slot: 'effect', assetKey: 'hearts' },
-        { id: 'effect-neon', name: 'Aura neón', price: 70, slot: 'effect', assetKey: 'neon' }
+        { id: 'effect-neon', name: 'Aura neón', price: 70, slot: 'effect', assetKey: 'neon' },
+        { id: 'music-violet-moon', name: 'Luna violeta', price: 0, slot: 'music', assetKey: 'violet-moon' },
+        { id: 'music-pink-dawn', name: 'Amanecer rosa', price: 25, slot: 'music', assetKey: 'pink-dawn' },
+        { id: 'music-starlight', name: 'Luz de estrellas', price: 35, slot: 'music', assetKey: 'starlight' },
+        { id: 'music-spring-leaf', name: 'Primavera suave', price: 45, slot: 'music', assetKey: 'spring-leaf' },
+        { id: 'music-violet-city', name: 'Ciudad violeta', price: 55, slot: 'music', assetKey: 'violet-city' },
+        { id: 'music-pearl-aurora', name: 'Aurora perlada', price: 70, slot: 'music', assetKey: 'pearl-aurora' }
     ]);
     const collectionCatalog = new GX.CollectionCatalog(shopCatalog.list().map((item) => ({
         id: item.id,
@@ -302,7 +317,9 @@
                 ? SCENE_LABELS[item.assetKey]?.icon
                 : item.slot === 'effect'
                     ? EFFECT_LABELS[item.assetKey]?.icon
-                    : '🎩'
+                    : item.slot === 'music'
+                        ? MUSIC_LABELS[item.assetKey]?.icon
+                        : '🎩'
     })));
     const weatherProvider = new GX.OpenMeteoWeatherProvider({ language: 'es' });
     let currentShopTab = 'hats';
@@ -1466,6 +1483,7 @@
         if (!['auto', 'real', 'clear', 'cloudy', 'rain', 'storm', 'snow', 'fog'].includes(settings.weather)) settings.weather = 'auto';
         if (!['low', 'normal', 'high'].includes(settings.ambientIntensity)) settings.ambientIntensity = 'normal';
         if (!Object.hasOwn(TOY_LABELS, settings.selectedToy)) settings.selectedToy = 'tennis';
+        if (!Object.hasOwn(MUSIC_LABELS, settings.selectedDisc)) settings.selectedDisc = 'violet-moon';
         settings.reducedMotion = Boolean(settings.reducedMotion);
         settings.socialInteractions = settings.socialInteractions !== false;
         if (!Object.hasOwn(SCENE_LABELS, settings.activeScene)) settings.activeScene = 'park';
@@ -1770,7 +1788,7 @@
         for (const tab of elements.shopTabs) tab.classList.toggle('is-active', tab.dataset.shopTab === currentShopTab);
         const pet = getSelectedPet();
         const equippedHat = pet?.save().hatId;
-        const slotByTab = { hats: 'hat', toys: 'toy', scenes: 'scene', effects: 'effect' };
+        const slotByTab = { hats: 'hat', toys: 'toy', scenes: 'scene', effects: 'effect', discs: 'music' };
         const activeSlot = slotByTab[currentShopTab] || 'hat';
         const items = shopCatalog.list().filter((item) => item.slot === activeSlot);
         const compatibleItems = activeSlot === 'hat' && pet
@@ -1793,7 +1811,9 @@
                     ? settings.selectedToy === item.assetKey
                     : item.slot === 'scene'
                         ? settings.activeScene === item.assetKey
-                        : settings.activeEffect === item.assetKey;
+                        : item.slot === 'effect'
+                            ? settings.activeEffect === item.assetKey
+                            : settings.selectedDisc === item.assetKey;
             const card = document.createElement('article');
             card.className = `shop-card${equipped ? ' is-equipped' : ''}`;
             const preview = document.createElement('div');
@@ -1812,6 +1832,12 @@
                 swatch.className = 'scene-swatch';
                 swatch.dataset.scene = item.assetKey;
                 preview.appendChild(swatch);
+            } else if (item.slot === 'music') {
+                preview.classList.add('shop-card__preview--music');
+                const disc = document.createElement('i');
+                disc.className = 'music-disc';
+                disc.dataset.disc = item.assetKey;
+                preview.appendChild(disc);
             } else {
                 const swatch = document.createElement('div');
                 swatch.className = 'effect-swatch';
@@ -1829,8 +1855,8 @@
             const action = document.createElement('button');
             action.type = 'button';
             action.className = 'shop-card__action';
-            if (equipped) action.textContent = 'Equipado';
-            else if (owned) action.textContent = 'Equipar';
+            if (equipped) action.textContent = item.slot === 'music' ? 'Seleccionado' : 'Equipado';
+            else if (owned) action.textContent = item.slot === 'music' ? 'Seleccionar' : 'Equipar';
             else action.appendChild(createGxCoinAmount(item.price, { compact: true, label: `Comprar por ${item.price} monedas GX` }));
             action.disabled = equipped;
             action.addEventListener('click', () => {
@@ -1852,12 +1878,14 @@
                     settings.activeScene = item.assetKey;
                     if (!alreadyOwned && item.price > 0) advanceAchievement('scene-collector', 1);
                     applyEnvironmentVisuals(true);
+                } else if (item.slot === 'music') {
+                    settings.selectedDisc = item.assetKey;
                 } else {
                     settings.activeEffect = item.assetKey;
                     if (!alreadyOwned && item.price > 0) advanceAchievement('effect-collector', 1);
                     applyEnvironmentVisuals(true);
                 }
-                showToast(`${item.name} ${alreadyOwned ? 'equipado' : 'comprado'}`);
+                showToast(`${item.name} ${alreadyOwned ? (item.slot === 'music' ? 'seleccionado' : 'equipado') : 'comprado'}`);
                 refreshProductUi();
                 scheduleSave();
             });
@@ -1871,7 +1899,9 @@
                 ? `Juguete activo: ${TOY_LABELS[settings.selectedToy]?.name || 'Pelota clásica'}. Todos comparten la misma física.`
                 : activeSlot === 'scene'
                     ? `Fondo activo: ${SCENE_LABELS[settings.activeScene]?.name}. ${SCENE_PROFILES[settings.activeScene]?.description || 'El ambiente permanece activo.'}`
-                    : `Efecto activo: ${EFFECT_LABELS[settings.activeEffect]?.name}. Se reduce automáticamente al activar movimiento reducido.`;
+                    : activeSlot === 'effect'
+                        ? `Efecto activo: ${EFFECT_LABELS[settings.activeEffect]?.name}. Se reduce automáticamente al activar movimiento reducido.`
+                        : `Disco preparado: ${MUSIC_LABELS[settings.selectedDisc]?.name}. La reproducción se activará al agregar su pista acústica local.`;
     }
 
     function renderCollection() {
@@ -1881,7 +1911,7 @@
         elements.collectionPercent.textContent = `${Math.round(progress.completion * 100)}%`;
         elements.collectionOwnedLabel.textContent = `${progress.owned} ${progress.owned === 1 ? 'objeto encontrado' : 'objetos encontrados'}`;
         const categoryLabels = {
-            hat: ['🎩', 'Sombreros'], toy: ['🧸', 'Juguetes'], scene: ['🌄', 'Fondos'], effect: ['✨', 'Efectos']
+            hat: ['🎩', 'Sombreros'], toy: ['🧸', 'Juguetes'], scene: ['🌄', 'Fondos'], effect: ['✨', 'Efectos'], music: ['◉', 'Discos']
         };
         elements.collectionCategories.replaceChildren();
         for (const category of progress.categories) {
@@ -2268,9 +2298,11 @@
         profile.grantItem('toy-tennis');
         profile.grantItem('scene-park');
         profile.grantItem('effect-none');
+        profile.grantItem('music-violet-moon');
         if (settings.selectedToy !== 'tennis' && !profile.owns(`toy-${settings.selectedToy}`)) settings.selectedToy = 'tennis';
         if (!profile.owns(`scene-${settings.activeScene}`)) settings.activeScene = 'park';
         if (!profile.owns(`effect-${settings.activeEffect}`)) settings.activeEffect = 'none';
+        if (!profile.owns(`music-${settings.selectedDisc}`)) settings.selectedDisc = 'violet-moon';
         if (engine.pets.length === 0) spawnConfiguredPet();
         if (!engine.pets.some((pet) => pet.id === settings.selectedPetId)) settings.selectedPetId = engine.pets[0]?.id;
         syncCustomizerFromSelectedPet();

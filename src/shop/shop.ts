@@ -1,6 +1,6 @@
 import type { CosmeticSlot, PlayerProfile } from '../progression/profile';
 
-export type ShopSlot = CosmeticSlot | 'toy' | 'scene' | 'effect';
+export type ShopSlot = CosmeticSlot | 'toy' | 'scene' | 'effect' | 'music';
 
 export interface ShopItem {
     id: string;
