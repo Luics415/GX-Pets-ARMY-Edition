@@ -115,7 +115,8 @@
         musicTrackTitle: document.querySelector('#musicTrackTitle'),
         musicTrackStatus: document.querySelector('#musicTrackStatus'),
         musicVolumeRange: document.querySelector('#musicVolumeRange'),
-        musicAmbientButton: document.querySelector('#musicAmbientButton'),
+        musicLibrary: document.querySelector('#musicLibrary'),
+        musicLibraryCount: document.querySelector('#musicLibraryCount'),
         sceneProfileCard: document.querySelector('#sceneProfileCard'),
         sceneProfileBadge: document.querySelector('#sceneProfileBadge'),
         sceneProfileTitle: document.querySelector('#sceneProfileTitle'),
@@ -562,6 +563,60 @@
         applyMusicSelection({ autoplay });
     }
 
+    function renderMusicLibrary() {
+        if (!elements.musicLibrary) return;
+        elements.musicLibrary.textContent = '';
+        const ambientKey = ambientDiscForScene();
+        const entries = [
+            { key: ambientKey, available: true, ambient: true },
+            ...[...SONG_DISC_KEYS].map((key) => ({
+                key,
+                available: profile.owns(`music-${key}`),
+                ambient: false
+            }))
+        ];
+        const availableCount = entries.filter((entry) => entry.available).length;
+        if (elements.musicLibraryCount) {
+            elements.musicLibraryCount.textContent = `${availableCount} ${availableCount === 1 ? 'disponible' : 'disponibles'}`;
+        }
+        for (const entry of entries) {
+            const label = MUSIC_LABELS[entry.key];
+            if (!label) continue;
+            const selected = settings.selectedDisc === entry.key
+                && (entry.ambient ? settings.musicMode !== 'song' : settings.musicMode === 'song');
+            const card = document.createElement('article');
+            card.className = `music-library-card${selected ? ' is-selected' : ''}${entry.available ? '' : ' is-locked'}`;
+            card.setAttribute('role', 'listitem');
+
+            const disc = document.createElement('i');
+            disc.className = 'music-disc music-library-card__disc';
+            disc.dataset.disc = entry.key;
+            disc.setAttribute('aria-hidden', 'true');
+
+            const title = document.createElement('strong');
+            title.textContent = label.name;
+
+            const meta = document.createElement('small');
+            meta.textContent = entry.ambient
+                ? `Pista de ${SCENE_LABELS[settings.activeScene]?.name || 'este fondo'}`
+                : entry.available ? 'Disco desbloqueado' : 'Disponible en la tienda';
+
+            const button = document.createElement('button');
+            button.className = 'music-library-card__action';
+            button.type = 'button';
+            button.dataset.musicKey = entry.key;
+            button.dataset.musicKind = entry.ambient ? 'ambient' : 'song';
+            button.disabled = selected || !entry.available;
+            button.textContent = selected ? 'Seleccionado' : entry.available ? 'Seleccionar disco' : 'Bloqueado';
+            button.setAttribute('aria-label', selected
+                ? `${label.name}, disco seleccionado`
+                : entry.available ? `Seleccionar ${label.name}` : `${label.name}, disco bloqueado`);
+
+            card.append(disc, title, meta, button);
+            elements.musicLibrary.append(card);
+        }
+    }
+
     function renderMusicPlayer(statusMessage = '') {
         if (!elements.musicPlayer || !elements.musicAudio) return;
         const track = selectedMusicTrack();
@@ -584,13 +639,7 @@
                 : settings.musicEnabled
                     ? 'Lista para reproducir en bucle'
                     : 'M\u00FAsica desactivada');
-        if (elements.musicAmbientButton) {
-            const usingAmbient = settings.musicMode !== 'song';
-            elements.musicAmbientButton.disabled = usingAmbient;
-            elements.musicAmbientButton.textContent = usingAmbient
-                ? `\uD83C\uDFA7 Pista de ${SCENE_LABELS[settings.activeScene]?.name || 'este fondo'}`
-                : '\u21A9 Volver a la pista del fondo';
-        }
+        renderMusicLibrary();
     }
 
     function loadSelectedMusicTrack() {
@@ -2947,11 +2996,23 @@
         renderMusicPlayer();
         scheduleSave();
     });
-    elements.musicAmbientButton?.addEventListener('click', () => {
-        syncMusicToScene({ autoplay: settings.musicEnabled });
+    elements.musicLibrary?.addEventListener('click', (event) => {
+        const button = event.target instanceof Element ? event.target.closest('[data-music-key]') : null;
+        if (!(button instanceof HTMLButtonElement) || button.disabled) return;
+        const key = button.dataset.musicKey;
+        if (!key) return;
+        if (button.dataset.musicKind === 'ambient') {
+            syncMusicToScene({ autoplay: settings.musicEnabled });
+            showToast(`Pista de ${SCENE_LABELS[settings.activeScene]?.name || 'fondo'} activada`);
+        } else if (SONG_DISC_KEYS.has(key) && profile.owns(`music-${key}`)) {
+            unavailableMusicTracks.delete(key);
+            settings.musicMode = 'song';
+            settings.selectedDisc = key;
+            applyMusicSelection({ autoplay: settings.musicEnabled });
+            showToast(`${MUSIC_LABELS[key]?.name || 'Disco'} seleccionado`);
+        }
         renderCollection();
         scheduleSave();
-        showToast(`Pista de ${SCENE_LABELS[settings.activeScene]?.name || 'fondo'} activada`);
     });
     elements.musicAudio?.addEventListener('play', () => renderMusicPlayer());
     elements.musicAudio?.addEventListener('pause', () => renderMusicPlayer());

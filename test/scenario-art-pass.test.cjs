@@ -117,7 +117,10 @@ test('each scene owns a dedicated ambient disc outside the shop', () => {
   assert.match(js, /rooftop: 'violet-city'/);
   assert.match(js, /'purple-room': 'violet-moon'/);
   assert.doesNotMatch(js, /id: 'music-violet-moon'/);
-  assert.match(html, /id="musicAmbientButton"/);
+  assert.match(html, /id="musicLibrary"/);
+  assert.match(html, /id="musicLibraryCount"/);
+  assert.doesNotMatch(html, /id="musicAmbientButton"/);
+  assert.match(js, /function renderMusicLibrary/);
 });
 
 test('shop contains ten separate unlockable song discs and inventory controls', () => {

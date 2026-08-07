@@ -63,6 +63,9 @@ release/*.tmp
 temp/
 tmp/
 
+# Música personal autorizada (se conserva únicamente en la instalación local)
+apps/opera-sidebar/src/assets/audio/unlockable/*.mp3
+
 # Testing
 *.test.js
 *.spec.js

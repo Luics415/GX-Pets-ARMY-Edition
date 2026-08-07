@@ -428,8 +428,12 @@
           <span>Volumen</span>
           <input id="musicVolumeRange" type="range" min="0" max="100" step="1" value="32" aria-label="Volumen de la música">
         </label>
-        <button id="musicAmbientButton" class="music-player__ambient" type="button" disabled>🎧 Pista del fondo</button>
       </div>
+      <div class="music-library-heading">
+        <div><strong>Biblioteca musical</strong><small>La pista ambiental cambia junto con el fondo.</small></div>
+        <span id="musicLibraryCount">1 disponible</span>
+      </div>
+      <div id="musicLibrary" class="music-library" role="list" aria-label="Canciones disponibles"></div>
       <div class="environment-grid">
         <label class="field"><span>Momento del día</span><select id="dayPhaseSelect"><option value="auto">Automático</option><option value="dawn">Amanecer</option><option value="day">Día</option><option value="dusk">Atardecer</option><option value="night">Noche</option></select></label>
         <label class="field"><span>Estación</span><select id="seasonSelect"><option value="auto">Automática</option><option value="spring">Primavera</option><option value="summer">Verano</option><option value="autumn">Otoño</option><option value="winter">Invierno</option></select></label>
