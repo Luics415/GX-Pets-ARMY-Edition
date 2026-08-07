@@ -2553,11 +2553,29 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
   background: linear-gradient(90deg,rgba(3,2,9,.66),transparent 18%,transparent 82%,rgba(3,2,9,.68)),linear-gradient(0deg,rgba(2,1,7,.4),transparent 32%);
 }
 .scene[data-scene="army-stadium"] .floor {
-  height: var(--stadium-floor);
-  z-index: 7;
-  border-top-color: rgba(187,142,255,.38);
-  background: linear-gradient(180deg,rgba(132,91,184,.18),transparent 5px),repeating-linear-gradient(90deg,#0d0a17 0 39px,#151020 40px 79px);
-  box-shadow: inset 0 7px 16px rgba(0,0,0,.5),0 -8px 24px rgba(140,79,235,.14);
+  height: 36px;
+  z-index: 3;
+  border-top: 3px solid rgba(222,190,255,.72);
+  background:
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(221,190,255,.08) 48px 49px),
+    linear-gradient(180deg,#39254c 0,#21162f 45%,#0e0a16 100%);
+  box-shadow: inset 0 7px 13px rgba(255,255,255,.035),inset 0 -9px 16px rgba(0,0,0,.42),0 -5px 17px rgba(174,106,244,.34);
+}
+.scene[data-scene="army-stadium"] .floor::before {
+  content: '';
+  position: absolute;
+  left: -9%;
+  right: -9%;
+  top: 8px;
+  height: 1px;
+  background: rgba(225,199,255,.18);
+  box-shadow: 0 10px rgba(225,199,255,.09);
+}
+.scene[data-scene="army-stadium"] .floor span {
+  inset: 0;
+  border: 0;
+  opacity: .58;
+  background: linear-gradient(105deg,transparent 0 20%,rgba(224,193,255,.13) 20.4% 20.8%,transparent 21.2% 79%,rgba(224,193,255,.13) 79.4% 79.8%,transparent 80.2%);
 }
 
 .army-stadium__sky {
@@ -2924,6 +2942,29 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 .army-stadium__stage::before { left: 5%; right: 5%; }
 .army-stadium__stage::after { left: -13%; right: -13%; }
 .army-stadium__stage span { inset: 25px 20% 16px; font-size: clamp(16px,4.6vw,22px); }
+.army-stadium__stage .army-stadium__army-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 12px;
+  filter: drop-shadow(0 0 7px rgba(226,198,255,.72));
+}
+.army-stadium__army-mark i {
+  position: relative;
+  display: block;
+  width: 21px;
+  height: 38px;
+  flex: 0 0 21px;
+  background: linear-gradient(180deg,#f6edff,#c9a9ed);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.14),3px 3px 0 rgba(36,18,55,.42);
+}
+.army-stadium__army-mark i:first-child {
+  clip-path: polygon(0 0,60% 0,60% 8%,72% 8%,72% 16%,84% 16%,84% 24%,100% 24%,100% 100%,84% 100%,84% 92%,72% 92%,72% 84%,60% 84%,60% 76%,0 76%);
+}
+.army-stadium__army-mark i:last-child {
+  clip-path: polygon(100% 0,40% 0,40% 8%,28% 8%,28% 16%,16% 16%,16% 24%,0 24%,0 100%,16% 100%,16% 92%,28% 92%,28% 84%,40% 84%,40% 76%,100% 76%);
+}
 .army-stadium__screen { top: 14px; width: 36px; height: 62px; }
 .army-stadium__screen--left { left: -32px; }
 .army-stadium__screen--right { right: -32px; }
