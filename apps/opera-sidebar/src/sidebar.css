@@ -294,6 +294,20 @@ button:disabled { opacity: .48; cursor: default; }
 .music-disc[data-disc="spring-leaf"] { background-image: url('./assets/discs/spring-leaf.png'); }
 .music-disc[data-disc="violet-city"] { background-image: url('./assets/discs/violet-city.png'); }
 .music-disc[data-disc="pearl-aurora"] { background-image: url('./assets/discs/pearl-aurora.png'); }
+.music-player { display: grid; grid-template-columns: 38px 46px minmax(0,1fr); align-items: center; gap: 9px; padding: 11px; border: 1px solid rgba(182,123,255,.3); border-radius: 13px; background: radial-gradient(circle at 22% 20%,rgba(139,92,246,.16),transparent 45%),rgba(0,0,0,.2); box-shadow: inset 0 0 22px rgba(139,92,246,.035); }
+.music-player__toggle { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(202,163,255,.42); border-radius: 50%; color: #fff; background: linear-gradient(145deg,#7c3bb5,#37204f); box-shadow: 0 0 13px rgba(168,89,234,.28); cursor: pointer; font-size: 13px; }
+.music-player__toggle:hover { border-color: rgba(226,202,255,.82); box-shadow: 0 0 16px rgba(190,111,255,.46); }
+.music-player__toggle:disabled { opacity: .48; cursor: not-allowed; box-shadow: none; }
+.music-player__disc { width: 42px; height: 42px; }
+.music-player[data-state="playing"] .music-player__disc { animation: music-disc-spin 8s linear infinite; }
+.music-player[data-reduced-motion="true"] .music-player__disc { animation: none !important; }
+.music-player[data-state="pending"] { border-style: dashed; opacity: .78; }
+.music-player__copy { min-width: 0; display: grid; gap: 3px; }
+.music-player__copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.music-player__copy small { color: var(--text-muted); font-size: 9px; line-height: 1.35; }
+.music-player__volume { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 9px; color: var(--text-muted); font-size: 9px; }
+.music-player__volume input { width: 100%; accent-color: #b26aec; cursor: pointer; }
+@keyframes music-disc-spin { to { transform: rotate(360deg); } }
 .care-avatar { display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid rgba(255,255,255,.09); border-radius: 12px; background: linear-gradient(135deg, rgba(255,27,141,.08), rgba(45,226,230,.05)); }
 .care-avatar > span { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(45,226,230,.22); border-radius: 14px; background: rgba(0,0,0,.24); font-size: 27px; }
 .care-avatar div { display: flex; flex-direction: column; gap: 3px; }

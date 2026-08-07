@@ -105,6 +105,13 @@
         weatherSelect: document.querySelector('#weatherSelect'),
         ambientIntensitySelect: document.querySelector('#ambientIntensitySelect'),
         reducedMotionToggle: document.querySelector('#reducedMotionToggle'),
+        musicAudio: document.querySelector('#musicAudio'),
+        musicPlayer: document.querySelector('#musicPlayer'),
+        musicToggleButton: document.querySelector('#musicToggleButton'),
+        musicNowDisc: document.querySelector('#musicNowDisc'),
+        musicTrackTitle: document.querySelector('#musicTrackTitle'),
+        musicTrackStatus: document.querySelector('#musicTrackStatus'),
+        musicVolumeRange: document.querySelector('#musicVolumeRange'),
         sceneProfileCard: document.querySelector('#sceneProfileCard'),
         sceneProfileBadge: document.querySelector('#sceneProfileBadge'),
         sceneProfileTitle: document.querySelector('#sceneProfileTitle'),
@@ -196,6 +203,12 @@
         'violet-city': { icon: '▥', name: 'Ciudad violeta' },
         'pearl-aurora': { icon: '◇', name: 'Aurora perlada' }
     });
+    const MUSIC_TRACKS = Object.freeze({
+        'violet-moon': {
+            file: 'violet-moon.wav',
+            credit: 'Pista ambiental original · 1:04'
+        }
+    });
     const WEATHER_ORIGINS = Object.freeze([
         'https://geocoding-api.open-meteo.com/*',
         'https://api.open-meteo.com/*'
@@ -227,6 +240,8 @@
         selectedPetId: undefined,
         selectedToy: 'tennis',
         selectedDisc: 'violet-moon',
+        musicEnabled: true,
+        musicVolume: 0.32,
         dayPhase: 'auto',
         season: 'auto',
         weather: 'auto',
@@ -390,6 +405,9 @@
     const handsBase = isExtension
         ? chrome.runtime.getURL('assets/hand-accessories')
         : './assets/hand-accessories';
+    const audioBase = isExtension
+        ? chrome.runtime.getURL('assets/audio')
+        : './assets/audio';
     const world = new GX.World(initial.width, initial.height, initial.floor, new Date().getHours(), {
         hemisphere: 'north',
         weather: { kind: 'clear', source: 'manual' }
@@ -474,6 +492,81 @@
         if (!settings.adaptivePerformance && runtimePerformance === 'constrained') setRuntimePerformance('balanced');
         if (settings.reducedMotion) setRuntimePerformance('reduced');
         else if (runtimePerformance === 'reduced') setRuntimePerformance('balanced');
+        if (elements.musicPlayer) elements.musicPlayer.dataset.reducedMotion = settings.reducedMotion ? 'true' : 'false';
+    }
+
+    function selectedMusicTrack() {
+        return MUSIC_TRACKS[settings.selectedDisc];
+    }
+
+    function renderMusicPlayer(statusMessage = '') {
+        if (!elements.musicPlayer || !elements.musicAudio) return;
+        const track = selectedMusicTrack();
+        const label = MUSIC_LABELS[settings.selectedDisc] || MUSIC_LABELS['violet-moon'];
+        const isPlaying = Boolean(track) && !elements.musicAudio.paused;
+        elements.musicNowDisc.dataset.disc = settings.selectedDisc;
+        elements.musicTrackTitle.textContent = label.name;
+        elements.musicVolumeRange.value = String(Math.round(settings.musicVolume * 100));
+        elements.musicPlayer.dataset.reducedMotion = settings.reducedMotion ? 'true' : 'false';
+        elements.musicPlayer.dataset.state = track ? (isPlaying ? 'playing' : 'paused') : 'pending';
+        elements.musicToggleButton.disabled = !track;
+        elements.musicToggleButton.textContent = isPlaying ? '\u275A\u275A' : '\u25B6';
+        elements.musicToggleButton.setAttribute('aria-label', track
+            ? (isPlaying ? 'Pausar m\u00FAsica' : 'Reproducir m\u00FAsica')
+            : 'Pista local pendiente');
+        elements.musicTrackStatus.textContent = statusMessage || (!track
+            ? 'Pista local pendiente'
+            : isPlaying
+                ? track.credit
+                : settings.musicEnabled
+                    ? 'Lista para reproducir en bucle'
+                    : 'M\u00FAsica desactivada');
+    }
+
+    function loadSelectedMusicTrack() {
+        if (!elements.musicAudio) return false;
+        const track = selectedMusicTrack();
+        elements.musicAudio.volume = settings.musicVolume;
+        elements.musicAudio.loop = true;
+        if (!track) {
+            elements.musicAudio.pause();
+            elements.musicAudio.removeAttribute('src');
+            elements.musicAudio.dataset.track = '';
+            elements.musicAudio.load();
+            renderMusicPlayer();
+            return false;
+        }
+        if (elements.musicAudio.dataset.track !== settings.selectedDisc) {
+            elements.musicAudio.src = `${audioBase}/${track.file}`;
+            elements.musicAudio.dataset.track = settings.selectedDisc;
+            elements.musicAudio.load();
+        }
+        renderMusicPlayer();
+        return true;
+    }
+
+    async function startMusicPlayback({ quiet = false } = {}) {
+        if (!settings.musicEnabled || !loadSelectedMusicTrack()) return false;
+        try {
+            await elements.musicAudio.play();
+            renderMusicPlayer();
+            return true;
+        } catch (error) {
+            renderMusicPlayer(quiet
+                ? 'Lista para iniciar con tu primera interacci\u00F3n'
+                : 'Opera requiere pulsar reproducir');
+            return false;
+        }
+    }
+
+    function pauseMusicPlayback() {
+        elements.musicAudio?.pause();
+        renderMusicPlayer();
+    }
+
+    function applyMusicSelection({ autoplay = false } = {}) {
+        if (!loadSelectedMusicTrack()) return;
+        if (autoplay && settings.musicEnabled) void startMusicPlayback({ quiet: true });
     }
 
     function relativeSaveLabel(timestamp) {
@@ -1482,6 +1575,7 @@
         syncControls();
         applyEnvironmentVisuals(true);
         refreshProductUi();
+        applyMusicSelection({ autoplay: settings.musicEnabled });
         closeOnboarding(true);
         scheduleSave(0);
         showToast(`¡Bienvenido, ${name}!`);
@@ -1498,6 +1592,10 @@
         if (!['low', 'normal', 'high'].includes(settings.ambientIntensity)) settings.ambientIntensity = 'normal';
         if (!Object.hasOwn(TOY_LABELS, settings.selectedToy)) settings.selectedToy = 'tennis';
         if (!Object.hasOwn(MUSIC_LABELS, settings.selectedDisc)) settings.selectedDisc = 'violet-moon';
+        settings.musicEnabled = settings.musicEnabled !== false;
+        settings.musicVolume = Number.isFinite(settings.musicVolume)
+            ? Math.max(0, Math.min(1, settings.musicVolume))
+            : defaultSettings.musicVolume;
         settings.reducedMotion = Boolean(settings.reducedMotion);
         settings.socialInteractions = settings.socialInteractions !== false;
         if (!Object.hasOwn(SCENE_LABELS, settings.activeScene)) settings.activeScene = 'park';
@@ -1574,6 +1672,7 @@
         if (elements.pauseWhenHiddenToggle) elements.pauseWhenHiddenToggle.checked = settings.pauseWhenHidden;
         if (elements.adaptivePerformanceToggle) elements.adaptivePerformanceToggle.checked = settings.adaptivePerformance;
         applySystemPreferences();
+        renderMusicPlayer();
         renderSystemStatus();
         elements.weatherCityInput.value = settings.weatherCity || '';
         elements.richTabsButton.classList.toggle('is-enabled', settings.richTabs);
@@ -1875,6 +1974,9 @@
             const detail = document.createElement('small');
             if (owned) detail.textContent = 'Disponible en tu colección';
             else detail.append('Precio ', createGxCoinAmount(item.price, { compact: true }));
+            if (owned && item.slot === 'music' && !MUSIC_TRACKS[item.assetKey]) {
+                detail.textContent = 'Disco coleccionado \u00B7 pista local pendiente';
+            }
             copy.append(name, detail);
             const action = document.createElement('button');
             action.type = 'button';
@@ -1910,6 +2012,7 @@
                     applyEnvironmentVisuals(true);
                 } else if (item.slot === 'music') {
                     settings.selectedDisc = item.assetKey;
+                    applyMusicSelection({ autoplay: settings.musicEnabled });
                 } else {
                     settings.activeEffect = item.assetKey;
                     if (!alreadyOwned && item.price > 0) advanceAchievement('effect-collector', 1);
@@ -1934,6 +2037,9 @@
                     : activeSlot === 'effect'
                         ? `Efecto activo: ${EFFECT_LABELS[settings.activeEffect]?.name}. Se reduce automáticamente al activar movimiento reducido.`
                         : `Disco preparado: ${MUSIC_LABELS[settings.selectedDisc]?.name}. La reproducción se activará al agregar su pista acústica local.`;
+        if (activeSlot === 'music' && MUSIC_TRACKS[settings.selectedDisc]) {
+            elements.shopNote.textContent = `Pista local disponible: ${MUSIC_LABELS[settings.selectedDisc]?.name}. Puede reproducirse en bucle desde Ambiente.`;
+        }
     }
 
     function renderCollection() {
@@ -2345,6 +2451,7 @@
         resizeWorld();
         applyEnvironmentVisuals();
         refreshProductUi();
+        applyMusicSelection({ autoplay: settings.musicEnabled });
         if (settings.weather === 'real' && settings.weatherLocation) void refreshRealWeather(false);
         loop.start();
         if (!settings.onboardingComplete) openOnboarding(true);
@@ -2582,8 +2689,37 @@
     elements.reducedMotionToggle.addEventListener('change', () => {
         settings.reducedMotion = elements.reducedMotionToggle.checked;
         applyEnvironmentVisuals();
+        renderMusicPlayer();
         scheduleSave();
     });
+    elements.musicToggleButton?.addEventListener('click', () => {
+        if (!selectedMusicTrack()) return;
+        if (!elements.musicAudio.paused) {
+            settings.musicEnabled = false;
+            pauseMusicPlayback();
+            showToast('M\u00FAsica desactivada');
+        } else {
+            settings.musicEnabled = true;
+            void startMusicPlayback();
+            showToast('M\u00FAsica activada');
+        }
+        scheduleSave();
+    });
+    elements.musicVolumeRange?.addEventListener('input', () => {
+        settings.musicVolume = Math.max(0, Math.min(1, Number(elements.musicVolumeRange.value) / 100));
+        elements.musicAudio.volume = settings.musicVolume;
+        renderMusicPlayer();
+        scheduleSave();
+    });
+    elements.musicAudio?.addEventListener('play', () => renderMusicPlayer());
+    elements.musicAudio?.addEventListener('pause', () => renderMusicPlayer());
+    elements.musicAudio?.addEventListener('error', () => renderMusicPlayer('No se encontr\u00F3 la pista local'));
+    document.addEventListener('pointerdown', (event) => {
+        if (event.target instanceof Element && event.target.closest('#musicToggleButton')) return;
+        if (settings.musicEnabled && elements.musicAudio?.paused && selectedMusicTrack()) {
+            void startMusicPlayback({ quiet: true });
+        }
+    }, { once: true, capture: true });
     elements.addPetButton.addEventListener('click', () => {
         if (engine.pets.length >= 4) {
             showToast('El prototipo admite hasta 4 mascotas');
@@ -2609,6 +2745,7 @@
         settings.selectedPetId = pet.id;
         syncControls();
         refreshProductUi();
+        applyMusicSelection({ autoplay: settings.musicEnabled });
         scheduleSave(0);
         openOnboarding(true);
         showToast('GX Pets reiniciado');

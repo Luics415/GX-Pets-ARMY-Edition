@@ -114,3 +114,27 @@ test('ARMY Edition shop includes six collectible mini discs prepared for offline
   assert.match(js, /selectedDisc: 'violet-moon'/);
   assert.match(js, /La reproducción se activará al agregar su pista acústica local/);
 });
+
+test('offline music player loops an original local track and persists its controls', () => {
+  const html = read('sidebar.html');
+  const css = read('sidebar.css');
+  const js = read('sidebar.js');
+  const trackPath = path.join(source, 'assets', 'audio', 'violet-moon.wav');
+  const wav = fs.readFileSync(trackPath);
+
+  assert.match(html, /id="musicAudio"[^>]+loop/);
+  assert.match(html, /id="musicToggleButton"/);
+  assert.match(html, /id="musicVolumeRange"/);
+  assert.match(js, /file: 'violet-moon\.wav'/);
+  assert.match(js, /musicEnabled: true/);
+  assert.match(js, /musicVolume: 0\.32/);
+  assert.match(js, /elements\.musicAudio\.loop = true/);
+  assert.match(js, /applyMusicSelection\(\{ autoplay: settings\.musicEnabled \}\)/);
+  assert.match(css, /music-player\[data-state="playing"\]/);
+  assert.match(css, /music-player\[data-reduced-motion="true"\]/);
+  assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(wav.toString('ascii', 8, 12), 'WAVE');
+  assert.equal(wav.readUInt16LE(22), 1);
+  assert.equal(wav.readUInt32LE(24), 22050);
+  assert.ok(wav.length > 2_000_000);
+});

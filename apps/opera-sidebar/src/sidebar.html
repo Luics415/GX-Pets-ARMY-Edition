@@ -198,6 +198,8 @@
     </footer>
   </main>
 
+  <audio id="musicAudio" preload="metadata" loop></audio>
+
   <aside id="settingsPanel" class="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
     <div class="settings__header">
       <div>
@@ -401,6 +403,18 @@
     <section id="panel-environment" class="drawer-section" role="tabpanel" aria-labelledby="tab-environment" aria-hidden="true" data-panel="environment">
       <div class="section-heading">
         <div><strong>Ambiente vivo</strong><small>Automático funciona completamente sin conexión.</small></div>
+      </div>
+      <div id="musicPlayer" class="music-player" data-state="paused">
+        <button id="musicToggleButton" class="music-player__toggle" type="button" aria-label="Reproducir música">▶</button>
+        <i id="musicNowDisc" class="music-disc music-player__disc" data-disc="violet-moon" aria-hidden="true"></i>
+        <div class="music-player__copy">
+          <strong id="musicTrackTitle">Luna violeta</strong>
+          <small id="musicTrackStatus" role="status" aria-live="polite">Preparando pista local…</small>
+        </div>
+        <label class="music-player__volume">
+          <span>Volumen</span>
+          <input id="musicVolumeRange" type="range" min="0" max="100" step="1" value="32" aria-label="Volumen de la música">
+        </label>
       </div>
       <div class="environment-grid">
         <label class="field"><span>Momento del día</span><select id="dayPhaseSelect"><option value="auto">Automático</option><option value="dawn">Amanecer</option><option value="day">Día</option><option value="dusk">Atardecer</option><option value="night">Noche</option></select></label>
