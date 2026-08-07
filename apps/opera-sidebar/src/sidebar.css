@@ -785,7 +785,7 @@ select, input[type="text"] {
 .cozy-room__window {
   position: absolute;
   left: 50%;
-  top: clamp(68px, 9.5%, 86px);
+  top: clamp(92px, 14%, 138px);
   width: clamp(112px, 38%, 174px);
   height: clamp(88px, 34%, 148px);
   overflow: hidden;
@@ -899,7 +899,7 @@ select, input[type="text"] {
 
 .cozy-room__curtain {
   position: absolute;
-  top: clamp(61px, 8.8%, 80px);
+  top: clamp(92px, 14%, 138px);
   width: clamp(35px, 13%, 58px);
   height: clamp(107px, 42%, 176px);
   z-index: 3;
@@ -955,7 +955,7 @@ select, input[type="text"] {
 .cozy-room__picture {
   position: absolute;
   right: clamp(8px, 3%, 15px);
-  top: clamp(132px, 16%, 158px);
+  top: clamp(154px, 21%, 200px);
   width: clamp(48px, 15%, 68px);
   height: clamp(36px, 14%, 54px);
   z-index: 2;
@@ -2293,7 +2293,7 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 .purple-room__window {
   position: absolute;
   left: 50%;
-  top: clamp(76px, 10.5%, 96px);
+  top: clamp(90px, 13%, 126px);
   width: clamp(118px, 36%, 174px);
   height: clamp(94px, 30%, 142px);
   overflow: hidden;
@@ -2373,7 +2373,7 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 
 .purple-room__curtain {
   position: absolute;
-  top: clamp(68px, 9.4%, 88px);
+  top: clamp(90px, 13%, 126px);
   width: clamp(34px, 12%, 56px);
   height: clamp(112px, 38%, 169px);
   z-index: 3;
@@ -2403,7 +2403,7 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 .purple-room__shelf {
   position: absolute;
   left: clamp(8px, 4%, 22px);
-  top: clamp(146px, 19%, 174px);
+  top: clamp(250px, 37%, 348px);
   width: clamp(72px, 21%, 94px);
   height: 46px;
   z-index: 4;
@@ -2424,7 +2424,7 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 .purple-room__light-stick--four { right: 10px; }
 .purple-room__light-stick--four::before { border-radius: 4px; clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); background: radial-gradient(circle at 32% 28%,#fff 0 7%,#f4ebff 8% 18%,#c2a2ef 29% 51%,#6e4c9d 52% 67%,#261a38 68%); box-shadow: 0 0 4px #eee2ff,0 0 12px rgba(195,151,255,.82),inset -2px -2px rgba(25,12,42,.35); animation-delay: -2.6s; }
 
-.purple-room__records { position: absolute; right: clamp(5px, 1.5%, 10px); top: clamp(154px, 20%, 182px); width: clamp(72px, 21%, 96px); padding: 4px; display: grid; grid-template-columns: repeat(4,1fr); gap: 7px 5px; z-index: 3; border-radius: 5px; background: linear-gradient(145deg,rgba(32,22,46,.32),rgba(91,63,118,.11)); box-shadow: inset 0 0 0 1px rgba(228,206,255,.07); }
+.purple-room__records { position: absolute; right: clamp(5px, 1.5%, 10px); top: clamp(250px, 37%, 348px); width: clamp(72px, 21%, 96px); padding: 4px; display: grid; grid-template-columns: repeat(4,1fr); gap: 7px 5px; z-index: 3; border-radius: 5px; background: linear-gradient(145deg,rgba(32,22,46,.32),rgba(91,63,118,.11)); box-shadow: inset 0 0 0 1px rgba(228,206,255,.07); }
 .purple-room__records i { position: relative; aspect-ratio: 1; border: 2px solid #120e1b; border-radius: 50%; background: repeating-radial-gradient(circle,#171321 0 2px,#262032 3px 4px,#141019 5px 6px); box-shadow: 0 2px 5px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.08); }
 .purple-room__records i::before { content: ''; position: absolute; inset: 27%; border: 1px solid rgba(255,255,255,.26); border-radius: 50%; background: radial-gradient(circle,#160f20 0 12%,#f4c1e8 13% 33%,#9b68d4 34% 100%); box-shadow: 0 0 3px rgba(230,180,255,.44); }
 .purple-room__records i::after { content: ''; position: absolute; left: 18%; top: 10%; width: 22%; height: 44%; border-radius: 50%; opacity: .32; background: linear-gradient(135deg,rgba(255,255,255,.75),transparent); transform: rotate(35deg); }
@@ -2434,7 +2434,7 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 .purple-room__records i:nth-child(5)::before { background: radial-gradient(circle,#111d1d 0 12%,#c4ffe2 13% 33%,#54ad8d 34%); }
 .purple-room__records i:nth-child(7)::before { background: radial-gradient(circle,#25150e 0 12%,#ffe0a8 13% 33%,#d77752 34%); }
 
-.purple-room__display-shelf { position: absolute; left: clamp(8px,4%,22px); top: clamp(226px,27%,258px); width: clamp(70px,21%,94px); height: 43px; z-index: 4; border-bottom: 6px solid #443256; border-radius: 3px; box-shadow: 0 7px 11px rgba(0,0,0,.18); }
+.purple-room__display-shelf { position: absolute; left: clamp(8px,4%,22px); top: clamp(315px,47%,440px); width: clamp(70px,21%,94px); height: 43px; z-index: 4; border-bottom: 6px solid #443256; border-radius: 3px; box-shadow: 0 7px 11px rgba(0,0,0,.18); }
 .purple-room__display-shelf::after { content: ''; position: absolute; left: -3px; right: -3px; bottom: -8px; height: 3px; border-radius: 2px; background: #84689f; box-shadow: inset 0 1px rgba(255,255,255,.15); }
 .purple-room__shelf-star { position: absolute; left: 13%; bottom: 5px; width: 23px; height: 23px; background: linear-gradient(145deg,#fff0a9,#e0a25d); clip-path: polygon(50% 0,61% 35%,98% 36%,69% 58%,79% 96%,50% 73%,21% 96%,31% 58%,2% 36%,39% 35%); filter: drop-shadow(0 0 7px rgba(255,220,129,.58)); transform: rotate(-8deg); }
 .purple-room__shelf-plant { position: absolute; right: 12%; bottom: 4px; width: 25px; height: 18px; border-radius: 3px 3px 7px 7px; background: linear-gradient(90deg,#775090,#b27cc8,#68447e); box-shadow: inset 0 3px rgba(255,255,255,.08),0 2px 3px rgba(0,0,0,.2); }
@@ -2443,7 +2443,7 @@ body[data-high-contrast="true"] .scene:focus-visible { outline: 3px solid #fff; 
 .purple-room__shelf-plant i:nth-child(2) { height: 21px; transform: rotate(-5deg); }
 .purple-room__shelf-plant i:nth-child(3) { transform: rotate(42deg); }
 
-.purple-room__pixel-logo { position: absolute; left: 50%; top: clamp(306px,38%,372px); width: 92px; height: 91px; z-index: 3; display: grid; justify-items: center; align-content: start; transform: translateX(-50%); filter: drop-shadow(0 0 9px rgba(201,169,255,.28)); }
+.purple-room__pixel-logo { position: absolute; left: 50%; top: clamp(385px,57%,535px); width: 92px; height: 91px; z-index: 3; display: grid; justify-items: center; align-content: start; transform: translateX(-50%); filter: drop-shadow(0 0 9px rgba(201,169,255,.28)); }
 .purple-room__pixel-mark { position: relative; display: block; width: 68px; height: 58px; }
 .purple-room__pixel-mark i { position: absolute; top: 0; width: 28px; height: 58px; background: linear-gradient(180deg,#eadcff,#b69bd7); box-shadow: inset 0 0 0 3px rgba(255,255,255,.12),4px 4px 0 rgba(33,20,50,.28); }
 .purple-room__pixel-mark i:first-child { left: 2px; clip-path: polygon(0 0,100% 12%,100% 100%,72% 92%,72% 32%,54% 32%,54% 26%,36% 26%,36% 20%,18% 20%,18% 14%,0 14%); }
